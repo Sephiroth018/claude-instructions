@@ -90,7 +90,7 @@
   went wrong along the way. It reports in chat, posts the changes the user agrees to as a
   comment on the PR, and then notifies the worktree session.
 - **Where a session can't start another one**, it does both parts: after sign-off it branches
-  off an up-to-date `main` itself and takes the worktree session's titles.
+  off an up-to-date `main` itself and renames itself as a worktree session does.
 
 ### Branches and commits
 
