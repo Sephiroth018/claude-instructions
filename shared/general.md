@@ -78,8 +78,9 @@
   merged (`start_session` with `use_worktree`), titled `Implement #<nr>: <issue title>`, with
   `branch_name` `<issue>-<short-slug>` and a brief that links the issue and names the PR. The
   worktree session implements the plan as the issue records it, opens the PR, renames itself
-  to `PR #<nr>: <issue title>` with the PR's number, and takes the PR to the merge, review
-  comments included.
+  to `PR #<nr>: <issue title>` with the PR's number, takes the PR to the merge, review
+  comments included, and reports the merge to the planning session, with anything it found
+  that the plan doesn't cover (a gap, a problem outside its scope, a possible follow-up).
 - **The planning session stays open until the issue's last PR is merged**, a parent's until its
   last sub-issue's: it plans each sub-issue when its turn comes. Once the worktree session
   reports that merge and nothing is left to discuss (no open question, no follow-up to
