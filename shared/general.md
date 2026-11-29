@@ -247,7 +247,7 @@ Apply these to every change and check them in every review.
 ## Naming
 
 Casing and other mechanics are in the formatter's and linter's configuration and the language
-part's conventions; a project whose domain terms are ambiguous settles them in a glossary under
+part's conventions. A project whose domain terms are ambiguous settles them in a glossary under
 "Project"; most need none. Check every new or changed name against these rules, and check them in
 every review.
 
