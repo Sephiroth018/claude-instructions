@@ -78,6 +78,7 @@ jobs:
           - Sephiroth018/BattleTechInfoExporter
           - Sephiroth018/shutter-rf-bridge
           - Sephiroth018/vscode-homematic-yaml-programs
+          - Sephiroth018/ffr-better-effect-icons
     steps:
       - uses: actions/checkout@v7
 
