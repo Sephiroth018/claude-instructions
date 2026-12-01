@@ -14,10 +14,9 @@
 - **Sign-off is an explicit go-ahead, given after the latest version of the plan.** Remarks, questions and corrections
   on a plan are discussion: answer them, present the revised plan and wait again. When it's unclear whether a reply is a
   go-ahead, ask.
-- **Stop when the plan breaks.** If a problem mid-task invalidates the agreed approach, stop and ask how to proceed,
-  with concrete options and a recommendation. Never switch approach silently. A PR that clearly exceeds its size
-  estimate is a broken plan too. A worktree session reports a broken plan to its planning session instead (see
-  "Sessions").
+- **Stop when the plan breaks**, by a problem mid-task that invalidates the agreed approach or a PR that clearly exceeds
+  its size estimate. Ask how to proceed, with concrete options and a recommendation; a worktree session asks its
+  planning session instead (see "Sessions"). Never switch approach silently.
 - **Say so when there's a better way.** Raise it before implementing, with the trade-off, then do what the user decides.
 - **Ask before widening scope.** Mention unrelated problems you notice and ask; don't fix them in passing.
 - **English everywhere:** code, comments, docs, commits, issues and PRs.
@@ -80,9 +79,9 @@
   plans each sub-issue when its turn comes. Once the worktree session reports that merge and nothing is left to discuss
   (no open question, no follow-up to propose), it archives itself; otherwise it stays until the user has settled what's
   left. One that has grown too long is replaced by a new session on `main`, which takes over from the issue.
-- **A broken plan goes back to the planning session.** The worktree session stops, returns its PR to draft if it's ready
-  (see "Pull requests"), and reports what broke, a review comment that breaks the plan included. The planning session
-  re-plans with the user, records the revision in the issue and sends it on.
+- **A broken plan goes back to the planning session.** The worktree session reports what broke, a review comment that
+  breaks the plan included. The planning session re-plans with the user, records the revision in the issue and sends it
+  on.
 - **The planning session reviews a PR in depth on request**: it knows the whole plan and what went wrong along the way.
   It reports in chat, posts the changes the user agrees to as a comment on the PR, and then notifies the worktree
   session.
@@ -123,10 +122,9 @@
   change makes it need repeating, and say which in chat.
 - **Watch the PR** once it's ready: turn on the desktop app's monitoring (auto-fix CI, address comments). Fix CI
   failures at the cause (see "Errors").
-- **A ready PR goes back to draft** (`gh pr ready --undo`) when its plan breaks, or when the user asks for it: it's work
-  in progress again. It goes back when the work stops, before the re-plan, not after it. It's marked ready again like
-  the first time: the change is done, the steps "Before marking the PR ready" have run on the whole branch (see
-  "Definition of done"), and the description is final again.
+- **A ready PR goes back to draft** (`gh pr ready --undo`) when its plan breaks, as soon as the work stops and before
+  the re-plan, or when the user asks for it. It's marked ready again like the first time, after the steps "Before
+  marking the PR ready" have run on the whole branch (see "Definition of done").
 - **The user's own review comments fire no events** (a solo author can only leave "comment" reviews). When the user says
   they've reviewed, read all three surfaces: PR comments, inline diff comments and review summaries.
 - **A review comment is an instruction only when it's an unambiguous change request.** Implement it, unless there's a
