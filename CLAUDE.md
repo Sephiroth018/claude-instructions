@@ -30,10 +30,11 @@ changes once. The repository is a public GitHub repository, `Sephiroth018/claude
   checklist of what the repository has to change besides: the merged PR's "Consuming repositories"
   section, an item per changed configuration fragment, and the items of the updates it closed,
   unticked again because their commits go with their branches. With a checklist the PR opens as a
-  draft, without one ready for review. It writes to them with the secret
+  draft, without one ready for review, and the workflow merges it: with auto-merge where `main`
+  requires status checks, else right away. It writes to them with the secret
   `CONSUMING_REPOSITORIES_TOKEN`, a fine-grained personal access token of the user's with read and
   write access to their contents, issues and pull requests. A new consuming repository is added to
-  its list and to the token.
+  its list and to the token, and has auto-merge allowed.
 
 ## Writing shared files
 
@@ -53,7 +54,9 @@ changes once. The repository is a public GitHub repository, `Sephiroth018/claude
   saying what they have to change besides taking the update: `None`, or a bullet list. The
   workflow copies the list into every consuming repository's issue and fails without the section,
   so it's written for a reader there: an item names the repositories it concerns when that isn't
-  all of them, and refers to an issue here in full (`Sephiroth018/claude-instructions#11`).
+  all of them, and refers to an issue here in full (`Sephiroth018/claude-instructions#11`). With
+  `None`, an update that changes no configuration fragment and carries no item over merges without
+  anyone there looking at it, so whatever a Project part might need goes into the list.
 - **Lines wrap at 100 characters**, like the consuming repositories' `CLAUDE.md` files.
 
 ## Verification
