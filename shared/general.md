@@ -90,9 +90,10 @@
   propose), it archives itself; otherwise it stays until the user has settled what's left. One
   that has grown too long is replaced by a new session on `main`, which takes over from the
   issue.
-- **A broken plan goes back to the planning session.** The worktree session stops and reports
-  what broke, a review comment that breaks the plan included. The planning session re-plans
-  with the user, records the revision in the issue and sends it on.
+- **A broken plan goes back to the planning session.** The worktree session stops, returns its
+  PR to draft if it's ready (see "Pull requests"), and reports what broke, a review comment that
+  breaks the plan included. The planning session re-plans with the user, records the revision in
+  the issue and sends it on.
 - **The planning session reviews a PR in depth on request**: it knows the whole plan and what
   went wrong along the way. It reports in chat, posts the changes the user agrees to as a
   comment on the PR, and then notifies the worktree session.
@@ -117,7 +118,9 @@
   rebase (pushed with `--force-with-lease`) only when a commit is wrong on its own (it breaks the
   per-commit rule or has a wrong message), not when the work merely moved on. Once the PR is ready
   for review, changes are new commits so they can be reviewed on their own, in the normal message
-  format (usually `refactor` or `chore`; no `fixup!` commits). `main` is never rewritten.
+  format (usually `refactor` or `chore`; no `fixup!` commits). In a PR that went back to draft,
+  only the commits made since then may be rewritten: the earlier ones may have been reviewed.
+  `main` is never rewritten.
 - **Commits are signed through 1Password's SSH agent.** If a commit or push fails because the agent
   is locked, stop, tell the user and wait. Don't retry in a loop, and never bypass signing.
 
@@ -136,6 +139,11 @@
   chat.
 - **Watch the PR** once it's ready: turn on the desktop app's monitoring (auto-fix CI, address
   comments). Fix CI failures at the cause (see "Errors").
+- **A ready PR goes back to draft** (`gh pr ready --undo`) when its plan breaks, or when the user
+  asks for it: it's work in progress again. It goes back when the work stops, before the re-plan,
+  not after it. It's marked ready again like the first time: the change is done, the steps "Before
+  marking the PR ready" have run on the whole branch (see "Definition of done"), and the
+  description is final again.
 - **The user's own review comments fire no events** (a solo author can only leave "comment"
   reviews). When the user says they've reviewed, read all three surfaces: PR comments, inline diff
   comments and review summaries.
