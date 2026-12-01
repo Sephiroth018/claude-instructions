@@ -81,7 +81,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: Open the issue and PR that replace .claude/shared
+      - name: Open the issue and PR that replace .claude/shared, and merge a PR without a checklist
         shell: bash
         env:
           # A fine-grained personal access token for the consuming repositories:
@@ -164,10 +164,10 @@ jobs:
           headline="chore(#$issue_number): update shared instructions to $short_sha"
           if [ -n "$checklist" ]; then
             draft=(--draft)
-            next_step="It's a draft because the checklist in #$issue_number says what this repository has to change with it: a session here adds those commits, checks the PR against the Definition of done and marks it ready."
+            next_step="It's a draft because the checklist in #$issue_number says what this repository has to change with it: a session here adds those commits, checks the PR against the Definition of done and marks it ready. Check that the Project part of \`CLAUDE.md\` still fits the changed rules."
           else
             draft=()
-            next_step="Only \`.claude/shared/\` changes, so there's no verification checklist."
+            next_step="Only \`.claude/shared/\` changes, so the update workflow merges it on its own."
           fi
 
           main_commit=$(gh api "repos/$CONSUMING_REPOSITORY/git/ref/heads/main" --jq .object.sha)
@@ -200,7 +200,7 @@ jobs:
 
           Replaces \`.claude/shared/\` with the shared instruction files as of $source_url
 
-          $next_step Check that the Project part of \`CLAUDE.md\` still fits the changed rules.
+          $next_step
 
           $signature")
 
@@ -218,3 +218,23 @@ jobs:
             gh api -X DELETE --silent \
               "repos/$CONSUMING_REPOSITORY/git/refs/heads/$superseded_branch"
           done <<<"$superseded"
+
+          if [ -n "$checklist" ]; then
+            exit 0
+          fi
+          # Auto-merge can't be enabled on a PR that's already mergeable, as one is without checks.
+          required_check_rules=$(gh api "repos/$CONSUMING_REPOSITORY/rules/branches/main" \
+            --jq '[.[] | select(.type == "required_status_checks")] | length')
+          if [ "$required_check_rules" -gt 0 ]; then
+            gh pr merge "$pr_url" --merge --auto
+            exit 0
+          fi
+          # GitHub computes a PR's mergeability a moment after the PR is created.
+          for attempt in 1 2 3 4 5 6; do
+            if gh pr merge "$pr_url" --merge; then
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::$pr_url could not be merged."
+          exit 1
