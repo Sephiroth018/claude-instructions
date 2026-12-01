@@ -1,0 +1,4 @@
+# Prettier formats the markdown files only.
+*
+!*/
+!*.md
