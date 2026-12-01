@@ -19,6 +19,8 @@ repository is a public GitHub repository, `Sephiroth018/claude-instructions`.
   is a copy of this folder as a whole.
 - **This repository has no `.claude/shared/`**: its `CLAUDE.md` imports `shared/general.md` directly, and it uses no
   language part.
+- **`.prettierrc.json` and `.prettierignore` configure Prettier** for this repository's markdown files: 120 characters,
+  prose wrapped, code blocks left as they are, every other file ignored.
 - **A consuming repository's `CLAUDE.md`** holds its title, the imports (`@.claude/shared/general.md`, then its
   languages' files) and its Project part.
 - **`.github/workflows/update-consuming-repositories.yml` lists the consuming repositories.** On a push to `main` that
@@ -52,14 +54,15 @@ repository is a public GitHub repository, `Sephiroth018/claude-instructions`.
   it concerns when that isn't all of them, and refers to an issue here in full (`Sephiroth018/claude-instructions#11`).
   With `None`, an update that changes no configuration fragment and carries no item over merges without anyone there
   looking at it, so whatever a Project part might need goes into the list.
-- **Lines wrap at 100 characters**, like the consuming repositories' `CLAUDE.md` files.
+- **Lines wrap at 120 characters**, as Prettier wraps them (see "Verification").
 
 ## Verification
 
-None beyond the Definition of done's steps 6 and 7: there's no code, so steps 1-5, `/simplify`, `/code-review` and CI
-don't apply, and step 6 of `repository-setup.md` adds no `ci.yml`. The self-review also checks that the shared files
-still agree with each other and that every language file still answers what `general.md` leaves to it. A change to the
-workflow can only be tried by running it: after the merge, read its run and the PRs it opened.
+The Definition of done's steps 2, 6 and 7, and CI: there's no code, so steps 1 and 3-5, `/simplify` and `/code-review`
+don't apply. The formatter is Prettier, for the markdown files only: `npx prettier@3.10.1 --write .`, with the same
+version as `ci.yml`'s `--check`. The self-review also checks that the shared files still agree with each other and that
+every language file still answers what `general.md` leaves to it. A change to the workflow can only be tried by running
+it: after the merge, read its run and the PRs it opened.
 
 ## Versioning
 
