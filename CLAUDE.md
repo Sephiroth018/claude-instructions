@@ -50,6 +50,10 @@ changes once. The repository is a public GitHub repository, `Sephiroth018/claude
 - **A change here changes every consuming repository's rules.** Its issue says which repositories
   it affects. Once it's merged, the workflow opens each one's update PR; check that its run
   succeeded.
+- **Several rule changes may share an issue and a PR**, each in a commit of its own, as an
+  exception to "One concern per PR": every merge that changes `shared/` opens an update in each
+  consuming repository. The size budget still holds for the PR as a whole, and a change to the
+  workflow keeps a PR of its own, since it can only be tried by running it.
 - **A PR that changes `shared/` has a `## Consuming repositories` section** in its description,
   saying what they have to change besides taking the update: `None`, or a bullet list. The
   workflow copies the list into every consuming repository's issue and fails without the section,
