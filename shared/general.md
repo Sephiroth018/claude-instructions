@@ -86,8 +86,12 @@
   planning session, and neither does a file. The report holds the merge commit and anything the
   session found that the plan doesn't cover (a gap, a problem outside its scope, a possible
   follow-up), or says that there was nothing.
-- **The planning session updates `main` when a merge is reported** (`git pull --prune`),
-  before it starts the next PR's session, plans the next sub-issue or archives itself.
+- **The planning session updates `main` when a merge is reported** (`git pull --prune`). Then
+  it archives the worktree session and removes what that leaves behind: its worktree
+  (`git worktree remove`, never with `--force`) and its local branch (`git branch -d`). A
+  worktree that git refuses to remove holds uncommitted changes: it tells the user instead. All
+  this comes before it starts the next PR's session, so that one gets a worktree named after its
+  own branch, plans the next sub-issue or archives itself.
 - **The planning session stays open until the issue's last PR is merged**, a parent's until its
   last sub-issue's: it plans each sub-issue when its turn comes. Once the worktree session
   reports that merge and nothing is left to discuss (no open question, no follow-up to
