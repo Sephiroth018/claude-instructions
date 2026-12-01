@@ -78,8 +78,8 @@
   issue once the one before it is merged (`start_session` with `use_worktree`), titled
   `Implement #<nr>: <issue title>`, with `branch_name` `<issue>-<short-slug>` and a brief that
   links the issue and names the PR. The worktree session implements the plan as the issue records
-  it, opens the PR, renames itself to `PR #<nr>: <issue title>` with the PR's number, takes the PR
-  to the merge, review comments included.
+  it, opens the PR, renames itself to `PR #<nr>: <issue title>` with the PR's number, and takes the
+  PR to the merge, review comments included.
 - **The worktree session reports the merge to the planning session** as a message to that
   session (`SendMessage`, to the id the app's linked-sessions note gives), right after the merge
   and before it tells the user about it. What it writes in its own chat doesn't reach the
@@ -90,8 +90,8 @@
   it archives the worktree session and removes what that leaves behind: its worktree
   (`git worktree remove`, never with `--force`) and its local branch (`git branch -d`). A
   worktree that git refuses to remove holds uncommitted changes: it tells the user instead. All
-  this comes before it starts the next PR's session, so that one gets a worktree named after its
-  own branch, plans the next sub-issue or archives itself.
+  this comes before it starts the next PR's session, plans the next sub-issue or archives
+  itself, so that the next worktree session gets a worktree named after its own branch.
 - **The planning session stays open until the issue's last PR is merged**, a parent's until its
   last sub-issue's: it plans each sub-issue when its turn comes. Once the worktree session
   reports that merge and nothing is left to discuss (no open question, no follow-up to
