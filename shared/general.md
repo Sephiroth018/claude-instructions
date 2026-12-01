@@ -30,8 +30,8 @@
 - **Required project sections:** "Verification" and "Versioning" under "Project" must each say how it's done, or that
   the project has none. If one is missing or not yet defined, tell the user before relying on it.
 - **The General part and the language parts are shared files**, kept in the `claude-instructions` repository and copied
-  into every other repository's `.claude/shared/`, where `CLAUDE.md` imports them. They're changed only in
-  `claude-instructions`: when a change belongs in one, say so instead of editing the copy.
+  into every other repository's `.claude/shared/` (see "Hygiene"), where `CLAUDE.md` imports them. They're changed only
+  in `claude-instructions`: when a change belongs in one, say so.
 - **A new repository is set up by `repository-setup.md`**, the shared file next to this one that no `CLAUDE.md` imports.
   Read it before setting one up or copying the shared files by hand.
 
@@ -166,8 +166,8 @@ Before marking the PR ready, with the branch as target (its whole diff against `
    about, not applied.
 2. **`/code-review` at medium.** Fix the findings, or explain in the PR why one isn't a problem.
 
-Later commits that change behavior get both again, `/simplify` first; trivial follow-ups need neither. Nor does a PR
-that only updates `.claude/shared/`: the shared files are reviewed in their own repository.
+Later commits that change behavior get both again, `/simplify` first; trivial follow-ups and updates of
+`.claude/shared/` (see "Hygiene") need neither.
 
 **Merging needs green CI.** If the project's "Verification" section defines manual checks (game mods do: the game can't
 run in CI), they also become a checklist in the PR description, ticked by the user before the go-ahead.
@@ -216,9 +216,10 @@ Apply these to every change and check them in every review.
   output of the project's own generators, and the update of `.claude/shared/`.
 - **`.claude/shared/` is replaced as a whole, never edited.** When the shared files change, `claude-instructions` opens
   the issue and PR for it in every repository on its list. A PR that isn't a draft merges on its own. One that arrives
-  as a draft needs more than the copy: its issue's checklist says what, added as further commits before the PR is marked
-  ready. An update made by hand (see `repository-setup.md`) is committed on its own as
-  `chore(#<issue>): update shared instructions to <short sha>`, naming the fetched commit.
+  as a draft needs what its issue's checklist lists, in further commits before it's marked ready. Neither needs
+  `/simplify` or `/code-review`: the shared files are reviewed in their own repository. An update made by hand (see
+  `repository-setup.md`) is committed on its own as `chore(#<issue>): update shared instructions to <short sha>`, naming
+  the fetched commit.
 - **Clean up and modernize the code you touch.** Small fixes and current idioms within the lines being changed are part
   of the change; anything beyond them is asked about first.
 - **No dead code.** Delete it rather than comment it out; git keeps the history.
