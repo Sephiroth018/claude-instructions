@@ -79,9 +79,13 @@
   `Implement #<nr>: <issue title>`, with `branch_name` `<issue>-<short-slug>` and a brief that
   links the issue and names the PR. The worktree session implements the plan as the issue records
   it, opens the PR, renames itself to `PR #<nr>: <issue title>` with the PR's number, takes the PR
-  to the merge, review comments included, and reports the merge to the planning session, with
-  anything it found that the plan doesn't cover (a gap, a problem outside its scope, a possible
-  follow-up).
+  to the merge, review comments included.
+- **The worktree session reports the merge to the planning session** as a message to that
+  session (`SendMessage`, to the id the app's linked-sessions note gives), right after the merge
+  and before it tells the user about it. What it writes in its own chat doesn't reach the
+  planning session, and neither does a file. The report holds the merge commit and anything the
+  session found that the plan doesn't cover (a gap, a problem outside its scope, a possible
+  follow-up), or says that there was nothing.
 - **The planning session updates `main` when a merge is reported** (`git pull --prune`),
   before it starts the next PR's session, plans the next sub-issue or archives itself.
 - **The planning session stays open until the issue's last PR is merged**, a parent's until its
@@ -166,7 +170,8 @@
   `git push --delete`): the repository deletes it after the merge, and only then does GitHub
   retarget the PRs stacked on it to `main`; a branch deleted by a client closes them instead.
 - **After merging:** update `main` (`git pull --prune` on it; in a worktree, `git fetch --prune`)
-  and delete the local branch, unless it's the worktree's own.
+  and delete the local branch, unless it's the worktree's own. A worktree session then reports the
+  merge (see "Sessions").
 
 ## Definition of done
 
