@@ -66,15 +66,13 @@
   the issue records it, opens the PR, renames itself to `PR #<nr>: <issue title>` with the PR's number, and takes the PR
   to the merge, review comments included.
 - **The worktree session reports the merge to the planning session** as a message to that session (`SendMessage`, to the
-  id the app's linked-sessions note gives), right after the merge and before it tells the user about it. What it writes
-  in its own chat doesn't reach the planning session, and neither does a file. The report holds the merge commit and
-  anything the session found that the plan doesn't cover (a gap, a problem outside its scope, a possible follow-up), or
-  says that there was nothing.
-- **The planning session updates `main` when a merge is reported** (`git pull --prune`). Then it archives the worktree
-  session and removes what that leaves behind: its worktree (`git worktree remove`, never with `--force`) and its local
-  branch (`git branch -d`). A worktree that git refuses to remove holds uncommitted changes: it tells the user instead.
-  All this comes before it starts the next PR's session, plans the next sub-issue or archives itself, so that the next
-  worktree session gets a worktree named after its own branch.
+  id the app's linked-sessions note gives), right after the merge and before telling the user. Its own chat and files
+  don't reach the planning session. The report holds the merge commit and anything the session found that the plan
+  doesn't cover (a gap, a problem outside its scope, a possible follow-up), or says that there was nothing.
+- **The planning session updates `main` when a merge is reported** (`git pull --prune`), archives the worktree session
+  and removes its worktree (`git worktree remove`, never with `--force`) and local branch (`git branch -d`). A worktree
+  that git refuses to remove holds uncommitted changes: it tells the user instead. All this comes before it starts the
+  next PR's session, plans the next sub-issue or archives itself, so that the next worktree gets its own branch's name.
 - **The planning session stays open until the issue's last PR is merged**, a parent's until its last sub-issue's: it
   plans each sub-issue when its turn comes. Once the worktree session reports that merge and nothing is left to discuss
   (no open question, no follow-up to propose), it archives itself; otherwise it stays until the user has settled what's
@@ -142,8 +140,8 @@
   diff needs a fresh go-ahead; a conflict-free update from `main` doesn't. Merge with a merge commit, and never delete
   the remote branch yourself (no `--delete-branch`, no `git push --delete`): the repository deletes it after the merge,
   and only then does GitHub retarget the PRs stacked on it to `main`; a branch deleted by a client closes them instead.
-- **After merging:** update `main` (`git pull --prune` on it; in a worktree, `git fetch --prune`) and delete the local
-  branch, unless it's the worktree's own. A worktree session then reports the merge (see "Sessions").
+- **After merging:** a worktree session reports the merge (see "Sessions"). A session without a planning session (see
+  "Where a session can't start another one") updates `main` (`git pull --prune` on it) and deletes the local branch.
 
 ## Definition of done
 
