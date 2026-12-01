@@ -61,10 +61,10 @@
   upload queue").
 - **Each PR is implemented in a worktree session of its own**, on the model one tier below the planning session's. The
   planning session starts it after sign-off, and for a later PR of the issue once the one before it is merged
-  (`start_session` with `use_worktree`), titled `Implement #<nr>: <issue title>`, with `branch_name`
-  `<issue>-<short-slug>` and a brief that links the issue and names the PR. The worktree session implements the plan as
-  the issue records it, opens the PR, renames itself to `PR #<nr>: <issue title>` with the PR's number, and takes the PR
-  to the merge, review comments included.
+  (`start_session` with `use_worktree`), titled `Implement #<nr>: <issue title>`, with the PR's branch as `branch_name`
+  (see "Branches and commits") and a brief that links the issue and names the PR. The worktree session implements the
+  plan as the issue records it, opens the PR, renames itself to `PR #<nr>: <issue title>` with the PR's number, and
+  takes the PR to the merge, review comments included.
 - **The worktree session reports the merge to the planning session** as a message to that session (`SendMessage`, to the
   id the app's linked-sessions note gives), right after the merge and before telling the user. Its own chat and files
   don't reach the planning session. The report holds the merge commit and anything the session found that the plan
