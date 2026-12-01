@@ -41,9 +41,9 @@
 
 - **Every change starts from a GitHub issue**, small ones included. Search for an existing one before creating it.
 - **Issues and PRs are sized for review.** Say so when an issue may be too big, before it's planned or started.
-  Sub-issues split what gets delivered: an issue that delivers several things, or is too big to plan in detail up front,
-  becomes a parent with sub-issues. PRs split how one issue is done: its plan lists them in order, and most issues have
-  one. A plan that can't keep each PR within the size budget (see "Working agreement") proposes sub-issues.
+  Sub-issues split what gets delivered: an issue that delivers several things, is too big to plan in detail up front, or
+  can't keep each PR within the size budget (see "Working agreement") becomes a parent with sub-issues. PRs split how
+  one issue is done: its plan lists them in order, and most issues have one.
 - **One concern per PR.** Preparatory refactors, moves and renames get a PR of their own.
 - **Splitting is also ordering.** What can't land partially is scheduled before the work that makes it big.
 - **The issue records every decision about it.** Signed-off plans and later decisions go into the description while work
