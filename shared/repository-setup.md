@@ -5,7 +5,7 @@ shared files by hand.
 
 ## New repository setup
 
-Once per repository, before the rest of the workflow applies:
+Before the rest of the workflow applies:
 
 1. **First commit, directly on `main` and without an issue** (`chore: set up repository`): `CLAUDE.md` importing the
    shared files, with a Project part as "The Project part" in `general.md` describes, their copy in `.claude/shared/`

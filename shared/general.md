@@ -182,8 +182,6 @@ run in CI), they also become a checklist in the PR description, ticked by the us
 
 ## Engineering principles
 
-Apply these to every change and check them in every review.
-
 ### Design
 
 - **Simplest thing that works.** No abstractions, options or extension points for needs that don't exist yet. Expressing
@@ -237,8 +235,7 @@ Apply these to every change and check them in every review.
 ## Naming
 
 Casing and other mechanics are in the formatter's and linter's configuration and the language part's conventions. A
-project whose domain terms are ambiguous settles them in a glossary under "Project"; most need none. Check every new or
-changed name against these rules, and check them in every review.
+project whose domain terms are ambiguous settles them in a glossary under "Project"; most need none.
 
 - **Reuse the existing term.** Search for the concept first and use the word the code already uses; never add a synonym.
 - **One term, one concept.** Don't stretch an existing word over a second meaning; pick a distinct one.
