@@ -12,27 +12,17 @@ repository is a public GitHub repository, `Sephiroth018/claude-instructions`.
 
 ## Structure
 
-- **`shared/` holds the shared files**, and nothing else, in no subfolders: `general.md` (the General part), one file
-  per language (`lua.md`, `csharp.md`), each starting with its part's `#` heading, `repository-setup.md` (what's needed
-  once per repository, so no `CLAUDE.md` imports it and `general.md` only points to it), and the configuration fragments
-  a language part requires its repositories to copy (`csharp.editorconfig`). A consuming repository's `.claude/shared/`
-  is a copy of this folder as a whole.
+- **`shared/` holds the shared files and nothing else, in no subfolders:** the General part, one file per language
+  starting with its part's `#` heading, `repository-setup.md`, which no `CLAUDE.md` imports, and the configuration
+  fragments a language part requires its repositories to copy. A consuming repository's `.claude/shared/` is a copy of
+  this folder as a whole.
 - **This repository has no `.claude/shared/`**: its `CLAUDE.md` imports `shared/general.md` directly, and it uses no
   language part.
-- **`.prettierrc.json` and `.prettierignore` configure Prettier** for this repository's markdown files: 120 characters,
-  prose wrapped, code blocks left as they are, every other file ignored.
-- **A consuming repository's `CLAUDE.md`** holds its title, the imports (`@.claude/shared/general.md`, then its
-  languages' files) and its Project part.
-- **`.github/workflows/update-consuming-repositories.yml` lists the consuming repositories.** On a push to `main` that
-  changes `shared/`, it opens an issue and a PR replacing `.claude/shared/` in each one whose copy differs, with a
-  commit GitHub signs (GraphQL's `createCommitOnBranch`), and closes the older update PRs still open there, with their
-  issues and branches. The issue gets a checklist of what the repository has to change besides: the merged PR's
-  "Consuming repositories" section, an item per changed configuration fragment, and the items of the updates it closed,
-  unticked again because their commits go with their branches. With a checklist the PR opens as a draft, without one
-  ready for review, and the workflow merges it: with auto-merge where `main` requires status checks, else right away. It
-  writes to them with the secret `CONSUMING_REPOSITORIES_TOKEN`, a fine-grained personal access token of the user's with
-  read and write access to their contents, issues and pull requests. A new consuming repository is added to its list and
-  to the token, and has auto-merge allowed.
+- **`.github/workflows/update-consuming-repositories.yml` lists the consuming repositories** and, on a push to `main`
+  that changes `shared/`, opens each one's update issue and PR. It writes to them with the secret
+  `CONSUMING_REPOSITORIES_TOKEN`, a fine-grained personal access token of the user's with read and write access to their
+  contents, issues and pull requests. A new consuming repository is added to its list and to the token, and has
+  auto-merge allowed.
 
 ## Writing shared files
 
@@ -54,7 +44,6 @@ repository is a public GitHub repository, `Sephiroth018/claude-instructions`.
   it concerns when that isn't all of them, and refers to an issue here in full (`Sephiroth018/claude-instructions#11`).
   With `None`, an update that changes no configuration fragment and carries no item over merges without anyone there
   looking at it, so whatever a Project part might need goes into the list.
-- **Lines wrap at 120 characters**, as Prettier wraps them (see "Verification").
 
 ## Verification
 
