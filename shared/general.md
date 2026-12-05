@@ -159,7 +159,8 @@ hold, checked in this order before the PR is marked ready and before every later
 4. **All tests pass.**
 5. **Static checks are clean:** the language part's linter or inspections report nothing at warning level or above.
 6. **Nothing is left stale:** comments next to changed code, the README and `CLAUDE.md` (commands, architecture, its
-   glossary if it has one) still match.
+   glossary if it has one) still match, and the Project part gained what the change learned and nothing the code already
+   says (see "The Project part").
 7. **The diff is self-reviewed** against `CLAUDE.md` and the shared files it imports: scope, naming, leftover debug
    code, and its size against the plan's estimate.
 
@@ -293,6 +294,28 @@ an external fact with its source (e.g. the API member it comes from).
   ```
 
 - **Decisions live in their GitHub issue**, not in separate decision records (see "Issues and projects").
+
+### The Project part
+
+- **Only what the repository can't show.** A line belongs when a session that has read the code would still get it wrong
+  or have to ask the user.
+- **Belongs:**
+  - What the General and language parts require of it: "Verification", "Versioning" and the exceptions they tell it to
+    list.
+  - Commands, and where the tools come from.
+  - The environment: versions, what can't run in CI, and paths as a tool or a setting determines them, never one
+    machine's.
+  - Facts about the external system the code talks to (a game, an API, a device), each with how it's known: confirmed in
+    the running system, documented, or assumed.
+  - Why, where the code shows only what.
+  - Dead ends: what was tried or deliberately avoided and what happened, in a line. The issue holds the rest.
+  - Deliberate limitations. A gap that's meant to be closed is an issue instead.
+- **Doesn't belong:** a description per file or module, the steps the code takes, a tool's output format, anything a
+  configuration file states. What a reader of one file needs goes in that file's comments.
+- **Structure stops above the file:** what ships and what's repository-only, entry points, and which code touches the
+  external system.
+- **A dead end or a new external fact is recorded in the PR that found it.** A line is deleted in the PR that makes it
+  untrue or lets the code show it.
 
 ## Testing
 
