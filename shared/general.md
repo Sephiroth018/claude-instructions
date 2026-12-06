@@ -61,7 +61,8 @@
 - **An issue is planned in a session on `main`**, the planning session, on the strongest model. It first updates `main`
   (`git pull --prune`), and it only reads there, never edits. It searches for the issue or creates it, discusses it with
   the user, writes the plan into it, and is titled `Issue #<nr>: <issue title>` ("Issue #239: Add a retry limit to the
-  upload queue").
+  upload queue"). The title is set once: a parent's planning session keeps the parent's title while it plans the
+  sub-issues, and a later change of the issue's title doesn't rename it.
 - **Each PR is implemented in a worktree session of its own**, on the model one tier below the planning session's. The
   planning session starts it after sign-off (`start_session` with `use_worktree`), titled
   `Implement #<nr>: <issue title>`, with the PR's branch as `branch_name` (see "Branches and commits") and a brief that
