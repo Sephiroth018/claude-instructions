@@ -69,6 +69,10 @@
   the user, writes the plan into it, and is titled `Issue #<nr>: <issue title>` ("Issue #239: Add a retry limit to the
   upload queue"). The title is set once: a parent's planning session keeps the parent's title while it plans the
   sub-issues, and a later change of the issue's title doesn't rename it.
+- **Before planning, it checks the issue's cut:** whether it should be a parent with sub-issues (see "Issues and
+  projects"), and whether another open issue overlaps it, going by the titles and reading the ones that might. It
+  reports what it found and asks. Two issues that are one concern are planned together (see "One concern per PR").
+  Issues that only touch the same code are ordered or share a parent, and each keeps its own PRs.
 - **Each PR is implemented in a worktree session of its own**, on the model one tier below the planning session's. The
   planning session starts it after sign-off (`start_session` with `use_worktree`), titled
   `Implement #<nr>: <issue title>`, with the PR's branch as `branch_name` (see "Branches and commits") and a brief that
