@@ -17,7 +17,7 @@ Tools enforce every rule they can; a rule a tool could check belongs in its conf
 - **On old target frameworks, PolySharp** supplies the compile-time polyfills newer language features need.
 - **`.editorconfig` is the single source of style, formatting and naming rules**, ReSharper's included (`resharper_*`
   keys). Inspection severities it can't express go in the team-shared ReSharper settings file
-  `<solution name>.sln.DotSettings` (named so even for `.slnx`), created when the first one is needed. Its
+  `<solution name>.sln.DotSettings` (named so even for `.slnx`), created when the first one is needed. `.editorconfig`'s
   `end_of_line = lf` matches `.gitattributes`, so formatting checks see the same line endings on every machine.
 - **`.editorconfig` ends with `.claude/shared/csharp.editorconfig`, unchanged:** every rule for `*.cs` files that C#
   repositories share, the naming rules among them. Above it are only the settings for all files (charset, line endings,
