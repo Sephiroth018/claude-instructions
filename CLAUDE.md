@@ -34,7 +34,8 @@ repository is a public GitHub repository, `Sephiroth018/claude-instructions`.
   the conventions that need judgment.
 - **A language file names no project.** What only one repository does goes in that repository's Project part.
 - **A change here changes every consuming repository's rules.** Its issue says which repositories it affects. Once it's
-  merged, the workflow opens each one's update PR; check that its run succeeded.
+  merged, the workflow opens each one's update PR; the planning session checks that the run succeeded and stays open
+  until each of those PRs is merged or waits as a draft for work in its repository.
 - **Several rule changes may share an issue and a PR**, each in a commit of its own, as an exception to "One concern per
   PR": every merge that changes `shared/` opens an update in each consuming repository. The size budget still holds for
   the PR as a whole, and a change to the workflow keeps a PR of its own, since it can only be tried by running it.
@@ -49,9 +50,17 @@ repository is a public GitHub repository, `Sephiroth018/claude-instructions`.
 
 The Definition of done's steps 2, 6 and 7, and CI: there's no code, so steps 1 and 3-5, `/simplify` and `/code-review`
 don't apply. The formatter is Prettier, for the markdown files only: `npx prettier@3.10.1 --write .`, with the same
-version as `ci.yml`'s `--check`. The self-review also checks that the shared files still agree with each other and that
-every language file still answers what `general.md` leaves to it. A change to the workflow can only be tried by running
-it: after the merge, read its run and the PRs it opened.
+version as `ci.yml`'s `--check`. A change to the workflow is checked by its run (see "A change here changes every
+consuming repository's rules").
+
+**A PR that changes `CLAUDE.md`, the README, a markdown file in `shared/` or the subagent's definition is reviewed by
+the `instruction-reviewer` subagent** before it's marked ready, in place of `/code-review`. The session starts it on the
+strongest model, the one a planning session runs on, and gives it no description of the change: it reads the files as a
+session that follows them would. Its findings are fixed or reported like `/code-review`'s (see "Sessions"). Later
+commits that change a rule get the review again; trivial follow-ups don't.
+
+**The checklist in `.claude/agents/instruction-reviewer.md` holds classes of defect, not single findings.** When the
+user's review finds a defect of a class it lacks, the class is added in the same PR.
 
 ## Versioning
 
