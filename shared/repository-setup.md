@@ -40,7 +40,7 @@ time) and `git read-tree --prefix=.claude/shared -u FETCH_HEAD:shared`. The firs
 commit; an update gets its own commit (see "Hygiene" in `general.md`).
 
 An update by hand then does what the workflow's issue would have listed, in further commits: it copies each changed
-configuration fragment to where its language part requires it, and carries out the `## Consuming repositories` items of
-every `claude-instructions` PR merged between the commit the last update named (or, before any update, the first
-commit's body line) and the fetched one (`git log --first-parent --oneline <last>..FETCH_HEAD` names their merge
-commits).
+configuration fragment to where its language part requires it, and carries out the items under
+`## Consuming repositories` in the description of every `claude-instructions` PR merged between the commit the last
+update named (or, before any update, the first commit's body line) and the fetched one
+(`git log --first-parent --oneline <last>..FETCH_HEAD` names their merge commits).

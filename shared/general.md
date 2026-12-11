@@ -260,8 +260,8 @@ before the go-ahead.
 ### Hygiene
 
 - **Change files only with the Edit and Write tools**, never with shell commands or scripts, so every edit shows as a
-  reviewable diff. Exceptions: `git mv`, the language part's formatter, its CLI's own project and package commands,
-  output of the project's own generators, and the update of `.claude/shared/`.
+  reviewable diff. Exceptions: `git mv`, the language part's formatter, the language's CLI's own project and package
+  commands, output of the project's own generators, and the update of `.claude/shared/`.
 - **`.claude/shared/` is replaced as a whole, never edited.** When the shared files change, the update workflow of
   `claude-instructions` opens the issue and PR for it in every repository on its list. A PR that isn't a draft merges on
   its own. One that arrives as a draft needs what its issue's checklist lists, in further commits before it's marked
@@ -278,13 +278,14 @@ before the go-ahead.
   opening one and names itself after it. It ticks a checklist item in the update issue once the commit that does it is
   pushed, editing the description's live copy (see "Pull requests"). After the merge, the planning session's clean-up
   also deletes the fetched branch (`git branch -d <branch>`).
-- **A later update supersedes a draft update PR**: the update workflow closes the PR and its issue, deletes the branch,
-  and carries the checklist over to the new issue, commenting "Superseded by" on both. No event reaches the worktree
-  session, so it checks before each push that its PR is still open (`gh pr view <nr> --json state`); once it's closed,
-  it stops and reports this to its planning session. That planning session plans the new issue too and keeps its title.
-  The new PR's worktree session cherry-picks the superseded branch's commits and rewords them to the new issue's number.
-  The superseded PR's worktree and branches are removed at the new PR's merge report, with the new ones; its branches
-  are unmerged, so the planning session asks the user before deleting them (`git branch -D`).
+- **A later update supersedes an open update PR**, draft or ready: the update workflow closes the PR and its issue,
+  deletes the branch, and carries the checklist over to the new issue, commenting "Superseded by" on both. No event
+  reaches the worktree session, so it checks before each push and before merging that its PR is still open
+  (`gh pr view <nr> --json state`); once it's closed, it stops and reports this to its planning session. That planning
+  session plans the new issue too and keeps its title. The new PR's worktree session cherry-picks the superseded
+  worktree session's commits (not the update workflow's commit that replaces `.claude/shared/`) and rewords them to the
+  new issue's number. The superseded PR's worktree and branches are removed at the new PR's merge report, with the new
+  ones; its branches are unmerged, so the planning session asks the user before deleting them (`git branch -D`).
 - **Clean up and modernize the code you touch.** Small fixes and current idioms within the lines being changed are part
   of the change; anything beyond them is asked about first.
 - **No dead code.** Delete it rather than comment it out; git keeps the history.
