@@ -262,7 +262,7 @@ before the go-ahead.
 ### Hygiene
 
 - **Change files only with the Edit and Write tools**, never with shell commands or scripts, so every edit shows as a
-  reviewable diff. Exceptions: `git mv`, `git rm`, the merges and cherry-picks the workflow asks for (`origin/main` into
+  reviewable diff. Exceptions: `git mv`, `git rm`, the merges and cherry-picks these files ask for (`origin/main` into
   the branch, a superseded update PR's commits), the language part's formatter, the language's CLI's own project and
   package commands, output of the project's own generators, and the update of `.claude/shared/`. A conflict in a merge
   or cherry-pick is resolved with the Edit tool.
