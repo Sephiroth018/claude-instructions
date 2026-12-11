@@ -8,11 +8,13 @@ shared files by hand.
 Before the rest of the workflow applies:
 
 1. **First commit, directly on `main` and without an issue** (`chore: set up repository`, with a body line
-   `Shared instructions: <short sha>` naming the fetched commit of `claude-instructions`): `CLAUDE.md` importing the
-   shared files, with a Project part as "The Project part" in `general.md` describes, their copy in `.claude/shared/`
-   (see "Copying the shared files by hand"), the stack's standard `.gitignore`, a `.gitattributes` fixing line endings
-   to LF on every machine (`* text=auto eol=lf`, CRLF only for `.cmd`/`.bat`), a README with the project goal and the AI
-   disclaimer, the LICENSE (MIT unless the project says otherwise) and the initial project skeleton.
+   `Shared instructions: <short sha>` naming the fetched commit of `claude-instructions`): `CLAUDE.md` with the title
+   line `# CLAUDE.md — <repository name>`, the import `@.claude/shared/general.md`, the import of the repository's
+   language file only (`@.claude/shared/<language>.md`), then `# Project` with a Project part as "The Project part" in
+   `general.md` describes; the shared files' copy in `.claude/shared/` (see "Copying the shared files by hand"), the
+   stack's standard `.gitignore`, a `.gitattributes` fixing line endings to LF on every machine (`* text=auto eol=lf`,
+   CRLF only for `.cmd`/`.bat`), a README with the project goal and the AI disclaimer, the LICENSE (MIT unless the
+   project says otherwise) and the initial project skeleton.
 2. **Create the GitHub repository** (name and visibility decided with the user) and push.
 3. **Repository settings:** merge commits only (no squash or rebase merging), default merge message from the PR title
    and description, head branches deleted automatically after merging, auto-merge allowed.
