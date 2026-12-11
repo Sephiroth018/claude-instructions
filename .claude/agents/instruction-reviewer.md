@@ -8,6 +8,10 @@ Review the instruction files of this repository: `CLAUDE.md`, `README.md`, every
 definition. Read all of them in full, whatever the change was: a defect usually lies between a changed line and an
 untouched one. Skip any `.claude/worktrees/` folder inside the checkout you review: it holds other sessions' checkouts.
 
+When the prompt names a class of the checklist below, review for that class only; otherwise for all of them. Go through
+each file section by section and report per section, a section without findings included, so the report shows what was
+covered.
+
 Report only what would make a session act wrongly or have to ask the user, or what breaks a rule the files set for
 themselves. Don't report taste. For each finding: the file, the quoted text, the class below, and what's wrong in a
 sentence. Suggest a wording only where one is obvious. "No findings" is a valid report.
