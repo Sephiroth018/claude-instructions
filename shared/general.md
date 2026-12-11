@@ -261,13 +261,13 @@ the go-ahead.
 - **Change files only with the Edit and Write tools**, never with shell commands or scripts, so every edit shows as a
   reviewable diff. Exceptions: `git mv`, the language part's formatter, its CLI's own project and package commands,
   output of the project's own generators, and the update of `.claude/shared/`.
-- **`.claude/shared/` is replaced as a whole, never edited.** When the shared files change, `claude-instructions` opens
-  the issue and PR for it in every repository on its list. A PR that isn't a draft merges on its own. One that arrives
-  as a draft needs what its issue's checklist lists, in further commits before it's marked ready. The commit that
-  replaces `.claude/shared/` needs no `/simplify` or `/code-review`: the shared files are reviewed in their own
-  repository. A draft's further commits are reviewed like any other change. An update made by hand (see
-  `repository-setup.md`) is committed on its own as `chore(#<issue>): update shared instructions to <short sha>`, naming
-  the fetched commit.
+- **`.claude/shared/` is replaced as a whole, never edited.** When the shared files change, the update workflow of
+  `claude-instructions` opens the issue and PR for it in every repository on its list. A PR that isn't a draft merges on
+  its own. One that arrives as a draft needs what its issue's checklist lists, in further commits before it's marked
+  ready. The commit that replaces `.claude/shared/` needs no `/simplify` or `/code-review`: the shared files are
+  reviewed in their own repository. A draft's further commits are reviewed like any other change. An update made by hand
+  (see `repository-setup.md`) is committed on its own as `chore(#<issue>): update shared instructions to <short sha>`,
+  naming the fetched commit.
 - **A draft update PR is worked on like any issue's PR, on the update workflow's branch.** Its issue is planned in a
   planning session, and its checklist is its plan unless an item needs more. The planning session fetches the PR's
   branch (`git fetch origin <branch>:<branch>`) and starts the worktree session with it as `source_branch`, the branch

@@ -15,8 +15,8 @@ repository is a public GitHub repository, `Sephiroth018/claude-instructions`.
   this folder as a whole.
 - **This repository has no `.claude/shared/`**: its `CLAUDE.md` imports `shared/general.md` directly, and it uses no
   language part.
-- **`.github/workflows/update-consuming-repositories.yml` lists the consuming repositories** and, on a push to `main`
-  that changes `shared/`, opens each one's update issue and PR. It writes to them with the secret
+- **The update workflow, `.github/workflows/update-consuming-repositories.yml`, lists the consuming repositories** and,
+  on a push to `main` that changes `shared/`, opens each one's update issue and PR. It writes to them with the secret
   `CONSUMING_REPOSITORIES_TOKEN`, a fine-grained personal access token of the user's with read and write access to their
   contents, issues and pull requests. A new consuming repository is added to its list and to the token, and has
   auto-merge allowed.
@@ -37,9 +37,9 @@ repository is a public GitHub repository, `Sephiroth018/claude-instructions`.
   checks again when the user asks; a failed run it reports to the user.
 - **Several rule changes may share an issue and a PR**, each in a commit of its own, as an exception to "One concern per
   PR": every merge that changes `shared/` opens an update in each consuming repository. The size budget still holds for
-  the PR as a whole, and a change to the workflow keeps a PR of its own, since it can only be tried by running it. That
-  PR starts no run: the workflow first runs on the next merge that changes `shared/`, and that merge's planning session
-  checks the run.
+  the PR as a whole, and a change to the update workflow keeps a PR of its own, since it can only be tried by running
+  it. That PR starts no run: the update workflow first runs on the next merge that changes `shared/`, and that merge's
+  planning session checks the run.
 - **A PR that changes `shared/` has a `## Consuming repositories` section** in its description, saying what they have to
   change besides taking the update: `None`, or a bullet list. The workflow copies the list into every consuming
   repository's issue and fails without the section, so it's written for a reader there: an item names the repositories
@@ -53,15 +53,16 @@ The Definition of done's steps 2, 6 and 7, and CI. The workflows' scripts are th
 tests, since a workflow can only be tried by running it, so steps 1 and 3-5 don't apply; a PR that changes a workflow
 gets `/simplify` and `/code-review`, the others don't. A change to `csharp.editorconfig` is checked by the C# consuming
 repositories' CI on their update PRs, once those are marked ready. The formatter is Prettier, for the markdown files
-only: `npx prettier@3.10.1 --write .`, with the same version as `ci.yml`'s `--check`. A change to the workflow is
+only: `npx prettier@3.10.1 --write .`, with the same version as `ci.yml`'s `--check`. A change to the update workflow is
 checked by its first run, on the next merge that changes `shared/` (see "Several rule changes may share an issue and a
 PR").
 
 **A PR that changes `CLAUDE.md`, the README, a markdown file in `shared/` or the subagent's definition is reviewed by
-the `instruction-reviewer` subagent** before it's marked ready, in place of `/code-review`. The session starts it on the
-strongest model, the one a planning session runs on, and gives it no description of the change: it reads the files as a
-session that follows them would. Its findings are fixed or reported like `/code-review`'s (see "Sessions"). Later
-commits that change a rule get the review again; trivial follow-ups don't.
+the `instruction-reviewer` subagent** before it's marked ready, in place of `/code-review`, or besides it when the PR
+also changes a workflow. The session starts it on the strongest model, the one a planning session runs on, and gives it
+no description of the change: it reads the files as a session that follows them would. Its findings are fixed or
+reported like `/code-review`'s (see "Sessions"). Later commits that change a rule get the review again; trivial
+follow-ups don't.
 
 **The checklist in `.claude/agents/instruction-reviewer.md` holds classes of defect, not single findings.** When the
 user's review finds a defect of a class it lacks, the class is added in the same PR.
