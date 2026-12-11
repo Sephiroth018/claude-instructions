@@ -7,6 +7,7 @@ Tools enforce every rule they can; a rule a tool could check belongs in its conf
 - **StyLua is the formatter** and `stylua.toml` the single source of formatting rules: 2-space indents, double quotes,
   `line_endings = "Unix"` to match `.gitattributes`. The file sets them because StyLua's defaults (tabs) aren't the
   community's.
+- **Lua has no CLI project or package commands**, so "Hygiene"'s exception for them doesn't apply.
 - **EmmyLua is the type checker and linter**, run from the command line as `emmylua_check --warnings-as-errors` so its
   results don't depend on anyone's editor (without the flag, warnings don't fail it). `.emmyrc.json` holds the runtime
   version, the library definitions and the enabled diagnostics.

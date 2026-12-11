@@ -25,10 +25,11 @@ repository is a public GitHub repository, `Sephiroth018/claude-instructions`.
 
 - **`general.md` and `repository-setup.md` name no language, no language's tools and no consuming repository.** They do
   name what every repository's workflow uses: git, GitHub, 1Password and Claude Code. Where a rule of `general.md`
-  depends on the language, it says "the language part" and every language file answers it: the formatter, what "builds
-  or loads" means, the type checker or linter, the test framework and its parameterized tests, the mocking library and
-  what it can't reach, the coverage tool and where its threshold is set, how tests reach internals, test names and
-  layout, naming and casing, how doc comments link symbols, and the conventions that need judgment.
+  depends on the language, it says "the language part" and every language file answers it: the formatter, its CLI's
+  project and package commands, what "builds or loads" means, the type checker or linter, the test framework and its
+  parameterized tests, the mocking library and what it can't reach, the coverage tool and where its threshold is set,
+  how tests reach internals, test names and layout, naming and casing, how doc comments link symbols, and the
+  conventions that need judgment.
 - **A language file names no project.** What only one repository does goes in that repository's Project part.
 - **A change to `shared/` changes every consuming repository's rules.** Its issue says which repositories it affects.
   Once it's merged, the workflow opens each one's update PR; the planning session checks that the run succeeded and that
