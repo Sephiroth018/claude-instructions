@@ -49,9 +49,17 @@ repository is a public GitHub repository, `Sephiroth018/claude-instructions`.
 
 The Definition of done's steps 2, 6 and 7, and CI: there's no code, so steps 1 and 3-5, `/simplify` and `/code-review`
 don't apply. The formatter is Prettier, for the markdown files only: `npx prettier@3.10.1 --write .`, with the same
-version as `ci.yml`'s `--check`. The self-review also checks that the shared files still agree with each other and that
-every language file still answers what `general.md` leaves to it. A change to the workflow can only be tried by running
-it: after the merge, read its run and the PRs it opened.
+version as `ci.yml`'s `--check`. A change to the workflow can only be tried by running it: after the merge, read its run
+and the PRs it opened.
+
+**A PR that changes `CLAUDE.md`, the README or a markdown file in `shared/` is reviewed by the `instruction-reviewer`
+subagent** before it's marked ready, in place of `/code-review`. The session starts it on the strongest model, the one a
+planning session runs on, and gives it no description of the change: it reads the files as a session that follows them
+would. Its findings are fixed or reported like `/code-review`'s (see "Sessions"). Later commits that change a rule get
+the review again; trivial follow-ups don't.
+
+**The checklist holds classes of defect, not single findings.** When the user's review finds a defect of a class it
+lacks, the class is added in the same PR.
 
 ## Versioning
 
