@@ -200,8 +200,8 @@ Before marking the PR ready, with the branch as target (its whole diff against `
 2. **`/code-review` at medium.** Fix the findings, or explain in the PR why one isn't a problem.
 3. **Report the findings that weren't applied** and wait for the decision (see "Sessions").
 
-Later commits that change behavior get all three again, `/simplify` first; trivial follow-ups and updates of
-`.claude/shared/` (see "Hygiene") need none of them.
+Later commits that change behavior get all three again, `/simplify` first; trivial follow-ups and the commit that
+replaces `.claude/shared/` (see "Hygiene") need none of them.
 
 **Merging needs green CI.** If the project's "Verification" section defines manual checks (game mods do: the game can't
 run in CI), they also become a checklist in the PR description, ticked by the user before the go-ahead.
@@ -251,8 +251,9 @@ run in CI), they also become a checklist in the PR description, ticked by the us
   output of the project's own generators, and the update of `.claude/shared/`.
 - **`.claude/shared/` is replaced as a whole, never edited.** When the shared files change, `claude-instructions` opens
   the issue and PR for it in every repository on its list. A PR that isn't a draft merges on its own. One that arrives
-  as a draft needs what its issue's checklist lists, in further commits before it's marked ready. Neither needs
-  `/simplify` or `/code-review`: the shared files are reviewed in their own repository. An update made by hand (see
+  as a draft needs what its issue's checklist lists, in further commits before it's marked ready. The commit that
+  replaces `.claude/shared/` needs no `/simplify` or `/code-review`: the shared files are reviewed in their own
+  repository. A draft's further commits are reviewed like any other change. An update made by hand (see
   `repository-setup.md`) is committed on its own as `chore(#<issue>): update shared instructions to <short sha>`, naming
   the fetched commit.
 - **Clean up and modernize the code you touch.** Small fixes and current idioms within the lines being changed are part
