@@ -141,7 +141,7 @@
 
 - **Open a draft PR into `main`** right after the branch's first commit. Its title follows the commit message format; it
   becomes the merge commit's message. The description starts with `Closes #<issue>`, or with `Part of #<issue>` when it
-  isn't the issue's last PR, with one keyword per issue when there are several (`Closes #12, closes #15`;
+  isn't the issue's last PR, with `Closes` repeated per issue when there are several (`Closes #12, closes #15`;
   `Part of #12, #15`); title and description may stay provisional while it's a draft.
 - **Mark the PR ready for review** once the change is done (see "Definition of done"), with its title and description
   final. The description explains what the code can't (why, rejected alternatives, risks, how it was verified, what
