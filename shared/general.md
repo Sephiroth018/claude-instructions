@@ -275,6 +275,10 @@ run in CI), they also become a checklist in the PR description, ticked by the us
   workflow finds the PR a later update supersedes by that branch's name. It takes over the existing PR instead of
   opening one and names itself after it. After the merge, the planning session's clean-up also deletes the fetched
   branch (`git branch -d <branch>`).
+- **A later update supersedes a draft update PR**: the update workflow closes the PR and its issue, deletes the branch,
+  and carries the checklist over to the new issue. The worktree session stops and reports this to its planning session.
+  The work is redone under the new issue, whose PR's session may cherry-pick the superseded branch's commits; the
+  superseded PR's planning session removes its worktree and branches only after that.
 - **Clean up and modernize the code you touch.** Small fixes and current idioms within the lines being changed are part
   of the change; anything beyond them is asked about first.
 - **No dead code.** Delete it rather than comment it out; git keeps the history.
