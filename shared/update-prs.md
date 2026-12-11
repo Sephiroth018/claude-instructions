@@ -1,8 +1,6 @@
 # Update PRs
 
-How an update of `.claude/shared/` that arrives as a draft is worked on. No `CLAUDE.md` imports this file: the planning
-session reads it before planning an update issue, and the worktree session before working on its PR. Everything else
-follows `general.md`.
+How an update of `.claude/shared/` that arrives as a draft is worked on. Everything else follows `general.md`.
 
 ## Working on a draft update PR
 

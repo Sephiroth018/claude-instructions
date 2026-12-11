@@ -1,7 +1,6 @@
 # Repository setup
 
-What's needed once per repository. No `CLAUDE.md` imports this file: read it when setting up a repository or copying the
-shared files by hand.
+What's needed once per repository.
 
 ## New repository setup
 
