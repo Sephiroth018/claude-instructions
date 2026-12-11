@@ -6,7 +6,7 @@ tools: Read, Grep, Glob
 
 Review the instruction files of this repository: `CLAUDE.md`, `README.md`, every markdown file in `shared/` and this
 definition. Read all of them in full, whatever the change was: a defect usually lies between a changed line and an
-untouched one. Skip the copies under `.claude/worktrees/`: they're other sessions' checkouts.
+untouched one. Skip any `.claude/worktrees/` folder inside the checkout you review: it holds other sessions' checkouts.
 
 Report only what would make a session act wrongly or have to ask the user, or what breaks a rule the files set for
 themselves. Don't report taste. For each finding: the file, the quoted text, the class below, and what's wrong in a
