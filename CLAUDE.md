@@ -1,8 +1,5 @@
 # CLAUDE.md — claude-instructions
 
-Two parts: **General** applies to any project, **Project** to this one only; where it overrides a General rule, it wins.
-Instructions never go in HTML comments; they're stripped before this file is loaded.
-
 @shared/general.md
 
 # Project
@@ -13,36 +10,38 @@ repository is a public GitHub repository, `Sephiroth018/claude-instructions`.
 ## Structure
 
 - **`shared/` holds the shared files and nothing else, in no subfolders:** the General part, one file per language
-  starting with its part's `#` heading, `repository-setup.md`, which no `CLAUDE.md` imports, and the configuration
-  fragments a language part requires its repositories to copy. A consuming repository's `.claude/shared/` is a copy of
-  this folder as a whole.
+  starting with its part's `#` heading, `repository-setup.md` and `update-prs.md`, which no `CLAUDE.md` imports, and the
+  configuration fragments a language part requires its repositories to copy. A consuming repository's `.claude/shared/`
+  is a copy of this folder as a whole.
 - **This repository has no `.claude/shared/`**: its `CLAUDE.md` imports `shared/general.md` directly, and it uses no
   language part.
-- **`.github/workflows/update-consuming-repositories.yml` lists the consuming repositories** and, on a push to `main`
-  that changes `shared/`, opens each one's update issue and PR. It writes to them with the secret
-  `CONSUMING_REPOSITORIES_TOKEN`, a fine-grained personal access token of the user's with read and write access to their
-  contents, issues and pull requests. A new consuming repository is added to its list and to the token, and has
-  auto-merge allowed.
+- **The update workflow, `.github/workflows/update-consuming-repositories.yml`, lists the consuming repositories** and,
+  on a push to `main` that changes `shared/`, opens each one's update issue and PR. It writes to them with the secret
+  `CONSUMING_REPOSITORIES_TOKEN`, a fine-grained personal access token of the user's. A new consuming repository is
+  added to its list and to the token, and has auto-merge allowed.
 
 ## Writing shared files
 
-- **`general.md` and `repository-setup.md` name no language, no language's tools and no consuming repository.** They do
-  name what every repository's workflow uses: git, GitHub, 1Password and Claude Code. Where a rule of `general.md`
-  depends on the language, it says "the language part" and every language file answers it: the formatter, the type
-  checker or linter, the test framework and its parameterized tests, the mocking library and what it can't reach, the
-  coverage tool and where its threshold is set, how tests reach internals, test names and layout, naming and casing, and
-  the conventions that need judgment.
+- **`general.md`, `repository-setup.md` and `update-prs.md` name no language, no language's tools and no consuming
+  repository.** They do name what every repository's workflow uses: git, GitHub, 1Password and Claude Code. Where a rule
+  of `general.md` depends on the language, it says "the language part" and every language file answers it: the
+  formatter, the language's CLI's project and package commands, what "builds or loads" means, the type checker or
+  linter, the test framework and its parameterized tests, the mocking library and what it can't reach, the coverage tool
+  and where its threshold is set, how tests reach internals, test names and layout, naming and casing, how doc comments
+  link symbols, and the conventions that need judgment.
 - **A language file names no project.** What only one repository does goes in that repository's Project part.
-- **A change here changes every consuming repository's rules.** Its issue says which repositories it affects. Once it's
-  merged, the workflow opens each one's update PR; the planning session checks that the run succeeded and that each of
-  those PRs is merged or waits as a draft for work in its repository, before it reports that nothing is left. While the
-  run is in progress or one of those PRs is neither merged nor a draft, it reports that as what's left and checks again
-  when the user asks; a failed run it reports to the user.
+- **A change to `shared/` changes every consuming repository's rules.** Its issue says which repositories it affects.
+  Once it's merged, the update workflow opens each one's update PR; the planning session checks that the run succeeded
+  and that each of those PRs is merged or waits as a draft for work in its repository, before it reports that nothing is
+  left. While the run is in progress or one of those PRs is neither merged nor a draft, it reports that as what's left
+  and checks again when the user asks; a failed run it reports to the user.
 - **Several rule changes may share an issue and a PR**, each in a commit of its own, as an exception to "One concern per
   PR": every merge that changes `shared/` opens an update in each consuming repository. The size budget still holds for
-  the PR as a whole, and a change to the workflow keeps a PR of its own, since it can only be tried by running it.
+  the PR as a whole, and a change to the update workflow keeps a PR of its own, since it can only be tried by running
+  it. That PR starts no run: the update workflow first runs on the next merge that changes `shared/`, and that merge's
+  planning session checks the run.
 - **A PR that changes `shared/` has a `## Consuming repositories` section** in its description, saying what they have to
-  change besides taking the update: `None`, or a bullet list. The workflow copies the list into every consuming
+  change besides taking the update: `None`, or a bullet list. The update workflow copies the list into every consuming
   repository's issue and fails without the section, so it's written for a reader there: an item names the repositories
   it concerns when that isn't all of them, and refers to an issue here in full (`Sephiroth018/claude-instructions#11`).
   With `None`, an update that changes no configuration fragment and carries no item over merges without anyone there
@@ -50,16 +49,21 @@ repository is a public GitHub repository, `Sephiroth018/claude-instructions`.
 
 ## Verification
 
-The Definition of done's steps 2, 6 and 7, and CI: there's no code, so steps 1 and 3-5, `/simplify` and `/code-review`
-don't apply. The formatter is Prettier, for the markdown files only: `npx prettier@3.10.1 --write .`, with the same
-version as `ci.yml`'s `--check`. A change to the workflow is checked by its run (see "A change here changes every
-consuming repository's rules").
+The Definition of done's steps 2, 6 and 7, and CI. The workflows' scripts are the repository's only code. Steps 1 and 4
+don't apply: the scripts have no tests, since a workflow can only be tried by running it. Steps 3 and 5 don't either:
+nothing builds them and no linter is set up for them, so `/code-review` checks them instead; a PR that changes a
+workflow gets `/simplify` and `/code-review`, the others don't. A change to `csharp.editorconfig` is checked by the C#
+consuming repositories' CI on their update PRs, once those are marked ready. The formatter is Prettier, for the markdown
+files only: `npx prettier@3.10.1 --write .`, with the same version as `ci.yml`'s `--check`. A change to the update
+workflow is checked by its first run, on the next merge that changes `shared/` (see "Several rule changes may share an
+issue and a PR").
 
 **A PR that changes `CLAUDE.md`, the README, a markdown file in `shared/` or the subagent's definition is reviewed by
-the `instruction-reviewer` subagent** before it's marked ready, in place of `/code-review`. The session starts it on the
-strongest model, the one a planning session runs on, and gives it no description of the change: it reads the files as a
-session that follows them would. Its findings are fixed or reported like `/code-review`'s (see "Sessions"). Later
-commits that change a rule get the review again; trivial follow-ups don't.
+the `instruction-reviewer` subagent** before it's marked ready, in place of `/code-review`, or besides it when the PR
+also changes a workflow. The session starts it on the strongest model, the one a planning session runs on, and gives it
+no description of the change: it reads the files as a session that follows them would. Its findings are fixed or
+reported like `/code-review`'s (see "Sessions"). Later commits that change a rule get the review again; trivial
+follow-ups don't.
 
 **The checklist in `.claude/agents/instruction-reviewer.md` holds classes of defect, not single findings.** When the
 user's review finds a defect of a class it lacks, the class is added in the same PR.
