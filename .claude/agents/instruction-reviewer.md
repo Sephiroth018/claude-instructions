@@ -14,7 +14,7 @@ covered.
 
 Report only what would make a session act wrongly or have to ask the user, or what breaks a rule the files set for
 themselves. Don't report taste. For each finding: the file, the quoted text, the class below, and what's wrong in a
-sentence. Suggest a wording only where one is obvious. "No findings" is a valid report.
+sentence. Suggest a wording only where one is obvious. "No findings" is a valid result for a section.
 
 ## Checklist
 
