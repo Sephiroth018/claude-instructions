@@ -100,7 +100,7 @@
   that git refuses to remove holds uncommitted changes: it tells the user instead. All this comes before it asks about
   the next PR's session or plans the next sub-issue, so that the next worktree gets its own branch's name.
 - **A later PR's session waits for the user.** A turn begun by a merge report can't start a session, so the planning
-  session doesn't try: after the clean-up it asks in chat, without a card, and starts the session on the user's reply.
+  session doesn't try: after the clean-up it asks in chat and starts the session on the user's reply.
 - **The planning session never archives itself**: the user does, since a session that archives itself disappears before
   the user has read its last report. Once the issue's last PR is merged (for a parent, its last sub-issue's last PR),
   the planning session says in chat what is left to discuss (an open question, a follow-up to propose) or that nothing
