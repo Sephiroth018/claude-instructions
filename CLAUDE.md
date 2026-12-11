@@ -30,11 +30,11 @@ repository is a public GitHub repository, `Sephiroth018/claude-instructions`.
   what it can't reach, the coverage tool and where its threshold is set, how tests reach internals, test names and
   layout, naming and casing, and the conventions that need judgment.
 - **A language file names no project.** What only one repository does goes in that repository's Project part.
-- **A change here changes every consuming repository's rules.** Its issue says which repositories it affects. Once it's
-  merged, the workflow opens each one's update PR; the planning session checks that the run succeeded and that each of
-  those PRs is merged or waits as a draft for work in its repository, before it reports that nothing is left. While the
-  run is in progress or one of those PRs is neither merged nor a draft, it reports that as what's left and checks again
-  when the user asks; a failed run it reports to the user.
+- **A change to `shared/` changes every consuming repository's rules.** Its issue says which repositories it affects.
+  Once it's merged, the workflow opens each one's update PR; the planning session checks that the run succeeded and that
+  each of those PRs is merged or waits as a draft for work in its repository, before it reports that nothing is left.
+  While the run is in progress or one of those PRs is neither merged nor a draft, it reports that as what's left and
+  checks again when the user asks; a failed run it reports to the user.
 - **Several rule changes may share an issue and a PR**, each in a commit of its own, as an exception to "One concern per
   PR": every merge that changes `shared/` opens an update in each consuming repository. The size budget still holds for
   the PR as a whole, and a change to the workflow keeps a PR of its own, since it can only be tried by running it. That
