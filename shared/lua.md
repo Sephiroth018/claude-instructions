@@ -51,6 +51,8 @@ The usual Lua style, which the APIs of hosts that embed Lua follow too:
   `---@type` where a value's type can't be inferred. They're Lua's types, so the type checker can check callers; the
   `incomplete-signature-doc` diagnostic enforces them (a callback passed to a typed API is typed by it). This overrides
   "Doc comments only where name and signature aren't enough" for annotations; prose descriptions still follow it.
+- **Doc comments link a symbol as a code span in square brackets** (``[`config_loader.load_config`]``), which the
+  language server resolves, so renames follow; plain `--` comments name it plainly.
 - **A table shape is a `---@class`**, and the "Types say what things are" and "A choice is structure" rules apply to
   classes as they do to types.
 - **A cast (`--[[@as T]]`) where the host's type definitions are looser or wrong** compared with its documented
