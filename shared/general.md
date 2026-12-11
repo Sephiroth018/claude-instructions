@@ -260,8 +260,10 @@ before the go-ahead.
 ### Hygiene
 
 - **Change files only with the Edit and Write tools**, never with shell commands or scripts, so every edit shows as a
-  reviewable diff. Exceptions: `git mv`, the language part's formatter, the language's CLI's own project and package
-  commands, output of the project's own generators, and the update of `.claude/shared/`.
+  reviewable diff. Exceptions: `git mv`, `git rm`, the merges and cherry-picks the workflow asks for (`origin/main` into
+  the branch, a superseded update PR's commits), the language part's formatter, the language's CLI's own project and
+  package commands, output of the project's own generators, and the update of `.claude/shared/`. A conflict in a merge
+  or cherry-pick is resolved with the Edit tool.
 - **`.claude/shared/` is replaced as a whole, never edited.** When the shared files change, the update workflow of
   `claude-instructions` opens the issue and PR for it in every repository on its list. A PR that arrives ready is merged
   by the update workflow. One that arrives as a draft needs what its issue's checklist lists, in further commits before
