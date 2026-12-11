@@ -284,8 +284,9 @@ before the go-ahead.
   (`gh pr view <nr> --json state`); once it's closed, it stops and reports this to its planning session. That planning
   session plans the new issue too and keeps its title. The new PR's worktree session cherry-picks the superseded
   worktree session's commits (not the update workflow's commit that replaces `.claude/shared/`) and rewords them to the
-  new issue's number. The superseded PR's worktree and branches are removed at the new PR's merge report, with the new
-  ones; its branches are unmerged, so the planning session asks the user before deleting them (`git branch -D`).
+  new issue's number. Before it starts the new PR's worktree session, the planning session archives the superseded one
+  and removes its worktree, since the app would reuse it. The superseded local branches stay for the cherry-pick and are
+  deleted at the new PR's merge report; they're unmerged, so the planning session asks the user first (`git branch -D`).
 - **Clean up and modernize the code you touch.** Small fixes and current idioms within the lines being changed are part
   of the change; anything beyond them is asked about first.
 - **No dead code.** Delete it rather than comment it out; git keeps the history.
