@@ -388,7 +388,7 @@ an external fact with its source (e.g. the API member it comes from).
   framework's parameterized tests.
 - **Deterministic:** no real time, randomness, network or sleeps, and no dependence on test order or shared mutable
   state.
-- **Complex test data comes from typed builders** in a shared test-support folder.
+- **Complex test data comes from typed builders**, shared by the tests that need them.
 - **Don't test what a library or the framework already guarantees.**
 - **A failing or flaky test is a bug.** Never skip or disable one without an issue number.
 - **Names** say the unit, the scenario and the expected result (parse, empty input, returns no entries), grouped by the
