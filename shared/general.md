@@ -214,8 +214,9 @@ Before marking the PR ready, with the branch as target (its whole diff against `
 Later commits that change behavior get all three again, `/simplify` first; trivial follow-ups and the commit that
 replaces `.claude/shared/` (see "Hygiene") need none of them.
 
-**Merging needs green CI.** If the project's "Verification" section defines manual checks (game mods do: the game can't
-run in CI), they also become a checklist in the PR description, ticked by the user before the go-ahead.
+**Merging needs green CI, once the repository has it.** If the project's "Verification" section defines manual checks
+(game mods do: the game can't run in CI), they also become a checklist in the PR description, ticked by the user before
+the go-ahead.
 
 ## Engineering principles
 
