@@ -67,7 +67,8 @@ also changes a workflow. A review round is one reviewer per class of its checkli
 model, the one a planning session runs on, since a single reviewer reports what stands out most on its pass. Each is
 given its class's name and no description of the change: it reads the files as a session that follows them would. The
 session merges the reports and drops duplicates. Their findings are fixed or reported like `/code-review`'s (see
-"Sessions"). Later commits that change a rule get the review again; trivial follow-ups don't.
+"Sessions"). A later commit that changes what a session following the files would do gets the review again; one that
+fixes a typo or a reference, or only applies a finding of the review, doesn't.
 
 **The checklist in `.claude/agents/instruction-reviewer.md` holds classes of defect, not single findings.** When the
 user's review finds a defect of a class it lacks, the class is added in the same PR.

@@ -212,8 +212,8 @@ Before marking the PR ready, with the branch as target (its whole diff against `
 2. **`/code-review` at medium.** Fix the findings; one that isn't fixed is reported (step 3 below).
 3. **Report the findings that weren't applied** and wait for the decision (see "Sessions").
 
-Later commits that change behavior get all three again, `/simplify` first; trivial follow-ups and the commit that
-replaces `.claude/shared/` (see "Hygiene") need none of them.
+Every later commit gets all three again, `/simplify` first, except one that changes only comments, formatting or names,
+one that only applies a finding of these reviews, and the commit that replaces `.claude/shared/` (see "Hygiene").
 
 **Merging needs green CI, once the repository has it.** If the project's "Verification" section defines manual checks
 (game mods do: the game can't run in CI), they also become a checklist in the PR description, confirmed by the user
