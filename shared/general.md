@@ -100,10 +100,10 @@
   the next PR's session or plans the next sub-issue, so that the next worktree gets its own branch's name.
 - **A later PR's session waits for the user.** A turn begun by a merge report can't start a session, so the planning
   session doesn't try: after the clean-up it asks in chat, without a card, and starts the session on the user's reply.
-- **The planning session never archives itself**: the user does. Once the worktree session reports the merge of the
-  issue's last PR (for a parent, its last sub-issue's last PR), the planning session says in chat what is left to
-  discuss (an open question, a follow-up to propose) or that nothing is, so the user knows when it can go. One that has
-  grown too long is replaced by a new session on `main`, which takes over from the issue.
+- **The planning session never archives itself**: the user does. Once the issue's last PR is merged (for a parent, its
+  last sub-issue's last PR), the planning session says in chat what is left to discuss (an open question, a follow-up to
+  propose) or that nothing is, so the user knows when it can go. One that has grown too long is replaced by a new
+  session on `main`, which takes over from the issue.
 - **A broken plan goes back to the planning session.** The worktree session reports what broke, a review comment that
   breaks the plan included. The planning session re-plans with the user, records the revision in the issue and sends it
   on.
