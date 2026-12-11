@@ -263,12 +263,12 @@ before the go-ahead.
   reviewable diff. Exceptions: `git mv`, the language part's formatter, the language's CLI's own project and package
   commands, output of the project's own generators, and the update of `.claude/shared/`.
 - **`.claude/shared/` is replaced as a whole, never edited.** When the shared files change, the update workflow of
-  `claude-instructions` opens the issue and PR for it in every repository on its list. A PR that isn't a draft merges on
-  its own. One that arrives as a draft needs what its issue's checklist lists, in further commits before it's marked
-  ready. The commit that replaces `.claude/shared/` needs no `/simplify` or `/code-review`: the shared files are
-  reviewed in their own repository. A draft's further commits are reviewed like any other change. An update made by hand
-  (see `repository-setup.md`) is committed on its own as `chore(#<issue>): update shared instructions to <short sha>`,
-  naming the fetched commit.
+  `claude-instructions` opens the issue and PR for it in every repository on its list. A PR that arrives ready is merged
+  by the update workflow. One that arrives as a draft needs what its issue's checklist lists, in further commits before
+  it's marked ready, and is then merged like any other PR. The commit that replaces `.claude/shared/` needs no
+  `/simplify` or `/code-review`: the shared files are reviewed in their own repository. A draft's further commits are
+  reviewed like any other change. An update made by hand (see `repository-setup.md`) is committed on its own as
+  `chore(#<issue>): update shared instructions to <short sha>`, naming the fetched commit.
 - **An update issue and its PR are worked on as `update-prs.md` describes**, the shared file next to this one that no
   `CLAUDE.md` imports: an issue titled `Update shared instructions to <short sha>`, opened by the update workflow. The
   planning session reads it before planning one, and the worktree session before working on its PR.

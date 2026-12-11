@@ -31,17 +31,17 @@ repository is a public GitHub repository, `Sephiroth018/claude-instructions`.
   link symbols, and the conventions that need judgment.
 - **A language file names no project.** What only one repository does goes in that repository's Project part.
 - **A change to `shared/` changes every consuming repository's rules.** Its issue says which repositories it affects.
-  Once it's merged, the workflow opens each one's update PR; the planning session checks that the run succeeded and that
-  each of those PRs is merged or waits as a draft for work in its repository, before it reports that nothing is left.
-  While the run is in progress or one of those PRs is neither merged nor a draft, it reports that as what's left and
-  checks again when the user asks; a failed run it reports to the user.
+  Once it's merged, the update workflow opens each one's update PR; the planning session checks that the run succeeded
+  and that each of those PRs is merged or waits as a draft for work in its repository, before it reports that nothing is
+  left. While the run is in progress or one of those PRs is neither merged nor a draft, it reports that as what's left
+  and checks again when the user asks; a failed run it reports to the user.
 - **Several rule changes may share an issue and a PR**, each in a commit of its own, as an exception to "One concern per
   PR": every merge that changes `shared/` opens an update in each consuming repository. The size budget still holds for
   the PR as a whole, and a change to the update workflow keeps a PR of its own, since it can only be tried by running
   it. That PR starts no run: the update workflow first runs on the next merge that changes `shared/`, and that merge's
   planning session checks the run.
 - **A PR that changes `shared/` has a `## Consuming repositories` section** in its description, saying what they have to
-  change besides taking the update: `None`, or a bullet list. The workflow copies the list into every consuming
+  change besides taking the update: `None`, or a bullet list. The update workflow copies the list into every consuming
   repository's issue and fails without the section, so it's written for a reader there: an item names the repositories
   it concerns when that isn't all of them, and refers to an issue here in full (`Sephiroth018/claude-instructions#11`).
   With `None`, an update that changes no configuration fragment and carries no item over merges without anyone there

@@ -6,9 +6,8 @@ follows `general.md`.
 
 ## Working on a draft update PR
 
-- **The update workflow of `claude-instructions` opens the issue and the PR**, the issue titled
-  `Update shared instructions to <short sha>`. The PR's first commit replaces `.claude/shared/`; it's a draft when the
-  issue has a checklist of what the repository has to change besides.
+- **The update PR's first commit replaces `.claude/shared/`**; the PR is a draft when its issue has a checklist of what
+  the repository has to change besides.
 - **Its issue is planned in a planning session**, and its checklist is its plan unless an item needs more.
 - **The worktree session works on the update workflow's branch.** The planning session fetches it
   (`git fetch origin <branch>:<branch>`) and starts the worktree session with it as `source_branch`, the branch the
@@ -19,7 +18,8 @@ follows `general.md`.
 - **It ticks a checklist item in the update issue** once the commit that does it is pushed, editing the description's
   live copy (see "Pull requests" in `general.md`). An item that doesn't concern the repository (one naming other
   repositories, a copy another language part requires) it ticks without a commit, saying why in a comment on the update
-  issue; a draft whose items all don't apply is marked ready with the update commit alone.
+  issue; a draft whose items all don't apply is still worked on in a worktree session, which marks it ready with the
+  update commit alone.
 - **After the merge**, the planning session's clean-up also deletes the fetched branch (`git branch -d <branch>`).
 - **Where a session can't start another one** (see "Sessions" in `general.md`), it branches off the fetched branch
   itself, and its clean-up after the merge deletes the fetched branch too.
@@ -37,4 +37,5 @@ follows `general.md`.
   worktree, since the app would reuse it. The superseded local branches stay for the cherry-pick and are deleted at the
   new PR's merge report; they're unmerged, so the planning session asks the user first (`git branch -D`).
 - **Where a session can't start another one**, it fetches the new PR's branch, branches off it and cherry-picks its own
-  commits as the new PR's worktree session would.
+  commits as the new PR's worktree session would, and after the merge deletes the superseded branches as the planning
+  session would.
