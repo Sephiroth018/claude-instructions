@@ -29,24 +29,24 @@ Tools enforce every rule they can; a rule a tool could check belongs in its conf
 
 ## Lua naming
 
-The usual Lua style, which the APIs of games that embed Lua (Factorio's among them) follow too:
+The usual Lua style, which the APIs of hosts that embed Lua follow too:
 
-- **`snake_case`** for locals, functions, fields, parameters and module files (`export_file.lua`, `write_export`,
-  `is_researched`).
-- **`PascalCase`** only for `---@class` names (`ExportFile`), matching how type definitions name host types
-  (`LuaTechnology`).
-- **`UPPER_SNAKE_CASE`** for module-level constants that never change (`EXPORT_FILE_NAME`).
-- **`_` for a value deliberately ignored** (`for _, technology in pairs(...)`), a `_` prefix for an ignored parameter;
+- **`snake_case`** for locals, functions, fields, parameters and module files (`config_loader.lua`, `load_config`,
+  `is_enabled`).
+- **`PascalCase`** only for `---@class` names (`ConfigLoader`), matching how type definitions name host types
+  (`HostWindow`).
+- **`UPPER_SNAKE_CASE`** for module-level constants that never change (`DEFAULT_CONFIG_PATH`).
+- **`_` for a value deliberately ignored** (`for _, setting in pairs(...)`), a `_` prefix for an ignored parameter;
   never for a value that's used.
 - **A module's table is named after what it is**, the same name as its file, and a `require` result is bound to that
-  name (`local export_file = require("export_file")`).
+  name (`local config_loader = require("config_loader")`).
 
 ## Lua conventions
 
 - **`local` everything.** No globals, except what a host requires to be global.
 - **A module is a file returning one table** (or one function), loaded with `require`; it changes no global state on
-  load. The exception is an entry file the host loads to do that (registering prototypes or event handlers). Functions
-  only the module uses stay `local` to it.
+  load. The exception is an entry file the host loads to do that (registering event handlers). Functions only the module
+  uses stay `local` to it.
 - **Strictly typed: every function carries EmmyLua annotations** (`---@param`, `---@return`), local ones included, and
   `---@type` where a value's type can't be inferred. They're Lua's types, so the type checker can check callers; the
   `incomplete-signature-doc` diagnostic enforces them (a callback passed to a typed API is typed by it). This overrides
