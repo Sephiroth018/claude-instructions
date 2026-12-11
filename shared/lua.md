@@ -25,7 +25,7 @@ Tools enforce every rule they can; a rule a tool could check belongs in its conf
 - **Coverage is measured by LuaCov**, run by `busted --coverage`. `.luacov` sets `include` to the project's own modules,
   since LuaCov otherwise counts busted and every other loaded library too, `includeuntestedfiles` so a module no test
   loads counts as uncovered, and `runreport` so the run writes the report. LuaCov has no threshold of its own: CI reads
-  the report's `Total` line and fails below the threshold, which the workflow holds.
+  the report's `Total` line and fails below the threshold, which `ci.yml` holds.
 
 ## Lua naming
 

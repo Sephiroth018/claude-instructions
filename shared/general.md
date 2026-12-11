@@ -118,8 +118,8 @@ stripped before the file is loaded.
   It reports in chat, posts the changes the user agrees to as a comment on the PR, and then notifies the worktree
   session.
 - **Where a session can't start another one**, it does both parts: after sign-off it branches off an up-to-date `main`
-  itself, or off the fetched workflow's branch for a draft update PR (see "Hygiene"), and renames itself as a worktree
-  session does, and it asks the user about the review findings it didn't apply.
+  itself, or off the update workflow's fetched branch for a draft update PR (see "Hygiene"), and renames itself as a
+  worktree session does, and it asks the user about the review findings it didn't apply.
 
 ### Branches and commits
 
@@ -182,7 +182,8 @@ stripped before the file is loaded.
   the remote branch yourself (no `--delete-branch`, no `git push --delete`): the repository deletes it after the merge,
   and only then does GitHub retarget the PRs stacked on it to `main`; a branch deleted by a client closes them instead.
 - **After merging:** a worktree session reports the merge (see "Sessions"). A session without a planning session (see
-  "Where a session can't start another one") updates `main` (`git pull --prune` on it) and deletes the local branch.
+  "Where a session can't start another one") updates `main` (`git pull --prune` on it) and deletes the local branch, for
+  a draft update PR the fetched one too.
 
 ## Definition of done
 
@@ -266,13 +267,14 @@ run in CI), they also become a checklist in the PR description, ticked by the us
   repository. A draft's further commits are reviewed like any other change. An update made by hand (see
   `repository-setup.md`) is committed on its own as `chore(#<issue>): update shared instructions to <short sha>`, naming
   the fetched commit.
-- **A draft update PR is worked on like any issue's PR, on the workflow's branch.** Its issue is planned in a planning
-  session, and its checklist is its plan unless an item needs more. The planning session fetches the PR's branch
-  (`git fetch origin <branch>:<branch>`) and starts the worktree session with it as `source_branch`, the branch the
-  worktree's own branch is cut from; `branch_name` is the update issue's, as for any PR. The worktree session pushes to
-  the workflow's branch (`git push origin HEAD:<branch>`), takes over the existing PR instead of opening one, and names
-  itself after it: the workflow finds the PR a later update supersedes by its branch's name. After the merge, the
-  planning session's clean-up also deletes the fetched branch (`git branch -d <branch>`).
+- **A draft update PR is worked on like any issue's PR, on the update workflow's branch.** Its issue is planned in a
+  planning session, and its checklist is its plan unless an item needs more. The planning session fetches the PR's
+  branch (`git fetch origin <branch>:<branch>`) and starts the worktree session with it as `source_branch`, the branch
+  the worktree's own branch is cut from; `branch_name` is `<issue>-<short-slug>` with the update issue's number, as for
+  any PR. The worktree session pushes to the update workflow's branch (`git push origin HEAD:<branch>`), since the
+  workflow finds the PR a later update supersedes by that branch's name. It takes over the existing PR instead of
+  opening one and names itself after it. After the merge, the planning session's clean-up also deletes the fetched
+  branch (`git branch -d <branch>`).
 - **Clean up and modernize the code you touch.** Small fixes and current idioms within the lines being changed are part
   of the change; anything beyond them is asked about first.
 - **No dead code.** Delete it rather than comment it out; git keeps the history.

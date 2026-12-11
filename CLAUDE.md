@@ -52,9 +52,10 @@ repository is a public GitHub repository, `Sephiroth018/claude-instructions`.
 The Definition of done's steps 2, 6 and 7, and CI. The workflows' scripts are the repository's only code and have no
 tests, since a workflow can only be tried by running it, so steps 1 and 3-5 don't apply; a PR that changes a workflow
 gets `/simplify` and `/code-review`, the others don't. A change to `csharp.editorconfig` is checked by the C# consuming
-repositories' CI on their draft update PRs. The formatter is Prettier, for the markdown files only:
-`npx prettier@3.10.1 --write .`, with the same version as `ci.yml`'s `--check`. A change to the workflow is checked by
-its first run, on the next merge that changes `shared/` (see "Several rule changes may share an issue and a PR").
+repositories' CI on their update PRs, once those are marked ready. The formatter is Prettier, for the markdown files
+only: `npx prettier@3.10.1 --write .`, with the same version as `ci.yml`'s `--check`. A change to the workflow is
+checked by its first run, on the next merge that changes `shared/` (see "Several rule changes may share an issue and a
+PR").
 
 **A PR that changes `CLAUDE.md`, the README, a markdown file in `shared/` or the subagent's definition is reviewed by
 the `instruction-reviewer` subagent** before it's marked ready, in place of `/code-review`. The session starts it on the
