@@ -8,6 +8,7 @@ Tools enforce every rule they can; a rule a tool could check belongs in its conf
   `Directory.Build.props`, package versions in `Directory.Packages.props` (central package management), the SDK version
   in `global.json`, and tools in `.config/dotnet-tools.json` (`dotnet tool restore`). A new solution takes
   `Directory.Build.props` from an existing one, since it makes the build enforce the rules.
+- **"Builds" in the "Definition of done" is `dotnet build` passing**, with warnings as errors.
 - **The CLI's project, solution and package commands** (`dotnet new`, `dotnet sln add`, `dotnet add package`) are the
   ones "Hygiene" lets change files.
 - **Solution format:** keep a repository's existing one; new repositories use `.slnx`.

@@ -10,6 +10,8 @@ Tools enforce every rule they can; a rule a tool could check belongs in its conf
 - **EmmyLua is the type checker and linter**, run from the command line as `emmylua_check --warnings-as-errors` so its
   results don't depend on anyone's editor (without the flag, warnings don't fail it). `.emmyrc.json` holds the runtime
   version, the library definitions and the enabled diagnostics.
+- **"Loads" in the "Definition of done" is `emmylua_check` passing**, the same run as the static checks, since Lua has
+  no separate build. Loading in the host is a manual check where the project's "Verification" defines one.
 - **The Lua version is the host's**, set in `.emmyrc.json`: an embedded Lua (a game's) is checked against that host's
   version and its API definitions, not a standalone Lua.
 - **Tests, where a project has them, use busted.** Spec files are `<module>_spec.lua` in `spec/`, mirroring the source
