@@ -283,7 +283,7 @@ before the go-ahead.
   deletes the branch, and carries the checklist over to the new issue, commenting "Superseded by" on both. No event
   reaches the worktree session, so it checks before each push and before merging that its PR is still open
   (`gh pr view <nr> --json state`); once it's closed, it stops and reports this to its planning session. That planning
-  session plans the new issue too and keeps its title. The new PR's worktree session cherry-picks the superseded
+  session plans the new issue too and keeps its own title. The new PR's worktree session cherry-picks the superseded
   worktree session's commits (not the update workflow's commit that replaces `.claude/shared/`) and rewords them to the
   new issue's number. Before it starts the new PR's worktree session, the planning session archives the superseded one
   and removes its worktree, since the app would reuse it. The superseded local branches stay for the cherry-pick and are
