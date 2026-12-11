@@ -19,9 +19,10 @@ Tools enforce every rule they can; a rule a tool could check belongs in its conf
   keys). Inspection severities it can't express go in the team-shared ReSharper settings file
   `<solution name>.sln.DotSettings` (named so even for `.slnx`), created when the first one is needed. `.editorconfig`'s
   `end_of_line = lf` matches `.gitattributes`, so formatting checks see the same line endings on every machine.
-- **`.editorconfig` ends with `.claude/shared/csharp.editorconfig`, unchanged:** every rule for `*.cs` files that C#
-  repositories share, the naming rules among them. Above it are only the settings for all files (charset, line endings,
-  indentation) and the repository's own exceptions. An update that changes it lists the copy in its issue's checklist
+- **`.editorconfig` holds `.claude/shared/csharp.editorconfig` as one unchanged block:** every rule for `*.cs` files
+  that C# repositories share, the naming rules among them. Above it are the settings for all files (charset, line
+  endings, indentation) and for other file types; below it are only the repository's own exceptions to its `*.cs` rules,
+  since in an `.editorconfig` a later section wins. An update that changes it lists the copy in its issue's checklist
   (see "Hygiene").
 - **ReSharper Command Line Tools** (`JetBrains.ReSharper.GlobalTools`, a local tool) apply the IDE's rules outside it:
   `jb cleanupcode` is the formatter, `jb inspectcode` reports the inspections. Both run with
