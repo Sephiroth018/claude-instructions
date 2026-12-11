@@ -121,7 +121,9 @@ stripped before the file is loaded.
   session.
 - **Where a session can't start another one**, it does both parts: after sign-off it branches off an up-to-date `main`
   itself, or off the update workflow's fetched branch for a draft update PR (see "Hygiene"), and renames itself as a
-  worktree session does, and it asks the user about the review findings it didn't apply.
+  worktree session does, and it asks the user about the review findings it didn't apply. When its update PR is
+  superseded, it fetches the new PR's branch, branches off it and cherry-picks its own commits as the new PR's worktree
+  session would (see "Hygiene").
 
 ### Branches and commits
 
@@ -278,9 +280,9 @@ before the go-ahead.
   workflow finds the PR a later update supersedes by that branch's name. It takes over the existing PR instead of
   opening one and names itself after it. It ticks a checklist item in the update issue once the commit that does it is
   pushed, editing the description's live copy (see "Pull requests"). An item that doesn't concern the repository (one
-  naming other repositories, a configuration fragment of another language) it ticks without a commit, saying why in a
-  comment on the update issue; a draft whose items all don't apply is marked ready with the update commit alone. After
-  the merge, the planning session's clean-up also deletes the fetched branch (`git branch -d <branch>`).
+  naming other repositories, a copy another language part requires) it ticks without a commit, saying why in a comment
+  on the update issue; a draft whose items all don't apply is marked ready with the update commit alone. After the
+  merge, the planning session's clean-up also deletes the fetched branch (`git branch -d <branch>`).
 - **A later update supersedes an open update PR**, draft or ready: the update workflow closes the PR and its issue,
   deletes the branch, and carries the checklist over to the new issue, commenting "Superseded by" on both. No event
   reaches the worktree session, so it checks before each push and before merging that its PR is still open

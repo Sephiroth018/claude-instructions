@@ -49,9 +49,10 @@ repository is a public GitHub repository, `Sephiroth018/claude-instructions`.
 
 ## Verification
 
-The Definition of done's steps 2, 6 and 7, and CI. The workflows' scripts are the repository's only code and have no
-tests, since a workflow can only be tried by running it, so steps 1 and 3-5 don't apply; a PR that changes a workflow
-gets `/simplify` and `/code-review`, the others don't. A change to `csharp.editorconfig` is checked by the C# consuming
+The Definition of done's steps 2, 6 and 7, and CI. The workflows' scripts are the repository's only code. Steps 1 and 4
+don't apply: they have no tests, since a workflow can only be tried by running it. Steps 3 and 5 don't either: nothing
+builds them and no linter is set up for them, so `/code-review` checks them instead; a PR that changes a workflow gets
+`/simplify` and `/code-review`, the others don't. A change to `csharp.editorconfig` is checked by the C# consuming
 repositories' CI on their update PRs, once those are marked ready. The formatter is Prettier, for the markdown files
 only: `npx prettier@3.10.1 --write .`, with the same version as `ci.yml`'s `--check`. A change to the update workflow is
 checked by its first run, on the next merge that changes `shared/` (see "Several rule changes may share an issue and a

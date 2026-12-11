@@ -39,8 +39,8 @@ For a new repository's first copy, and for an update `claude-instructions` opene
 time) and `git read-tree --prefix=.claude/shared -u FETCH_HEAD:shared`. The first copy is part of the repository's first
 commit; an update gets its own commit (see "Hygiene" in `general.md`).
 
-An update by hand then does what the workflow's issue would have listed, in further commits: it copies each changed
-configuration fragment to where its language part requires it, and carries out the items under
+An update by hand then does what the workflow's issue would have listed, in further commits: where its language part
+requires a file of `.claude/shared/` to be copied elsewhere, it copies each changed one, and carries out the items under
 `## Consuming repositories` in the description of every `claude-instructions` PR merged between the commit the last
 update named (or, before any update, the first commit's body line) and the fetched one
 (`git log --first-parent --oneline <last>..FETCH_HEAD` names their merge commits).
