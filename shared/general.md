@@ -1,5 +1,10 @@
 # General
 
+A `CLAUDE.md` has up to three parts: this General part for any project, a language part for any project in its language,
+and the Project part for its own repository only. Where the Project part overrides a rule of the other two, it wins;
+where a language part overrides a General rule, the language part wins. Instructions never go in HTML comments: they're
+stripped before the file is loaded.
+
 ## Working agreement
 
 - **Plan architecture before building it.** Anything that shapes structure (new projects or layers, dependencies, data

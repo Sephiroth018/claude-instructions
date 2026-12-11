@@ -1,8 +1,5 @@
 # CLAUDE.md — claude-instructions
 
-Two parts: **General** applies to any project, **Project** to this one only; where it overrides a General rule, it wins.
-Instructions never go in HTML comments; they're stripped before this file is loaded.
-
 @shared/general.md
 
 # Project
