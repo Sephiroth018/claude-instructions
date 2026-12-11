@@ -107,15 +107,17 @@ jobs:
 
           # Changed files other than Markdown ones are configuration fragments, copied by hand where
           # CLAUDE.md imports the language file named by the fragment's name up to its first dot.
-          claude_md=$(gh api -H "Accept: application/vnd.github.raw+json" \
-            "repos/$CONSUMING_REPOSITORY/contents/CLAUDE.md" | tr -d '\r')
-          fragment_items=$(comm -23 <(echo "$wanted_files") <(echo "$current_files") |
-            cut -d' ' -f1 | { grep -v '\.md$' || true; } |
-            while read -r fragment; do
-              if grep -qxF "@.claude/shared/${fragment%%.*}.md" <<<"$claude_md"; then
-                echo "- [ ] Update the copy of \`.claude/shared/$fragment\` the language part requires."
-              fi
-            done)
+          fragments=$(comm -23 <(echo "$wanted_files") <(echo "$current_files") |
+            cut -d' ' -f1 | { grep -v '\.md$' || true; })
+          fragment_items=""
+          if [ -n "$fragments" ]; then
+            languages=$(gh api -H "Accept: application/vnd.github.raw+json" \
+              "repos/$CONSUMING_REPOSITORY/contents/CLAUDE.md" | tr -d '\r' |
+              sed -nE 's|^@\.claude/shared/([^/]+)\.md[[:space:]]*$|\1|p')
+            fragment_items=$(awk -F. 'NR == FNR { imported[$0]; next } $1 in imported' \
+              <(echo "$languages") <(echo "$fragments") |
+              sed "s|.*|- [ ] Update the copy of \`.claude/shared/&\` the language part requires.|")
+          fi
 
           # This update supersedes the older ones still open. Their commits are abandoned with
           # their branches, so their checklist items carry over unticked.
