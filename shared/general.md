@@ -145,7 +145,9 @@ stripped before the file is loaded.
   to draft, only the commits made since then may be rewritten: the earlier ones may have been reviewed. `main` is never
   rewritten.
 - **Commits are signed through 1Password's SSH agent.** If a commit or push fails because the agent is locked, stop,
-  tell the user and wait. Don't retry in a loop, and never bypass signing.
+  tell the user and wait. Don't retry in a loop, and never bypass signing. Call `git commit` and `git push` directly,
+  never from a script: through one, 1Password asks for approval on every commit instead of remembering it (observed, not
+  documented).
 
 ### Pull requests
 
