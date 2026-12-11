@@ -205,8 +205,8 @@ Steps 2-5 are what CI runs; running them first keeps CI from being where problem
 Before marking the PR ready, with the branch as target (its whole diff against `main`, not just uncommitted changes):
 
 1. **`/simplify`**, then steps 2-7 again for what it changed. A suggested fix that changes design or scope isn't applied
-   but reported (step 3).
-2. **`/code-review` at medium.** Fix the findings; one that isn't fixed is reported (step 3).
+   but reported (step 3 below).
+2. **`/code-review` at medium.** Fix the findings; one that isn't fixed is reported (step 3 below).
 3. **Report the findings that weren't applied** and wait for the decision (see "Sessions").
 
 Later commits that change behavior get all three again, `/simplify` first; trivial follow-ups and the commit that
