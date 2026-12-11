@@ -117,14 +117,15 @@ stripped before the file is loaded.
   It reports in chat, posts the changes the user agrees to as a comment on the PR, and then notifies the worktree
   session.
 - **Where a session can't start another one**, it does both parts: after sign-off it branches off an up-to-date `main`
-  itself and renames itself as a worktree session does, and it asks the user about the review findings it didn't apply.
+  itself, or off the fetched workflow's branch for a draft update PR (see "Hygiene"), and renames itself as a worktree
+  session does, and it asks the user about the review findings it didn't apply.
 
 ### Branches and commits
 
 - **Never commit to `main`.** Work on the branch the worktree session was started with: `<issue>-<short-slug>`
   (`12-upload-retry-limit`), between the prefix and suffix the app adds, with the lead issue's number when the PR closes
-  several. Each of an issue's PRs has a slug of its own. A draft update PR of `.claude/shared/` stays on the branch the
-  update workflow named (see "Hygiene").
+  several. Each of an issue's PRs has a slug of its own. A draft update PR of `.claude/shared/` is pushed to the branch
+  the update workflow named (see "Hygiene").
 - **Commit messages:** `<type>(#<issue>): <imperative summary>`, with type `feat`, `fix`, `refactor`, `docs`, `test` or
   `chore` (build, dependencies, CI, tooling). Every commit of a PR that closes several issues names them all
   (`fix(#12, #15): …`).
@@ -266,9 +267,11 @@ run in CI), they also become a checklist in the PR description, ticked by the us
   the fetched commit.
 - **A draft update PR is worked on like any issue's PR, on the workflow's branch.** Its issue is planned in a planning
   session, and its checklist is its plan unless an item needs more. The planning session fetches the PR's branch
-  (`git fetch origin <branch>:<branch>`) and starts the worktree session with it as `source_branch`. The worktree
-  session pushes to that branch (`git push origin HEAD:<branch>`), takes over the existing PR instead of opening one,
-  and names itself after it: the workflow finds the PR a later update supersedes by its branch's name.
+  (`git fetch origin <branch>:<branch>`) and starts the worktree session with it as `source_branch`, the branch the
+  worktree's own branch is cut from; `branch_name` is the update issue's, as for any PR. The worktree session pushes to
+  the workflow's branch (`git push origin HEAD:<branch>`), takes over the existing PR instead of opening one, and names
+  itself after it: the workflow finds the PR a later update supersedes by its branch's name. After the merge, the
+  planning session's clean-up also deletes the fetched branch (`git branch -d <branch>`).
 - **Clean up and modernize the code you touch.** Small fixes and current idioms within the lines being changed are part
   of the change; anything beyond them is asked about first.
 - **No dead code.** Delete it rather than comment it out; git keeps the history.
