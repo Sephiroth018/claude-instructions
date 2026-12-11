@@ -16,12 +16,14 @@ Before the rest of the workflow applies:
 3. **Repository settings:** merge commits only (no squash or rebase merging), default merge message from the PR title
    and description, head branches deleted automatically after merging, auto-merge allowed.
 4. **Ruleset on `main`:** changes only through PRs, signed commits required, no force pushes or deletion, and the CI
-   checks required once CI exists.
+   checks required once CI exists (see step 6).
 5. **Labels:** delete `good first issue`, `help wanted`, `accessibility` and `invalid`; add `chore` (build, tooling,
    dependencies), `refactor` (restructuring without behavior change) and `research` (finding out how something works
    before building on it). Work that is only about tests gets `enhancement` or `chore`.
-6. **CI** is a GitHub Actions workflow, `.github/workflows/ci.yml`, running on pushes to `main` and on PRs, but not on
-   drafts: every job has `if: ${{ !github.event.pull_request.draft }}`, and the `pull_request` trigger has
+6. **CI isn't part of the first commit**: it comes later, through the workflow, in an issue and PR of its own once
+   there's something to build or check, and after that merge the ruleset of step 4 gains its checks as required. It's a
+   GitHub Actions workflow, `.github/workflows/ci.yml`, running on pushes to `main` and on PRs, but not on drafts: every
+   job has `if: ${{ !github.event.pull_request.draft }}`, and the `pull_request` trigger has
    `types: [opened, synchronize, reopened, ready_for_review]`.
 7. **No Dependabot or other scheduled workflows**: they use up Actions minutes even on an abandoned repository.
 8. **Register the repository in `claude-instructions`** with an issue there: its update workflow's list gets the
