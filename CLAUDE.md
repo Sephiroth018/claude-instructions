@@ -63,12 +63,12 @@ issue and a PR").
 
 **A PR that changes `CLAUDE.md`, the README, a markdown file in `shared/` or the subagent's definition is reviewed by
 the `instruction-reviewer` subagent** before it's marked ready, in place of `/code-review`, or besides it when the PR
-also changes a workflow. A review round is one reviewer per class of its checklist, started in parallel on the strongest
-model, the one a planning session runs on, since a single reviewer reports what stands out most on its pass. Each is
+also changes a workflow. A review round is one reviewer per class of its checklist, since a single reviewer reports what
+stands out most on its pass, started in parallel on the strongest model, the one a planning session runs on. Each is
 given its class's name and no description of the change: it reads the files as a session that follows them would. The
 session merges the reports and drops duplicates. Their findings are fixed or reported like `/code-review`'s (see
-"Sessions"). A later commit that changes what a session following the files would do gets the review again; one that
-fixes a typo or a reference, or only applies a finding of the review, doesn't.
+"Sessions"). A later commit that changes what a session following the files would do gets a whole review round again;
+one that fixes a typo or a reference, or only applies a finding of the review, doesn't.
 
 **The checklist in `.claude/agents/instruction-reviewer.md` holds classes of defect, not single findings.** When the
 user's review finds a defect of a class it lacks, the class is added in the same PR.
