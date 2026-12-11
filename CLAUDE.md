@@ -52,14 +52,14 @@ don't apply. The formatter is Prettier, for the markdown files only: `npx pretti
 version as `ci.yml`'s `--check`. A change to the workflow can only be tried by running it: after the merge, read its run
 and the PRs it opened.
 
-**A PR that changes `CLAUDE.md`, the README or a markdown file in `shared/` is reviewed by the `instruction-reviewer`
-subagent** before it's marked ready, in place of `/code-review`. The session starts it on the strongest model, the one a
-planning session runs on, and gives it no description of the change: it reads the files as a session that follows them
-would. Its findings are fixed or reported like `/code-review`'s (see "Sessions"). Later commits that change a rule get
-the review again; trivial follow-ups don't.
+**A PR that changes `CLAUDE.md`, the README, a markdown file in `shared/` or the subagent's definition is reviewed by
+the `instruction-reviewer` subagent** before it's marked ready, in place of `/code-review`. The session starts it on the
+strongest model, the one a planning session runs on, and gives it no description of the change: it reads the files as a
+session that follows them would. Its findings are fixed or reported like `/code-review`'s (see "Sessions"). Later
+commits that change a rule get the review again; trivial follow-ups don't.
 
-**The checklist holds classes of defect, not single findings.** When the user's review finds a defect of a class it
-lacks, the class is added in the same PR.
+**The checklist in `.claude/agents/instruction-reviewer.md` holds classes of defect, not single findings.** When the
+user's review finds a defect of a class it lacks, the class is added in the same PR.
 
 ## Versioning
 
