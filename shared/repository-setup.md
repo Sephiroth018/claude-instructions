@@ -7,7 +7,8 @@ shared files by hand.
 
 Before the rest of the workflow applies:
 
-1. **First commit, directly on `main` and without an issue** (`chore: set up repository`): `CLAUDE.md` importing the
+1. **First commit, directly on `main` and without an issue** (`chore: set up repository`, with a body line
+   `Shared instructions: <short sha>` naming the fetched commit of `claude-instructions`): `CLAUDE.md` importing the
    shared files, with a Project part as "The Project part" in `general.md` describes, their copy in `.claude/shared/`
    (see "Copying the shared files by hand"), the stack's standard `.gitignore`, a `.gitattributes` fixing line endings
    to LF on every machine (`* text=auto eol=lf`, CRLF only for `.cmd`/`.bat`), a README with the project goal and the AI
@@ -38,5 +39,6 @@ commit; an update gets its own commit (see "Hygiene" in `general.md`).
 
 An update by hand then does what the workflow's issue would have listed, in further commits: it copies each changed
 configuration fragment to where its language part requires it, and carries out the `## Consuming repositories` items of
-every `claude-instructions` PR merged between the commit the last update named and the fetched one
-(`git log --first-parent --oneline <last>..FETCH_HEAD` names their merge commits).
+every `claude-instructions` PR merged between the commit the last update named (or, before any update, the first
+commit's body line) and the fetched one (`git log --first-parent --oneline <last>..FETCH_HEAD` names their merge
+commits).
