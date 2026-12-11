@@ -109,11 +109,9 @@ stripped before the file is loaded.
 - **The planning session never archives itself**: the user does, since a session that archives itself disappears before
   the user has read its last report. Once the issue's last PR is merged (for a parent, its last sub-issue's last PR),
   the planning session says in chat what is left to discuss (an open question, a follow-up to propose) or that nothing
-  is, so the user knows when it can go. One that has grown too long is replaced by a new session on `main`, which takes
-  over from the issue.
-- **A broken plan goes back to the planning session.** The worktree session reports what broke, a review comment that
-  breaks the plan included. The planning session re-plans with the user, records the revision in the issue and sends it
-  on.
+  is, so the user knows when it can go.- **A broken plan goes back to the planning session.** The worktree session
+  reports what broke, a review comment that breaks the plan included. The planning session re-plans with the user,
+  records the revision in the issue and sends it on.
 - **The planning session reviews a PR in depth on request**: it knows the whole plan and what went wrong along the way.
   It reports in chat, posts the changes the user agrees to as a comment on the PR, and then notifies the worktree
   session.
