@@ -230,8 +230,8 @@ before the go-ahead.
 - **Types say what things are.** A concept several types share is a shared type: a base for the common fields, an
   interface for a role unrelated types play. Judge by concept, not by whether code uses the shared part today. Two types
   that merely look alike stay separate.
-- **A choice is structure, not nullable fields.** "Only the fields its type uses are set" means one derived type per
-  case. Fields that are null together become one nullable nested type.
+- **A choice is structure, not nullable fields.** A type whose fields are set only for some of its cases becomes one
+  derived type per case. Fields that are null together become one nullable nested type.
 - **Pure logic in the middle, side effects at the edges.** I/O, external systems, time and randomness stay at the
   boundaries, so the core is testable without them.
 - **Diagnostic logging isn't a side effect here.** Core code logs through the project's logger at the decision it
