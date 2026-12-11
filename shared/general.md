@@ -103,7 +103,8 @@ stripped before the file is loaded.
 - **The planning session updates `main` when a merge is reported** (`git pull --prune`), archives the worktree session
   and removes its worktree (`git worktree remove`, never with `--force`) and local branch (`git branch -d`). A worktree
   that git refuses to remove holds uncommitted changes: it tells the user instead. All this comes before it asks about
-  the next PR's session or plans the next sub-issue, so that the next worktree gets its own branch's name.
+  the next PR's session or plans the next sub-issue: archiving a session leaves its worktree behind, and the app reuses
+  a leftover worktree, with its old branch, for the next session.
 - **A later PR's session waits for the user.** A turn begun by a merge report can't start a session, so the planning
   session doesn't try: after the clean-up it asks in chat and starts the session on the user's reply.
 - **The planning session never archives itself**: the user does, since a session that archives itself disappears before
