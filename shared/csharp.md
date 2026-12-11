@@ -6,8 +6,10 @@ Tools enforce every rule they can; a rule a tool could check belongs in its conf
 
 - **SDK-style projects, built and tested with `dotnet`**, also for .NET Framework targets. Shared settings live in
   `Directory.Build.props`, package versions in `Directory.Packages.props` (central package management), the SDK version
-  in `global.json`, and tools in `.config/dotnet-tools.json` (`dotnet tool restore`). A new solution takes
-  `Directory.Build.props` from an existing one, since it makes the build enforce the rules.
+  in `global.json`, and tools in `.config/dotnet-tools.json` (`dotnet tool restore`). `Directory.Build.props` sets
+  `LangVersion` `latest`, `Nullable` `enable`, `TreatWarningsAsErrors` `true`, `AnalysisLevel` `latest-recommended` and
+  `EnforceCodeStyleInBuild` `true`, since these make the build enforce the rules; anything else in it is the project's
+  own.
 - **"Builds" in the "Definition of done" is `dotnet build` passing**, with warnings as errors.
 - **The CLI's project, solution and package commands** (`dotnet new`, `dotnet sln add`, `dotnet add package`) are the
   ones "Hygiene" lets change files.
