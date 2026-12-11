@@ -82,7 +82,7 @@
   `Implement #<nr>: <issue title>`, with the PR's branch as `branch_name` (see "Branches and commits") and a brief that
   links the issue and names the PR. The worktree session implements the plan as the issue records it, opens the PR,
   renames itself to `PR #<nr>: <issue title>` with the PR's number, and takes the PR to the merge, review comments
-  included.
+  included. A draft update PR of `.claude/shared/` keeps the branch and PR the update workflow opened (see "Hygiene").
 - **The worktree session reports the merge to the planning session** as a message to that session (`SendMessage`, to the
   id the app's linked-sessions note gives), right after the merge and before telling the user. Its own chat and files
   don't reach the planning session. The report holds the merge commit and anything the session found that the plan
@@ -118,7 +118,8 @@
 
 - **Never commit to `main`.** Work on the branch the worktree session was started with: `<issue>-<short-slug>`
   (`12-upload-retry-limit`), between the prefix and suffix the app adds, with the lead issue's number when the PR closes
-  several. Each of an issue's PRs has a slug of its own.
+  several. Each of an issue's PRs has a slug of its own. A draft update PR of `.claude/shared/` stays on the branch the
+  update workflow named (see "Hygiene").
 - **Commit messages:** `<type>(#<issue>): <imperative summary>`, with type `feat`, `fix`, `refactor`, `docs`, `test` or
   `chore` (build, dependencies, CI, tooling). Every commit of a PR that closes several issues names them all
   (`fix(#12, #15): …`).
@@ -139,10 +140,11 @@
 
 ### Pull requests
 
-- **Open a draft PR into `main`** right after the branch's first commit. Its title follows the commit message format; it
-  becomes the merge commit's message. The description starts with `Closes #<issue>`, or with `Part of #<issue>` when it
-  isn't the issue's last PR, with `Closes` repeated per issue when there are several (`Closes #12, closes #15`;
-  `Part of #12, #15`); title and description may stay provisional while it's a draft.
+- **Open a draft PR into `main`** right after the branch's first commit, unless the update workflow opened it (see
+  "Hygiene"). Its title follows the commit message format; it becomes the merge commit's message. The description starts
+  with `Closes #<issue>`, or with `Part of #<issue>` when it isn't the issue's last PR, with `Closes` repeated per issue
+  when there are several (`Closes #12, closes #15`; `Part of #12, #15`); title and description may stay provisional
+  while it's a draft.
 - **Mark the PR ready for review** once the change is done (see "Definition of done"), with its title and description
   final. The description explains what the code can't (why, rejected alternatives, risks, how it was verified, what
   deserves a close look). A topic with nothing to say is left out, not filled with "none". No file-by-file list.
@@ -256,6 +258,11 @@ run in CI), they also become a checklist in the PR description, ticked by the us
   repository. A draft's further commits are reviewed like any other change. An update made by hand (see
   `repository-setup.md`) is committed on its own as `chore(#<issue>): update shared instructions to <short sha>`, naming
   the fetched commit.
+- **A draft update PR is worked on like any issue's PR, on the workflow's branch.** Its issue is planned in a planning
+  session, and its checklist is its plan unless an item needs more. The planning session fetches the PR's branch
+  (`git fetch origin <branch>:<branch>`) and starts the worktree session with it as `source_branch`. The worktree
+  session pushes to that branch (`git push origin HEAD:<branch>`), takes over the existing PR instead of opening one,
+  and names itself after it: the workflow finds the PR a later update supersedes by its branch's name.
 - **Clean up and modernize the code you touch.** Small fixes and current idioms within the lines being changed are part
   of the change; anything beyond them is asked about first.
 - **No dead code.** Delete it rather than comment it out; git keeps the history.
