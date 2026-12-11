@@ -62,7 +62,8 @@ stripped before the file is loaded.
   started on, holds the plan and every later decision; each other issue gets a comment that links to it. The branch and
   the session titles carry only the lead's number; commit messages and the PR's title and description name every issue.
   Issues that only touch the same code stay separate.
-- **Splitting is also ordering.** What can't land partially is scheduled before the work that makes it big.
+- **Splitting is also ordering.** A change that can't land in parts is scheduled before the work that would make it too
+  big for one PR.
 - **The issue records every decision about it.** Signed-off plans and later decisions go into the description while work
   hasn't started, and into a new comment once it has.
 - **An issue's title says what it delivers now.** Check it after every edit of the description and correct it when the
