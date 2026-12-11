@@ -90,7 +90,7 @@ stripped before the file is loaded.
   `Implement #<nr>: <issue title>`, with the PR's branch as `branch_name` (see "Branches and commits") and a brief that
   links the issue and names the PR. The worktree session implements the plan as the issue records it, opens the PR,
   renames itself to `PR #<nr>: <issue title>` with the PR's number, and takes the PR to the merge, review comments
-  included. A draft update PR of `.claude/shared/` keeps the branch and PR the update workflow opened (see "Hygiene").
+  included. A draft update PR keeps the branch and PR the update workflow opened (see `update-prs.md`).
 - **The worktree session reports the merge to the planning session** as a message to that session (`SendMessage`, to the
   id the app's linked-sessions note gives), right after the merge and before telling the user. Its own chat and files
   don't reach the planning session. The report holds the merge commit and anything the session found that the plan
@@ -120,17 +120,15 @@ stripped before the file is loaded.
   It reports in chat, posts the changes the user agrees to as a comment on the PR, and then notifies the worktree
   session.
 - **Where a session can't start another one**, it does both parts: after sign-off it branches off an up-to-date `main`
-  itself, or off the update workflow's fetched branch for a draft update PR (see "Hygiene"), and renames itself as a
-  worktree session does, and it asks the user about the review findings it didn't apply. When its update PR is
-  superseded, it fetches the new PR's branch, branches off it and cherry-picks its own commits as the new PR's worktree
-  session would (see "Hygiene").
+  itself (for a draft update PR, see `update-prs.md`), renames itself as a worktree session does, and asks the user
+  about the review findings it didn't apply.
 
 ### Branches and commits
 
 - **Never commit to `main`.** Work on the branch the worktree session was started with: `<issue>-<short-slug>`
   (`12-upload-retry-limit`), between the prefix and suffix the app adds, with the lead issue's number when the PR closes
-  several. Each of an issue's PRs has a slug of its own. A draft update PR of `.claude/shared/` is pushed to the branch
-  the update workflow named (see "Hygiene").
+  several. Each of an issue's PRs has a slug of its own. A draft update PR is pushed to the branch the update workflow
+  named (see `update-prs.md`).
 - **Commit messages:** `<type>(#<issue>): <imperative summary>`, with type `feat`, `fix`, `refactor`, `docs`, `test` or
   `chore` (build, dependencies, CI, tooling). Every commit of a PR that closes several issues names them all
   (`fix(#12, #15): …`).
@@ -152,10 +150,10 @@ stripped before the file is loaded.
 ### Pull requests
 
 - **Open a draft PR into `main`** right after the branch's first commit, unless the update workflow opened it (see
-  "Hygiene"). Its title follows the commit message format; it becomes the merge commit's message. The description starts
-  with `Closes #<issue>`, or with `Part of #<issue>` when it isn't the issue's last PR, with `Closes` repeated per issue
-  when there are several (`Closes #12, closes #15`; `Part of #12, #15`); title and description may stay provisional
-  while it's a draft.
+  `update-prs.md`). Its title follows the commit message format; it becomes the merge commit's message. The description
+  starts with `Closes #<issue>`, or with `Part of #<issue>` when it isn't the issue's last PR, with `Closes` repeated
+  per issue when there are several (`Closes #12, closes #15`; `Part of #12, #15`); title and description may stay
+  provisional while it's a draft.
 - **Mark the PR ready for review** once the change is done (see "Definition of done"), with its title and description
   final. The description explains what the code can't (why, rejected alternatives, risks, how it was verified, what
   deserves a close look). A topic with nothing to say is left out, not filled with "none". No file-by-file list.
@@ -186,8 +184,7 @@ stripped before the file is loaded.
   the remote branch yourself (no `--delete-branch`, no `git push --delete`): the repository deletes it after the merge,
   and only then does GitHub retarget the PRs stacked on it to `main`; a branch deleted by a client closes them instead.
 - **After merging:** a worktree session reports the merge (see "Sessions"). A session without a planning session (see
-  "Where a session can't start another one") updates `main` (`git pull --prune` on it) and deletes the local branch, for
-  a draft update PR the fetched one too.
+  "Where a session can't start another one") updates `main` (`git pull --prune` on it) and deletes the local branch.
 
 ## Definition of done
 
@@ -272,26 +269,9 @@ before the go-ahead.
   reviewed in their own repository. A draft's further commits are reviewed like any other change. An update made by hand
   (see `repository-setup.md`) is committed on its own as `chore(#<issue>): update shared instructions to <short sha>`,
   naming the fetched commit.
-- **A draft update PR is worked on like any issue's PR, on the update workflow's branch.** Its issue is planned in a
-  planning session, and its checklist is its plan unless an item needs more. The planning session fetches the PR's
-  branch (`git fetch origin <branch>:<branch>`) and starts the worktree session with it as `source_branch`, the branch
-  the worktree's own branch is cut from; `branch_name` is `<issue>-<short-slug>` with the update issue's number, as for
-  any PR. The worktree session pushes to the update workflow's branch (`git push origin HEAD:<branch>`), since the
-  workflow finds the PR a later update supersedes by that branch's name. It takes over the existing PR instead of
-  opening one and names itself after it. It ticks a checklist item in the update issue once the commit that does it is
-  pushed, editing the description's live copy (see "Pull requests"). An item that doesn't concern the repository (one
-  naming other repositories, a copy another language part requires) it ticks without a commit, saying why in a comment
-  on the update issue; a draft whose items all don't apply is marked ready with the update commit alone. After the
-  merge, the planning session's clean-up also deletes the fetched branch (`git branch -d <branch>`).
-- **A later update supersedes an open update PR**, draft or ready: the update workflow closes the PR and its issue,
-  deletes the branch, and carries the checklist over to the new issue, commenting "Superseded by" on both. No event
-  reaches the worktree session, so it checks before each push and before merging that its PR is still open
-  (`gh pr view <nr> --json state`); once it's closed, it stops and reports this to its planning session. That planning
-  session plans the new issue too and keeps its own title. The new PR's worktree session cherry-picks the superseded
-  worktree session's commits (not the update workflow's commit that replaces `.claude/shared/`) and rewords them to the
-  new issue's number. Before it starts the new PR's worktree session, the planning session archives the superseded one
-  and removes its worktree, since the app would reuse it. The superseded local branches stay for the cherry-pick and are
-  deleted at the new PR's merge report; they're unmerged, so the planning session asks the user first (`git branch -D`).
+- **An update issue and its PR are worked on as `update-prs.md` describes**, the shared file next to this one that no
+  `CLAUDE.md` imports: an issue titled `Update shared instructions to <short sha>`, opened by the update workflow. The
+  planning session reads it before planning one, and the worktree session before working on its PR.
 - **Clean up and modernize the code you touch.** Small fixes and current idioms within the lines being changed are part
   of the change; anything beyond them is asked about first.
 - **No dead code.** Delete it rather than comment it out; git keeps the history.

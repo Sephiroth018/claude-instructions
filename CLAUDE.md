@@ -10,9 +10,9 @@ repository is a public GitHub repository, `Sephiroth018/claude-instructions`.
 ## Structure
 
 - **`shared/` holds the shared files and nothing else, in no subfolders:** the General part, one file per language
-  starting with its part's `#` heading, `repository-setup.md`, which no `CLAUDE.md` imports, and the configuration
-  fragments a language part requires its repositories to copy. A consuming repository's `.claude/shared/` is a copy of
-  this folder as a whole.
+  starting with its part's `#` heading, `repository-setup.md` and `update-prs.md`, which no `CLAUDE.md` imports, and the
+  configuration fragments a language part requires its repositories to copy. A consuming repository's `.claude/shared/`
+  is a copy of this folder as a whole.
 - **This repository has no `.claude/shared/`**: its `CLAUDE.md` imports `shared/general.md` directly, and it uses no
   language part.
 - **The update workflow, `.github/workflows/update-consuming-repositories.yml`, lists the consuming repositories** and,
@@ -22,13 +22,13 @@ repository is a public GitHub repository, `Sephiroth018/claude-instructions`.
 
 ## Writing shared files
 
-- **`general.md` and `repository-setup.md` name no language, no language's tools and no consuming repository.** They do
-  name what every repository's workflow uses: git, GitHub, 1Password and Claude Code. Where a rule of `general.md`
-  depends on the language, it says "the language part" and every language file answers it: the formatter, the language's
-  CLI's project and package commands, what "builds or loads" means, the type checker or linter, the test framework and
-  its parameterized tests, the mocking library and what it can't reach, the coverage tool and where its threshold is
-  set, how tests reach internals, test names and layout, naming and casing, how doc comments link symbols, and the
-  conventions that need judgment.
+- **`general.md`, `repository-setup.md` and `update-prs.md` name no language, no language's tools and no consuming
+  repository.** They do name what every repository's workflow uses: git, GitHub, 1Password and Claude Code. Where a rule
+  of `general.md` depends on the language, it says "the language part" and every language file answers it: the
+  formatter, the language's CLI's project and package commands, what "builds or loads" means, the type checker or
+  linter, the test framework and its parameterized tests, the mocking library and what it can't reach, the coverage tool
+  and where its threshold is set, how tests reach internals, test names and layout, naming and casing, how doc comments
+  link symbols, and the conventions that need judgment.
 - **A language file names no project.** What only one repository does goes in that repository's Project part.
 - **A change to `shared/` changes every consuming repository's rules.** Its issue says which repositories it affects.
   Once it's merged, the workflow opens each one's update PR; the planning session checks that the run succeeded and that
