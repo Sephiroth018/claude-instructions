@@ -35,3 +35,8 @@ For a new repository's first copy, and for an update `claude-instructions` opene
 `git fetch https://github.com/Sephiroth018/claude-instructions main`, then `git rm -r -q .claude/shared` (not the first
 time) and `git read-tree --prefix=.claude/shared -u FETCH_HEAD:shared`. The first copy is part of the repository's first
 commit; an update gets its own commit (see "Hygiene" in `general.md`).
+
+An update by hand then does what the workflow's issue would have listed, in further commits: it copies each changed
+configuration fragment to where its language part requires it, and carries out the `## Consuming repositories` items of
+every `claude-instructions` PR merged between the commit the last update named and the fetched one
+(`git log --first-parent --oneline <last>..FETCH_HEAD` names their merge commits).
