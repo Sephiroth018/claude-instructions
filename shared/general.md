@@ -274,8 +274,9 @@ the go-ahead.
   the worktree's own branch is cut from; `branch_name` is `<issue>-<short-slug>` with the update issue's number, as for
   any PR. The worktree session pushes to the update workflow's branch (`git push origin HEAD:<branch>`), since the
   workflow finds the PR a later update supersedes by that branch's name. It takes over the existing PR instead of
-  opening one and names itself after it. After the merge, the planning session's clean-up also deletes the fetched
-  branch (`git branch -d <branch>`).
+  opening one and names itself after it. It ticks a checklist item in the update issue once the commit that does it is
+  pushed, editing the description's live copy (see "Pull requests"). After the merge, the planning session's clean-up
+  also deletes the fetched branch (`git branch -d <branch>`).
 - **A later update supersedes a draft update PR**: the update workflow closes the PR and its issue, deletes the branch,
   and carries the checklist over to the new issue, commenting "Superseded by" on both. No event reaches the worktree
   session, so it checks before each push that its PR is still open (`gh pr view <nr> --json state`); once it's closed,
