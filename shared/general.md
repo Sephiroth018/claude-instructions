@@ -186,7 +186,8 @@ stripped before the file is loaded.
 ## Definition of done
 
 A draft's commits only have to meet the per-commit rule (see "Branches and commits"). A change is done when all of these
-hold, checked in this order before the PR is marked ready and before every later push:
+hold, checked in this order before the PR is marked ready and before every later push (a project without tests skips
+steps 1 and 4, see "Testing"):
 
 1. **Tests cover the new or changed behavior** (see "Testing"). A gap means the change isn't done.
 2. **Formatted** with the language part's formatter, on the changed files.
@@ -370,6 +371,8 @@ an external fact with its source (e.g. the API member it comes from).
 
 ## Testing
 
+- **A project without tests is exempt** from this section and from steps 1 and 4 of the "Definition of done", when its
+  "Verification" section says it has none and why.
 - **A bug fix starts with a failing test** that reproduces it, committed together with the fix.
 - **Test behavior through the non-private API**, internals included, not implementation details. How tests reach
   internals is in the language part; never through hacks that break encapsulation.
