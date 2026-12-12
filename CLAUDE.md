@@ -68,9 +68,8 @@ stands out most on its pass, started in parallel on the strongest model, the one
 prompt names its class and tells it to review for that class only and report per section, since a subagent runs on the
 definition loaded when the session started, not the branch's. The prompt holds no description of the change: the
 reviewer reads the files as a session that follows them would. The session merges the reports and drops duplicates.
-Their findings are fixed or reported like `/code-review`'s (see "Sessions"). A later commit that changes what a session
-following the files would do gets a whole review round again; one that fixes a typo or a reference, or only applies a
-finding of the review, doesn't.
+Their findings are fixed or reported like `/code-review`'s (see "Sessions"). Every later commit gets a whole review
+round again, except one that only fixes a typo, a reference or formatting, or only applies a finding of the review.
 
 **The checklist in `.claude/agents/instruction-reviewer.md` holds classes of defect, not single findings.** When the
 user's review finds a defect of a class it lacks, the class is added in the same PR.
