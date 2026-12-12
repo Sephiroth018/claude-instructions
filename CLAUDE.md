@@ -22,6 +22,9 @@ repository is a public GitHub repository, `Sephiroth018/claude-instructions`.
   on a push to `main` that changes `shared/`, opens each one's update issue and PR. It writes to them with the secret
   `CONSUMING_REPOSITORIES_TOKEN`, a fine-grained personal access token of the user's. A new consuming repository is
   added to its list and to the token, and has auto-merge allowed.
+- **The workflows' scripts are bash**, starting with `set -euo pipefail`, with `snake_case` variables, upper case for
+  environment variables, and comments that name symbols plainly: the naming and conventions `general.md` leaves to a
+  language part. Bash has no CLI project or package commands.
 
 ## Writing shared files
 
@@ -42,25 +45,25 @@ repository is a public GitHub repository, `Sephiroth018/claude-instructions`.
 - **Several rule changes may share an issue and a PR**, each in a commit of its own, as an exception to "One concern per
   PR": every merge that changes `shared/` opens an update in each consuming repository. The size budget still holds for
   the PR as a whole, and a change to the update workflow keeps a PR of its own, since it can only be tried by running
-  it. That PR starts no run: the update workflow first runs on the next merge that changes `shared/`, and that merge's
-  planning session checks the run.
+  it. That PR starts no run: the changed update workflow runs for the first time on the next merge that changes
+  `shared/`, and that merge's planning session checks the run.
 - **A PR that changes `shared/` has a `## Consuming repositories` section** in its description, saying what they have to
   change besides taking the update: `None`, or a bullet list. The update workflow copies the list into every consuming
   repository's issue and fails without the section, so it's written for a reader there: an item names the repositories
   it concerns when that isn't all of them, and refers to an issue here in full (`Sephiroth018/claude-instructions#11`).
-  With `None`, an update that changes no configuration fragment and carries no item over merges without anyone there
-  looking at it, so whatever a Project part might need goes into the list.
+  With `None`, an update merges without anyone there looking at it when it changes no configuration fragment and no item
+  is carried over from an update PR it supersedes (see `update-prs.md`), so whatever a Project part might need goes into
+  the list.
 
 ## Verification
 
 The Definition of done's steps 2, 6 and 7, and CI. The workflows' scripts are the repository's only code. Steps 1 and 4
 don't apply: the scripts have no tests, since a workflow can only be tried by running it. Steps 3 and 5 don't either:
-nothing builds them and no linter is set up for them, so `/code-review` checks them instead; a PR that changes a
-workflow gets `/simplify` and `/code-review`, the others don't. A change to `csharp.editorconfig` is checked by the C#
+nothing builds the scripts and no linter is set up for them, so a PR that changes a workflow gets `/simplify` and
+`/code-review` in place of these steps, and the others don't. A change to `csharp.editorconfig` is checked by the C#
 consuming repositories' CI on their update PRs, once those are marked ready. The formatter is Prettier, for the markdown
 files only: `npx prettier@3.10.1 --write .`, with the same version as `ci.yml`'s `--check`. A change to the update
-workflow is checked by its first run, on the next merge that changes `shared/` (see "Several rule changes may share an
-issue and a PR").
+workflow is checked by its first run (see "Several rule changes may share an issue and a PR").
 
 **A PR that changes `CLAUDE.md`, the README, a markdown file in `shared/` or the subagent's definition is reviewed by
 the `instruction-reviewer` subagent** before it's marked ready, in place of `/code-review`, or besides it when the PR

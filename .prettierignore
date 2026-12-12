@@ -2,3 +2,5 @@
 *
 !*/
 !*.md
+# Other sessions' checkouts, inside the main checkout.
+.claude/worktrees/
