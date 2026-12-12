@@ -25,7 +25,7 @@ Tools enforce every rule they can; a rule a tool could check belongs in its conf
   since in an `.editorconfig` a later section wins. An update that changes it lists the copy in its issue's checklist
   (see "Hygiene").
 - **ReSharper Command Line Tools** (`JetBrains.ReSharper.GlobalTools`, a local tool) apply the IDE's rules outside it:
-  `jb cleanupcode` is the formatter, `jb inspectcode` reports the inspections. Both run with
+  `jb cleanupcode` is the formatter, `jb inspectcode` is the linter, reporting the inspections. Both run with
   `--disable-settings-layers="GlobalAll;GlobalPerProduct;SolutionPersonal;ProjectPersonal"`, locally and in CI, so only
   the shared layers apply and their results don't depend on anyone's IDE settings. Not `--no-buildin-settings`: it also
   drops the shared `.sln.DotSettings`.

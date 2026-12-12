@@ -210,7 +210,7 @@ steps 1 and 4, see "Testing"):
 2. **Formatted** with the language part's formatter, on the changed files.
 3. **Builds or loads** with no errors or warnings.
 4. **All tests pass.**
-5. **Static checks are clean:** the language part's linter or inspections report nothing at warning level or above.
+5. **Static checks are clean:** the language part's type checker or linter reports nothing at warning level or above.
 6. **Nothing is left stale:** comments next to changed code, the README and `CLAUDE.md` (commands, architecture, its
    glossary if it has one) still match, and the Project part gained what the change learned and nothing the code already
    says (see "The Project part").
