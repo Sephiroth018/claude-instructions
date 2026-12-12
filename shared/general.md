@@ -44,7 +44,7 @@ stripped before the file is loaded.
   in `claude-instructions`: when a change belongs in one, say so.
 - **A new repository is set up by `repository-setup.md`**, the shared file next to this one that no `CLAUDE.md` imports.
   Read it before setting one up or copying the shared files by hand; a new repository has no copy yet, so it reads the
-  file from `claude-instructions`.
+  file from `claude-instructions` (`Sephiroth018/claude-instructions` on GitHub).
 
 ## Source control
 
@@ -69,7 +69,7 @@ stripped before the file is loaded.
   Such a change is scheduled before that work, while it still fits one PR: a rename across the code base lands before
   the features that would add more uses of the old name and grow it past the size budget.
 - **The issue records every decision about it.** Signed-off plans and later decisions go into the description until the
-  issue's first worktree session is started, and into a new comment after that.
+  branch of the issue's first PR is created, and into a new comment after that.
 - **An issue's title says what it delivers now.** Check it after every edit of the description and every decision
   recorded in a comment, and correct it when the scope moved: planning sessions pick related issues by their titles.
 - **Labels:** apply the repo's existing labels that fit; ask before creating a new one. They describe what the issue is,
@@ -90,8 +90,8 @@ stripped before the file is loaded.
   projects"), and whether another open issue overlaps it, going by the titles and reading the ones that might. It
   reports what it found and asks. Two issues that are one concern are planned together (see "One concern per PR").
   Issues that only touch the same code are ordered or share a parent, and each keeps its own PRs.
-- **Each PR is implemented in a worktree session of its own**, on the model one tier below the planning session's. The
-  planning session starts it after sign-off in the Claude Code desktop app (the app), with `start_session` and
+- **Each PR is implemented in a worktree session of its own**, on the model one tier below the planning session's. After
+  sign-off, the planning session starts it in the Claude Code desktop app (the app) with `start_session` and
   `use_worktree`, titled `Implement #<nr>: <issue title>`, with the PR's branch as `branch_name` (see "Branches and
   commits") and a brief that links the issue and names the PR. The worktree session implements the plan as the issue
   records it, opens the PR, renames itself to `PR #<nr>: <issue title>` with the PR's number, and takes the PR to the
@@ -130,9 +130,9 @@ stripped before the file is loaded.
   session.
 - **Where a session can't start another one**, it does the planning session's part and the worktree session's: after
   sign-off it branches off an up-to-date `main` itself (for a draft update PR, see `update-prs.md`), renames itself as a
-  worktree session does, and asks the user about the review findings it didn't apply. After the merge it updates `main`
-  (`git pull --prune` on it) and deletes the local branch (`git branch -d`); after a PR closed without merging, it
-  deletes the branch only after asking the user (`git branch -D`).
+  worktree session does, and asks the user about the review findings it didn't apply. After the merge, or after the PR
+  is closed without merging, it updates `main` (`git pull --prune` on it) and deletes the local branch as the planning
+  session does.
 
 ### Branches and commits
 
@@ -145,8 +145,8 @@ stripped before the file is loaded.
   (`fix(#12, #15): …`).
 - **The per-commit rule:** every commit lands on `main` (PRs merge with merge commits), so each one passes steps 2-5 of
   the "Definition of done", checked before the commit. New code may be unreachable or incomplete, and a draft's commit
-  may fail steps 3 and 5, but only on what that unfinished state causes (unreachable or unused code), also where the
-  language part's build or check fails on warnings.
+  may fail steps 3 and 5, but only on what that unfinished state causes (unreachable or unused code), even where the
+  language part's build or check treats those warnings as errors.
 - **Push every commit** right after making it.
 - **Moves and renames get their own commit**, made with `git mv`, containing only the move and the minimal edits it
   forces (module paths, references), so git keeps following the file's history.
@@ -321,9 +321,9 @@ project whose domain terms are ambiguous settles them in a glossary under "Proje
 - **Write words out.** Only widely known abbreviations (`id`, `url`, `json`, `min`, `max`).
 - **Short scopes are the exception:** loop variables, short lambdas and comparers may use single letters or vague names.
 - **External names stay in their own world.** An external system's spelling (an API's field names, a file format's keys)
-  appears only in string values, the keys and field names passed to the system, and in the names of our members that
-  hold one of those. Our code is named by what it does; when it mirrors an external function, cite that function's name
-  in a comment.
+  appears only in the strings passed to the system (its keys and field names) and in the names of our members that hold
+  such a string. Our code is named by what it does; when it mirrors an external function, cite that function's name in a
+  comment.
 - **A rename is finished only when everything follows:** comments, tests and their names, docs, config keys and the
   project's glossary, if it has one. Renaming something persisted falls under "Persisted formats".
 - **A glossary holds only what the code can't say:** a term that's ambiguous or means something else outside the
