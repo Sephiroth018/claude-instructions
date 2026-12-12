@@ -125,9 +125,11 @@ stripped before the file is loaded.
 - **The planning session reviews a PR in depth on request**: it knows the whole plan and what went wrong along the way.
   It reports in chat, posts the changes the user agrees to as a comment on the PR, and then notifies the worktree
   session.
-- **Where a session can't start another one**, it does both parts: after sign-off it branches off an up-to-date `main`
-  itself (for a draft update PR, see `update-prs.md`), renames itself as a worktree session does, and asks the user
-  about the review findings it didn't apply.
+- **Where a session can't start another one**, it does the planning session's part and the worktree session's: after
+  sign-off it branches off an up-to-date `main` itself (for a draft update PR, see `update-prs.md`), renames itself as a
+  worktree session does, and asks the user about the review findings it didn't apply. After the merge it updates `main`
+  (`git pull --prune` on it) and deletes the local branch (`git branch -d`); after a PR closed without merging, it
+  deletes the branch only after asking the user (`git branch -D`).
 
 ### Branches and commits
 
@@ -193,8 +195,8 @@ stripped before the file is loaded.
   diff needs a fresh go-ahead; a conflict-free update from `main` doesn't. Merge with a merge commit, and never delete
   the remote branch yourself (no `--delete-branch`, no `git push --delete`): the repository deletes it after the merge,
   and only then does GitHub retarget the PRs stacked on it to `main`; a branch deleted by a client closes them instead.
-- **After merging:** a worktree session reports the merge (see "Sessions"). A session without a planning session (see
-  "Where a session can't start another one") updates `main` (`git pull --prune` on it) and deletes the local branch.
+- **After merging:** a worktree session reports the merge, and a session that can't start another one cleans up itself
+  (see "Sessions").
 
 ## Definition of done
 
