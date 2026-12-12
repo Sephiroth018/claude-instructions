@@ -94,7 +94,8 @@ stripped before the file is loaded.
 - **The worktree session reports the merge to the planning session** as a message to that session (`SendMessage`, to the
   id the app's linked-sessions note gives), right after the merge and before telling the user. Its own chat and files
   don't reach the planning session. The report holds the merge commit and anything the session found that the plan
-  doesn't cover (a gap, a problem outside its scope, a possible follow-up), or says that there was nothing.
+  doesn't cover (a gap, a problem outside its scope, a possible follow-up), or says that there was nothing. A PR closed
+  without merging is reported the same way, with the reason in place of the merge commit.
 - **The worktree session reports every review finding it didn't apply**, as a message to the planning session, before
   the PR is marked ready: each finding of `/simplify` and `/code-review` it left out, with the reason (outside the PR's
   scope, a change of design, not a problem). It waits for the answer and applies what comes back. With nothing left out
@@ -106,7 +107,8 @@ stripped before the file is loaded.
   and removes its worktree (`git worktree remove`, never with `--force`) and local branch (`git branch -d`). A worktree
   that git refuses to remove holds uncommitted changes: it tells the user instead. All this comes before it asks about
   the next PR's session or plans the next sub-issue: archiving a session leaves its worktree behind, and the app reuses
-  a leftover worktree, with its old branch, for the next session.
+  a leftover worktree, with its old branch, for the next session. A PR closed without merging gets the same clean-up,
+  except that its local branch is unmerged: it's deleted only after asking the user (`git branch -D`).
 - **A later PR's session waits for the user.** A turn begun by a merge report can't start a session, so the planning
   session doesn't try: after the clean-up it asks in chat and starts the session on the user's reply.
 - **The planning session never archives itself**: the user does, since a session that archives itself disappears before
