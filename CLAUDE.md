@@ -13,6 +13,9 @@ repository is a public GitHub repository, `Sephiroth018/claude-instructions`.
   starting with its part's `#` heading, `repository-setup.md` and `update-prs.md`, which no `CLAUDE.md` imports, and the
   configuration fragments a language part requires its repositories to copy. A consuming repository's `.claude/shared/`
   is a copy of this folder as a whole.
+- **A configuration fragment is named `<language>.<rest>` after its language file** (`csharp.editorconfig` belongs to
+  `csharp.md`): the update workflow lists a changed fragment only for the repositories whose `CLAUDE.md` imports that
+  language file, and fails on a changed fragment named after no language file.
 - **This repository has no `.claude/shared/`**: its `CLAUDE.md` imports `shared/general.md` directly, and it uses no
   language part.
 - **The update workflow, `.github/workflows/update-consuming-repositories.yml`, lists the consuming repositories** and,
@@ -30,11 +33,12 @@ repository is a public GitHub repository, `Sephiroth018/claude-instructions`.
   and where its threshold is set, how tests reach internals, test names and layout, naming and casing, how doc comments
   link symbols, and the conventions that need judgment.
 - **A language file names no project.** What only one repository does goes in that repository's Project part.
-- **A change to `shared/` changes every consuming repository's rules.** Its issue says which repositories it affects.
-  Once it's merged, the update workflow opens each one's update PR; the planning session checks that the run succeeded
-  and that each of those PRs is merged or waits as a draft for work in its repository, before it reports that nothing is
-  left. While the run is in progress or one of those PRs is neither merged nor a draft, it reports that as what's left
-  and checks again when the user asks; a failed run it reports to the user.
+- **A change to `shared/` changes every consuming repository's rules.** Its issue's plan says what the PR's
+  `## Consuming repositories` section will hold, and the PR copies it. Once it's merged, the update workflow opens each
+  consuming repository's update PR; the planning session checks that the run succeeded and that each of those PRs is
+  merged or waits as a draft for work in its repository, before it reports that nothing is left. While the run is in
+  progress or one of those PRs is neither merged nor a draft, it reports that as what's left and checks again when the
+  user asks; a failed run it reports to the user.
 - **Several rule changes may share an issue and a PR**, each in a commit of its own, as an exception to "One concern per
   PR": every merge that changes `shared/` opens an update in each consuming repository. The size budget still holds for
   the PR as a whole, and a change to the update workflow keeps a PR of its own, since it can only be tried by running
@@ -60,10 +64,13 @@ issue and a PR").
 
 **A PR that changes `CLAUDE.md`, the README, a markdown file in `shared/` or the subagent's definition is reviewed by
 the `instruction-reviewer` subagent** before it's marked ready, in place of `/code-review`, or besides it when the PR
-also changes a workflow. The session starts it on the strongest model, the one a planning session runs on, and gives it
-no description of the change: it reads the files as a session that follows them would. Its findings are fixed or
-reported like `/code-review`'s (see "Sessions"). Later commits that change a rule get the review again; trivial
-follow-ups don't.
+also changes a workflow. A review round is one reviewer per class of its checklist, since a single reviewer reports what
+stands out most on its pass, started in parallel on the strongest model, the one a planning session runs on. Each one's
+prompt names its class and tells it to review for that class only and report per section, since a subagent runs on the
+definition loaded when the session started, not the branch's. The prompt holds no description of the change: the
+reviewer reads the files as a session that follows them would. The session merges the reports and drops duplicates.
+Their findings are fixed or reported like `/code-review`'s (see "Sessions"). Every later commit gets a whole review
+round again, except one that only fixes a typo, a reference or formatting, or only applies a finding of the review.
 
 **The checklist in `.claude/agents/instruction-reviewer.md` holds classes of defect, not single findings.** When the
 user's review finds a defect of a class it lacks, the class is added in the same PR.
