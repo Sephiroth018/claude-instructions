@@ -11,7 +11,8 @@ stripped before the file is loaded.
 - **Plan architecture before building it.** Anything that shapes structure (new projects or layers, dependencies, data
   formats, cross-cutting patterns) gets a written plan first, presented in chat, and waits for the user's sign-off. Work
   inside an agreed design needs no architecture plan, only its issue's plan, which waits for sign-off too, a trivial
-  issue's included. A parent issue's plan says what each sub-issue delivers, not how; each issue's own plan is written
+  issue's included. An issue is trivial when it has one PR, whose change its description states completely, with no
+  decision left open. A parent issue's plan says what each sub-issue delivers, not how; each issue's own plan is written
   when its turn comes.
 - **An issue's plan is self-contained:** files, decisions, rejected alternatives, tests, and its PRs in order. The
   session that implements it sees only the issue. A trivial issue's description is its plan.
