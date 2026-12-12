@@ -67,8 +67,8 @@ stripped before the file is loaded.
   big for one PR.
 - **The issue records every decision about it.** Signed-off plans and later decisions go into the description while work
   hasn't started, and into a new comment once it has.
-- **An issue's title says what it delivers now.** Check it after every edit of the description and correct it when the
-  scope moved: planning sessions pick related issues by their titles.
+- **An issue's title says what it delivers now.** Check it after every edit of the description and every decision
+  recorded in a comment, and correct it when the scope moved: planning sessions pick related issues by their titles.
 - **Labels:** apply the repo's existing labels that fit; ask before creating a new one. They describe what the issue is,
   independent of the commit types its work uses: a `bug` issue can still have `refactor` commits that came up in review.
 - **Help manage the GitHub Project**, where the repository has one, for planned features: break features into issues,
