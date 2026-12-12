@@ -58,7 +58,7 @@ Tools enforce every rule they can; a rule a tool could check belongs in its conf
 - **`internal` by default**; a type is `public` only when another assembly compiles against it, discovers it by
   reflection or generates code for it (a test framework, ASP.NET Core's controllers), or when such a type's public
   signature exposes it. Visibility follows the design, never decides it. Public classes stay unsealed, test classes
-  excepted.
+  excepted: the maintainer's preference, which no analyzer enforces.
 - **Immutable by default:** records for data, `init` and `readonly` where possible, and read-only collection interfaces
   (`IReadOnlyList<T>`, `IReadOnlyDictionary<TKey, TValue>`) in signatures; unless a framework requires mutable types (a
   tracked entity, a view model), documented under "Project".
