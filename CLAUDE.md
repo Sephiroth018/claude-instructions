@@ -22,6 +22,9 @@ repository is a public GitHub repository, `Sephiroth018/claude-instructions`.
   on a push to `main` that changes `shared/`, opens each one's update issue and PR. It writes to them with the secret
   `CONSUMING_REPOSITORIES_TOKEN`, a fine-grained personal access token of the user's. A new consuming repository is
   added to its list and to the token, and has auto-merge allowed.
+- **The workflows' scripts are bash**, starting with `set -euo pipefail`, with `snake_case` variables, upper case for
+  environment variables, and comments that name symbols plainly: the naming and conventions `general.md` leaves to a
+  language part.
 
 ## Writing shared files
 
