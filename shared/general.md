@@ -402,8 +402,8 @@ an external fact with its source (e.g. the API member it comes from).
   internals is in the language part; never through hacks that break encapsulation.
 - **Real collaborators.** A test double only at a boundary (file system, clock, randomness, external systems) or when
   the interaction itself is what's tested: a fake the boundary's library ships for tests, else one made with the
-  language part's mocking library. No hand-written fakes, except where the language part says the mocking library can't
-  reach.
+  language part's mocking library. No hand-written doubles, except where the language part says the mocking library
+  can't reach.
 - **One behavior per test**, as Arrange-Act-Assert, with no loops or conditionals. Table-driven cases use the test
   framework's parameterized tests.
 - **Deterministic:** no real time, randomness, network or sleeps, and no dependence on test order or shared mutable
