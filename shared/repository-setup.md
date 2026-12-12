@@ -28,7 +28,9 @@ Before the rest of the workflow applies:
    done" in `general.md`.
 7. **No Dependabot or other scheduled workflows** (see "Definition of done" in `general.md`).
 8. **Register the repository in `claude-instructions`** with an issue there: its update workflow's list gets the
-   repository, and the user adds it to the workflow's token.
+   repository, and the user adds it to the workflow's token. The workflow opens updates only for merges after that
+   registration, so once it's merged, a repository whose copy is older than `main`'s `shared/` is updated by hand (see
+   "Copying the shared files by hand"), which carries out the items of the merges in between.
 
 ## Copying the shared files by hand
 
