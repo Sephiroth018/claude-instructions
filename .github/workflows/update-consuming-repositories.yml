@@ -124,15 +124,15 @@ jobs:
             imported_parts=$(gh api -H "Accept: application/vnd.github.raw+json" \
               "repos/$CONSUMING_REPOSITORY/contents/CLAUDE.md" | tr -d '\r' |
               sed -nE 's|^@\.claude/shared/([^/]+)\.md[[:space:]]*$|\1|p')
-            select_imported_fragments() {
-              awk -F. 'NR == FNR { imported[$0]; next } NF && $1 in imported' \
-                <(echo "$imported_parts") <(echo "$1")
+            # Arguments: the fragments, the item's verb, the tense of "require".
+            list_imported_fragment_items() {
+              awk -F. 'NR == FNR { imported[$0]; next } $1 in imported' \
+                <(echo "$imported_parts") <(printf '%s' "$1") |
+                sed "s|.*|- [ ] $2 the copy of \`.claude/shared/&\` the language part $3.|"
             }
             fragment_items=$(
-              select_imported_fragments "$changed_fragments" |
-                sed "s|.*|- [ ] Update the copy of \`.claude/shared/&\` the language part requires.|"
-              select_imported_fragments "$removed_fragments" |
-                sed "s|.*|- [ ] Remove the copy of \`.claude/shared/&\` the language part required.|")
+              list_imported_fragment_items "$changed_fragments" Update requires
+              list_imported_fragment_items "$removed_fragments" Remove required)
           fi
 
           # This update supersedes the older ones still open. Their commits are abandoned with
@@ -204,7 +204,7 @@ jobs:
             jq -n --arg path ".claude/shared/$(basename "$file")" \
               --arg contents "$(base64 -w0 "$file")" '{path: $path, contents: $contents}'
           done | jq -s .)
-          deletions=$({ grep . || true; } <<<"$removed_files" |
+          deletions=$(printf '%s' "$removed_files" |
             jq -R '{path: (".claude/shared/" + .)}' | jq -s .)
 
           # createCommitOnBranch commits are signed by GitHub, which the signed-commits rulesets need.
