@@ -62,9 +62,9 @@ stripped before the file is loaded.
   needs it, or when it's an issue's own work; file moves and renames always do. A concern may span issues: issues whose
   work is one change to review share a plan and its PRs, within the same size budget, for example two that change the
   same functionality for the same reason, or two symptoms of one cause. The lead issue, the one the planning session was
-  started on, holds the plan and every later decision; each other issue gets a comment that links to it. The branch and
-  the session titles carry only the lead's number; commit messages and the PR's title and description name every issue.
-  Issues that only touch the same code stay separate.
+  started on, holds the plan and every later decision; each other issue gets a comment that links to it. The session
+  titles carry only the lead's number; how the branch, the commit messages and the PR name the issues is in "Branches
+  and commits" and "Pull requests". Issues that only touch the same code stay separate.
 - **Splitting is also ordering.** A change that can't land in parts is scheduled before the work that would make it too
   big for one PR.
 - **The issue records every decision about it.** Signed-off plans and later decisions go into the description until the
