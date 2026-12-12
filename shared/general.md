@@ -316,7 +316,8 @@ project whose domain terms are ambiguous settles them in a glossary under "Proje
 - **Domain words, not invented ones.** Use the problem domain's terms; no project jargon, made-up metaphors or cute
   names.
 - **Grammar matches role.** Functions are verb phrases, and one that changes state says so in its verb. Fields are
-  nouns. Booleans are positive and read as a question (is visible, has children, can retry; not not hidden).
+  nouns. Booleans are positive and read as a question (is visible, has children, can retry), never a negation (is not
+  hidden).
 - **Write words out.** Only widely known abbreviations (`id`, `url`, `json`, `min`, `max`).
 - **Short scopes are the exception:** loop variables, short lambdas and comparers may use single letters or vague names.
 - **External names stay in their own world.** An external system's spelling (an API's field names, a file format's keys)
