@@ -42,8 +42,8 @@ repository is a public GitHub repository, `Sephiroth018/claude-instructions`.
 - **Several rule changes may share an issue and a PR**, each in a commit of its own, as an exception to "One concern per
   PR": every merge that changes `shared/` opens an update in each consuming repository. The size budget still holds for
   the PR as a whole, and a change to the update workflow keeps a PR of its own, since it can only be tried by running
-  it. That PR starts no run: the update workflow first runs on the next merge that changes `shared/`, and that merge's
-  planning session checks the run.
+  it. That PR starts no run: the changed update workflow runs for the first time on the next merge that changes
+  `shared/`, and that merge's planning session checks the run.
 - **A PR that changes `shared/` has a `## Consuming repositories` section** in its description, saying what they have to
   change besides taking the update: `None`, or a bullet list. The update workflow copies the list into every consuming
   repository's issue and fails without the section, so it's written for a reader there: an item names the repositories
