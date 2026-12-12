@@ -146,8 +146,8 @@ stripped before the file is loaded.
   rewritten.
 - **Commits are signed through 1Password's SSH agent.** If a commit or push fails because the agent is locked, stop,
   tell the user and wait. Don't retry in a loop, and never bypass signing. Call `git commit` and `git push` directly,
-  never from a script: through one, 1Password asks for approval on every commit instead of remembering it (observed, not
-  documented).
+  never from a script file (a compound shell command isn't one): through one, 1Password asks for approval on every
+  commit instead of remembering it (observed, not documented).
 
 ### Pull requests
 
