@@ -355,7 +355,7 @@ an external fact with its source (e.g. the API member it comes from).
 - **Nothing machine-local:** no paths or notes that exist on one machine only; cite the original source.
 - **Doc comments only where name and signature aren't enough**, apart from what the language part requires for its type
   checker. A project that ships a library for others, or whose doc comments generate a public interface's documentation,
-  may require more in its own section.
+  may require more in its Project part.
 
 ### Documentation
 
