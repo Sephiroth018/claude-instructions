@@ -42,7 +42,8 @@ stripped before the file is loaded.
   into every other repository's `.claude/shared/` (see "Hygiene"), where `CLAUDE.md` imports them. They're changed only
   in `claude-instructions`: when a change belongs in one, say so.
 - **A new repository is set up by `repository-setup.md`**, the shared file next to this one that no `CLAUDE.md` imports.
-  Read it before setting one up or copying the shared files by hand.
+  Read it before setting one up or copying the shared files by hand; a new repository has no copy yet, so it reads the
+  file from `claude-instructions`.
 
 ## Source control
 
