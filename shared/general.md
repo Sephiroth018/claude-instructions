@@ -90,16 +90,18 @@ stripped before the file is loaded.
   reports what it found and asks. Two issues that are one concern are planned together (see "One concern per PR").
   Issues that only touch the same code are ordered or share a parent, and each keeps its own PRs.
 - **Each PR is implemented in a worktree session of its own**, on the model one tier below the planning session's. The
-  planning session starts it after sign-off (`start_session` with `use_worktree`), titled
-  `Implement #<nr>: <issue title>`, with the PR's branch as `branch_name` (see "Branches and commits") and a brief that
-  links the issue and names the PR. The worktree session implements the plan as the issue records it, opens the PR,
-  renames itself to `PR #<nr>: <issue title>` with the PR's number, and takes the PR to the merge, review comments
-  included. A draft update PR keeps the branch and PR the update workflow opened (see `update-prs.md`).
+  planning session starts it after sign-off in the Claude Code desktop app (the app), with `start_session` and
+  `use_worktree`, titled `Implement #<nr>: <issue title>`, with the PR's branch as `branch_name` (see "Branches and
+  commits") and a brief that links the issue and names the PR. The worktree session implements the plan as the issue
+  records it, opens the PR, renames itself to `PR #<nr>: <issue title>` with the PR's number, and takes the PR to the
+  merge, review comments included. A draft update PR keeps the branch and PR the update workflow opened (see
+  `update-prs.md`).
 - **The worktree session reports the merge to the planning session** as a message to that session (`SendMessage`, to the
-  id the app's linked-sessions note gives), right after the merge and before telling the user. Its own chat and files
-  don't reach the planning session. The report holds the merge commit and anything the session found that the plan
-  doesn't cover (a gap, a problem outside its scope, a possible follow-up), or says that there was nothing. A PR closed
-  without merging is reported the same way, with the reason in place of the merge commit.
+  id the linked-sessions note gives: the note in which the app lists the session that started this one and those this
+  one started), right after the merge and before telling the user. Its own chat and files don't reach the planning
+  session. The report holds the merge commit and anything the session found that the plan doesn't cover (a gap, a
+  problem outside its scope, a possible follow-up), or says that there was nothing. A PR closed without merging is
+  reported the same way, with the reason in place of the merge commit.
 - **The worktree session reports every review finding it didn't apply**, as a message to the planning session, before
   the PR is marked ready: each finding of `/simplify` and `/code-review` it left out, with the reason (outside the PR's
   scope, a change of design, not a problem). It waits for the answer and applies what comes back. With nothing left out
@@ -171,8 +173,8 @@ stripped before the file is loaded.
 - **Edit a description from its live copy.** Fetch a PR's or issue's description right before changing it and edit that,
   so that existing ticks don't get lost. Tick a manual check only once the user confirms it; untick one when a later
   change makes it need repeating, and say which in chat.
-- **Watch the PR** once it's ready: turn on the desktop app's monitoring (auto-fix CI, address comments). Fix CI
-  failures at the cause (see "Errors"). The comments the monitoring brings are handled by the rules below.
+- **Watch the PR** once it's ready: turn on the app's monitoring (auto-fix CI, address comments). Fix CI failures at the
+  cause (see "Errors"). The comments the monitoring brings are handled by the rules below.
 - **A ready PR goes back to draft** (`gh pr ready --undo`) when its plan breaks, as soon as the work stops and before
   the re-plan, or when the user asks for it. It's marked ready again like the first time, after the steps "Before
   marking the PR ready" have run on the whole branch (see "Definition of done").
