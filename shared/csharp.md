@@ -23,7 +23,8 @@ Tools enforce every rule they can; a rule a tool could check belongs in its conf
   that C# repositories share, the naming rules among them. Above it are the settings for all files (charset, line
   endings, indentation) and for other file types; below it are only the repository's own exceptions to its `*.cs` rules,
   since in an `.editorconfig` a later section wins. An update that changes it lists the copy in its issue's checklist
-  (see "Hygiene").
+  (see "Hygiene"). The block has no markers: the update finds it by the previous fragment's text, which the diff of the
+  commit that replaces `.claude/shared/` shows.
 - **ReSharper Command Line Tools** (`JetBrains.ReSharper.GlobalTools`, a local tool) apply the IDE's rules outside it:
   `jb cleanupcode` is the formatter, `jb inspectcode` is the linter, reporting the inspections. Both run with
   `--disable-settings-layers="GlobalAll;GlobalPerProduct;SolutionPersonal;ProjectPersonal"`, locally and in CI, so only
