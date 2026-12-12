@@ -105,24 +105,34 @@ jobs:
             exit 0
           fi
 
-          # Changed files other than Markdown ones are configuration fragments, copied by hand where
+          removed_files=$(comm -13 <(cut -d' ' -f1 <<<"$wanted_files") <(cut -d' ' -f1 <<<"$current_files"))
+
+          # Files other than Markdown ones are configuration fragments, copied by hand where
           # CLAUDE.md imports the language file named by the fragment's name up to its first dot.
-          fragments=$(comm -23 <(echo "$wanted_files") <(echo "$current_files") |
+          changed_fragments=$(comm -23 <(echo "$wanted_files") <(echo "$current_files") |
             cut -d' ' -f1 | { grep -v '\.md$' || true; })
+          removed_fragments=$({ grep -v '\.md$' || true; } <<<"$removed_files")
           fragment_items=""
-          if [ -n "$fragments" ]; then
+          if [ -n "$changed_fragments$removed_fragments" ]; then
+            # A removed fragment isn't checked: its language file may be removed in the same merge.
             while read -r fragment; do
-              if [ ! -f "shared/${fragment%%.*}.md" ]; then
+              if [ -n "$fragment" ] && [ ! -f "shared/${fragment%%.*}.md" ]; then
                 echo "::error::shared/$fragment is named after no language file in shared/."
                 exit 1
               fi
-            done <<<"$fragments"
+            done <<<"$changed_fragments"
             imported_parts=$(gh api -H "Accept: application/vnd.github.raw+json" \
               "repos/$CONSUMING_REPOSITORY/contents/CLAUDE.md" | tr -d '\r' |
               sed -nE 's|^@\.claude/shared/([^/]+)\.md[[:space:]]*$|\1|p')
-            fragment_items=$(awk -F. 'NR == FNR { imported[$0]; next } $1 in imported' \
-              <(echo "$imported_parts") <(echo "$fragments") |
-              sed "s|.*|- [ ] Update the copy of \`.claude/shared/&\` the language part requires.|")
+            select_imported_fragments() {
+              awk -F. 'NR == FNR { imported[$0]; next } NF && $1 in imported' \
+                <(echo "$imported_parts") <(echo "$1")
+            }
+            fragment_items=$(
+              select_imported_fragments "$changed_fragments" |
+                sed "s|.*|- [ ] Update the copy of \`.claude/shared/&\` the language part requires.|"
+              select_imported_fragments "$removed_fragments" |
+                sed "s|.*|- [ ] Remove the copy of \`.claude/shared/&\` the language part required.|")
           fi
 
           # This update supersedes the older ones still open. Their commits are abandoned with
@@ -194,7 +204,7 @@ jobs:
             jq -n --arg path ".claude/shared/$(basename "$file")" \
               --arg contents "$(base64 -w0 "$file")" '{path: $path, contents: $contents}'
           done | jq -s .)
-          deletions=$(comm -23 <(cut -d' ' -f1 <<<"$current_files") <(cut -d' ' -f1 <<<"$wanted_files") |
+          deletions=$({ grep . || true; } <<<"$removed_files" |
             jq -R '{path: (".claude/shared/" + .)}' | jq -s .)
 
           # createCommitOnBranch commits are signed by GitHub, which the signed-commits rulesets need.
