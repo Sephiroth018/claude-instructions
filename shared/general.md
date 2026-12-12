@@ -219,7 +219,7 @@ Before marking the PR ready, with the branch as target (its whole diff against `
 
 1. **`/simplify`**, then steps 2-7 again for what it changed. A suggested fix that changes design or scope isn't applied
    but reported (step 3 below).
-2. **`/code-review` at medium.** Fix the findings; one that isn't fixed is reported (step 3 below).
+2. **`/code-review` at effort level medium.** Fix the findings; one that isn't fixed is reported (step 3 below).
 3. **Report the findings that weren't applied** and wait for the decision (see "Sessions").
 
 Every later commit gets all three again, `/simplify` first, except one that changes only comments, formatting or names,
