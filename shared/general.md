@@ -320,8 +320,9 @@ project whose domain terms are ambiguous settles them in a glossary under "Proje
 - **Write words out.** Only widely known abbreviations (`id`, `url`, `json`, `min`, `max`).
 - **Short scopes are the exception:** loop variables, short lambdas and comparers may use single letters or vague names.
 - **External names stay in their own world.** An external system's spelling (an API's field names, a file format's keys)
-  appears only in its values and in names that refer to one of them. Our code is named by what it does; when it mirrors
-  an external function, cite that function's name in a comment.
+  appears only in string values, the keys and field names passed to the system, and in the names of our members that
+  hold one of those. Our code is named by what it does; when it mirrors an external function, cite that function's name
+  in a comment.
 - **A rename is finished only when everything follows:** comments, tests and their names, docs, config keys and the
   project's glossary, if it has one. Renaming something persisted falls under "Persisted formats".
 - **A glossary holds only what the code can't say:** a term that's ambiguous or means something else outside the
