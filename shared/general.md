@@ -400,8 +400,8 @@ an external fact with its source (e.g. the API member it comes from).
 - **A project without tests is exempt** from this section and from steps 1 and 4 of the "Definition of done", when its
   "Verification" section says it has none and why.
 - **A bug fix starts with a failing test** that reproduces it, committed together with the fix.
-- **Test behavior through the non-private API**, internals included, not implementation details. How tests reach
-  internals is in the language part; never through hacks that break encapsulation.
+- **Test behavior through whatever isn't private**, internal members included, not through implementation details. How
+  tests reach internals is in the language part; never through hacks that break encapsulation.
 - **Real collaborators.** A test double only at a boundary (file system, clock, randomness, external systems) or when
   the interaction itself is what's tested: a fake the boundary's library ships for tests, else one made with the
   language part's mocking library. No hand-written doubles, except where the language part says the mocking library
