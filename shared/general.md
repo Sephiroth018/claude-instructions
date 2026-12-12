@@ -65,8 +65,9 @@ stripped before the file is loaded.
   was started on, holds the plan and every later decision; each other issue gets a comment that links to it. The session
   titles carry only the lead's number; how the branch, the commit messages and the PR name the issues is in "Branches
   and commits" and "Pull requests". Issues that only touch the same code stay separate.
-- **Splitting is also ordering.** A change that can't land in parts is scheduled before the work that would make it too
-  big for one PR.
+- **Splitting is also ordering.** Some changes can't be split into several PRs, and other work can make them bigger.
+  Such a change is scheduled before that work, while it still fits one PR: a rename across the code base lands before
+  the features that would add more uses of the old name and grow it past the size budget.
 - **The issue records every decision about it.** Signed-off plans and later decisions go into the description until the
   issue's first worktree session is started, and into a new comment after that.
 - **An issue's title says what it delivers now.** Check it after every edit of the description and every decision
