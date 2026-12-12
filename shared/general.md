@@ -139,8 +139,9 @@ stripped before the file is loaded.
   `chore` (build, dependencies, CI, tooling). Every commit of a PR that closes several issues names them all
   (`fix(#12, #15): …`).
 - **The per-commit rule:** every commit lands on `main` (PRs merge with merge commits), so each one passes steps 2-5 of
-  the "Definition of done", checked before the commit. New code may be unreachable or incomplete, and steps 3 and 5 may
-  report what that unfinished state causes (unreachable or unused code).
+  the "Definition of done", checked before the commit. New code may be unreachable or incomplete, and a draft's commit
+  may fail steps 3 and 5, but only on what that unfinished state causes (unreachable or unused code), also where the
+  language part's build or check fails on warnings.
 - **Push every commit** right after making it.
 - **Moves and renames get their own commit**, made with `git mv`, containing only the move and the minimal edits it
   forces (module paths, references), so git keeps following the file's history.
