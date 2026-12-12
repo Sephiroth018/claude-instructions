@@ -94,8 +94,8 @@ stripped before the file is loaded.
   `use_worktree`, titled `Implement #<nr>: <issue title>`, with the PR's branch as `branch_name` (see "Branches and
   commits") and a brief that links the issue and names the PR. The worktree session implements the plan as the issue
   records it, opens the PR, renames itself to `PR #<nr>: <issue title>` with the PR's number, and takes the PR to the
-  merge, review comments included. A draft update PR keeps the branch and PR the update workflow opened (see
-  `update-prs.md`).
+  merge, review comments included. Which branch and PR a draft update PR's worktree session works on is in
+  `update-prs.md`.
 - **The worktree session reports the merge to the planning session** as a message to that session (`SendMessage`, to the
   id the linked-sessions note gives: the note in which the app lists the session that started this one and those this
   one started), right after the merge and before telling the user. Its own chat and files don't reach the planning
@@ -137,8 +137,8 @@ stripped before the file is loaded.
 
 - **Never commit to `main`.** Work on the branch the worktree session was started with: `<issue>-<short-slug>`
   (`12-upload-retry-limit`), between the prefix and suffix the app adds, with the lead issue's number when the PR closes
-  several. Each of an issue's PRs has a slug of its own. A draft update PR is pushed to the branch the update workflow
-  named (see `update-prs.md`).
+  several. Each of an issue's PRs has a slug of its own. Which branch a draft update PR is pushed to is in
+  `update-prs.md`.
 - **Commit messages:** `<type>(#<issue>): <imperative summary>`, with type `feat`, `fix`, `refactor`, `docs`, `test` or
   `chore` (build, dependencies, CI, tooling). Every commit of a PR that closes several issues names them all
   (`fix(#12, #15): …`).
