@@ -294,7 +294,7 @@ trigger has `types: [opened, synchronize, reopened, ready_for_review]`, so marki
   `chore(#<issue>): update shared instructions to <short sha>`, naming the fetched commit.
 - **An update issue and its PR are worked on as `update-prs.md` describes**, the shared file next to this one that no
   `CLAUDE.md` imports: an issue titled `Update shared instructions to <short sha>`, opened by the update workflow. The
-  planning session reads it before planning one, and the worktree session before working on its PR.
+  planning session reads `update-prs.md` before planning one, and the worktree session before working on its PR.
 - **Clean up and modernize the code you touch.** Small fixes and current idioms within the lines being changed are part
   of the change; anything beyond them is asked about first.
 - **No dead code.** Delete it rather than comment it out; git keeps the history.
