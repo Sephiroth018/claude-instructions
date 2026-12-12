@@ -30,17 +30,15 @@ Tools enforce every rule they can; a rule a tool could check belongs in its conf
   `--disable-settings-layers="GlobalAll;GlobalPerProduct;SolutionPersonal;ProjectPersonal"`, locally and in CI, so only
   the shared layers apply and their results don't depend on anyone's IDE settings. Not `--no-buildin-settings`: it also
   drops the shared `.sln.DotSettings`.
-- **CI (GitHub Actions) is strict:** the build passes with warnings as errors, all tests pass with coverage at or above
-  its threshold, `jb cleanupcode` leaves no diff, and `jb inspectcode` reports nothing at warning level or above.
 
 ## C# testing
 
 - **Tests use xUnit v3**; parameterized tests are `[Theory]`.
 - **Each production project grants `InternalsVisibleTo` to its own test project only**, plus `DynamicProxyGenAssembly2`
   so NSubstitute can proxy internal types; never reach private members through reflection.
-- **Test doubles are a library's own fake where it ships one** (`FakeTimeProvider`, `FakeLogger`, `MockFileSystem`),
-  **else NSubstitute**, with `NSubstitute.Analyzers.CSharp` in every test project. A hand-written double only for a
-  member NSubstitute can't reach, such as `HttpMessageHandler`'s protected `SendAsync`.
+- **The mocking library is NSubstitute**, with `NSubstitute.Analyzers.CSharp` in every test project. Libraries ship
+  fakes such as `FakeTimeProvider`, `FakeLogger` and `MockFileSystem`. A hand-written double only for a member
+  NSubstitute can't reach, such as `HttpMessageHandler`'s protected `SendAsync`.
 - **Test classes are `public sealed`**, since xUnit requires `public`. No internal type appears in their public
   signatures: a theory's parameters carry the values the test builds it from, and a test class creates what it needs in
   a private field instead of taking a fixture.
