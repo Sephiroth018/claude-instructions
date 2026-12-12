@@ -18,6 +18,9 @@ How an update of `.claude/shared/` that arrives as a draft is worked on. Everyth
   live copy (see "Pull requests" in `general.md`). An item that names only other repositories it ticks without a commit,
   saying why in a comment on the update issue; a draft whose items all don't apply is still worked on in a worktree
   session, which marks it ready with the update commit alone.
+- **It checks the Project part of `CLAUDE.md` against the changed rules** besides the checklist, which is written
+  without knowing any repository's Project part: a line the changed rules make wrong or redundant is fixed in a further
+  commit.
 - **After the merge**, the planning session's clean-up also deletes the fetched branch (`git branch -d <branch>`).
 - **Where a session can't start another one** (see "Sessions" in `general.md`), it branches off the fetched branch
   itself, and its clean-up after the merge deletes the fetched branch too.
