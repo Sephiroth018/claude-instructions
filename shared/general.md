@@ -170,7 +170,7 @@ stripped before the file is loaded.
   so that existing ticks don't get lost. Tick a manual check only once the user confirms it; untick one when a later
   change makes it need repeating, and say which in chat.
 - **Watch the PR** once it's ready: turn on the desktop app's monitoring (auto-fix CI, address comments). Fix CI
-  failures at the cause (see "Errors").
+  failures at the cause (see "Errors"). The comments the monitoring brings are handled by the rules below.
 - **A ready PR goes back to draft** (`gh pr ready --undo`) when its plan breaks, as soon as the work stops and before
   the re-plan, or when the user asks for it. It's marked ready again like the first time, after the steps "Before
   marking the PR ready" have run on the whole branch (see "Definition of done").
