@@ -15,7 +15,7 @@ repository is a public GitHub repository, `Sephiroth018/claude-instructions`.
   is a copy of this folder as a whole.
 - **A configuration fragment is named `<language>.<rest>` after its language file** (`csharp.editorconfig` belongs to
   `csharp.md`): the update workflow lists a changed fragment only for the repositories whose `CLAUDE.md` imports that
-  language file.
+  language file, and fails on a changed fragment named after no language file.
 - **This repository has no `.claude/shared/`**: its `CLAUDE.md` imports `shared/general.md` directly, and it uses no
   language part.
 - **The update workflow, `.github/workflows/update-consuming-repositories.yml`, lists the consuming repositories** and,

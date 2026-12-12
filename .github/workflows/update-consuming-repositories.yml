@@ -111,6 +111,12 @@ jobs:
             cut -d' ' -f1 | { grep -v '\.md$' || true; })
           fragment_items=""
           if [ -n "$fragments" ]; then
+            while read -r fragment; do
+              if [ ! -f "shared/${fragment%%.*}.md" ]; then
+                echo "::error::shared/$fragment is named after no language file in shared/."
+                exit 1
+              fi
+            done <<<"$fragments"
             imported_parts=$(gh api -H "Accept: application/vnd.github.raw+json" \
               "repos/$CONSUMING_REPOSITORY/contents/CLAUDE.md" | tr -d '\r' |
               sed -nE 's|^@\.claude/shared/([^/]+)\.md[[:space:]]*$|\1|p')
