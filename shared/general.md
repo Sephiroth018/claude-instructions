@@ -67,8 +67,8 @@ stripped before the file is loaded.
   Issues that only touch the same code stay separate.
 - **Splitting is also ordering.** A change that can't land in parts is scheduled before the work that would make it too
   big for one PR.
-- **The issue records every decision about it.** Signed-off plans and later decisions go into the description while work
-  hasn't started, and into a new comment once it has.
+- **The issue records every decision about it.** Signed-off plans and later decisions go into the description until the
+  issue's first worktree session is started, and into a new comment after that.
 - **An issue's title says what it delivers now.** Check it after every edit of the description and every decision
   recorded in a comment, and correct it when the scope moved: planning sessions pick related issues by their titles.
 - **Labels:** apply the repo's existing labels that fit; ask before creating a new one. They describe what the issue is,
