@@ -48,8 +48,8 @@ repository is a public GitHub repository, `Sephiroth018/claude-instructions`.
   change besides taking the update: `None`, or a bullet list. The update workflow copies the list into every consuming
   repository's issue and fails without the section, so it's written for a reader there: an item names the repositories
   it concerns when that isn't all of them, and refers to an issue here in full (`Sephiroth018/claude-instructions#11`).
-  With `None`, an update that changes no configuration fragment and carries no item over merges without anyone there
-  looking at it, so whatever a Project part might need goes into the list.
+  With `None`, an update merges without anyone there looking at it when it changes no configuration fragment and carries
+  over no item, so whatever a Project part might need goes into the list.
 
 ## Verification
 
