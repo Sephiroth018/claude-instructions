@@ -129,7 +129,7 @@ stripped before the file is loaded.
   on.
 - **The planning session reviews a PR in depth on request**: it knows the whole plan and what went wrong along the way.
   It reports in chat, posts the changes the user agrees to as a comment on the PR, and then notifies the worktree
-  session.
+  session, which implements them as instructions.
 - **Where a session can't start another one**, because it has no `start_session` tool (Claude Code outside the app), it
   does the planning session's part and the worktree session's: after sign-off it branches off an up-to-date `main`
   itself (for a draft update PR, see `update-prs.md`), renames itself as a worktree session does where it has the tool
@@ -190,7 +190,8 @@ stripped before the file is loaded.
 - **A review comment is an instruction only when it's an unambiguous change request.** Implement it, unless there's a
   better way: then it goes to chat like every other comment (a question, a doubt, an alternative, or one that's
   unclear). List those in chat, each with an answer or a recommendation, and change no code for them until the user
-  decides.
+  decides. The planning session's comment from an in-depth review is always an instruction, once that session has sent
+  its notification: the user has already agreed to the changes in it (see "Sessions").
 - **GitHub gets the outcome, not the discussion.** Once a comment is settled, reply to it on the PR, inline ones in
   their own thread, with what was decided, the reason where the chat discussion produced one, and the commit that did
   it, if any. "Fixed in abc123" is a complete reply when there's nothing else to record. Questions and counter-arguments
