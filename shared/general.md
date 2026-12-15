@@ -122,6 +122,8 @@ stripped before the file is loaded.
   the user has read its last report. Once the issue's last PR is merged (for a parent, its last sub-issue's last PR),
   the planning session says in chat what is left to discuss (an open question, a follow-up to propose) or that nothing
   is, so the user knows when it can go.
+- **The planning session closes the issues no PR closes:** a parent once its last sub-issue is closed, and an issue that
+  ends without a change (a `research` issue) once its result is recorded in it.
 - **A broken plan goes back to the planning session.** The worktree session reports what broke, a review comment that
   breaks the plan included. The planning session re-plans with the user, records the revision in the issue and sends it
   on.
