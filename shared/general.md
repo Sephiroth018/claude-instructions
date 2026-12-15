@@ -203,9 +203,9 @@ stripped before the file is loaded.
 
 ## Definition of done
 
-A draft's commits only have to meet the per-commit rule (see "Branches and commits"). A change is done when all of these
-hold, checked in this order before the PR is marked ready and before every later push (a project without tests skips
-steps 1 and 4, see "Testing"):
+A draft's commits only have to meet the per-commit rule (see "Branches and commits"), those of a PR that went back to
+draft included. A change is done when all of these hold, checked in this order before the PR is marked ready and before
+every push while it's ready (a project without tests skips steps 1 and 4, see "Testing"):
 
 1. **Tests cover the new or changed behavior** (see "Testing"). A gap means the change isn't done.
 2. **Formatted** with the language part's formatter, on the changed files.
@@ -227,9 +227,9 @@ Before marking the PR ready, with the branch as target (its whole diff against `
 2. **`/code-review` at effort level medium.** Fix the findings; one that isn't fixed is reported (step 3 below).
 3. **Report the findings that weren't applied** and wait for the decision (see "Sessions").
 
-Every later commit gets all three again, `/simplify` first, except one that changes only comments, formatting or names,
-one that only applies a finding of these reviews, the merge of `origin/main` before merging (see "Pull requests"), and
-the commit that replaces `.claude/shared/` (see "Hygiene").
+While the PR is ready, every commit gets all three again, `/simplify` first, except one that changes only comments,
+formatting or names, one that only applies a finding of these reviews, the merge of `origin/main` before merging (see
+"Pull requests"), and the commit that replaces `.claude/shared/` (see "Hygiene").
 
 **Merging needs green CI, once the repository has it.** If the project's "Verification" section defines manual checks
 (game mods do: the game can't run in CI), they also become a checklist in the PR description, confirmed by the user
