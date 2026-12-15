@@ -52,8 +52,8 @@ repository is a public GitHub repository, `Sephiroth018/claude-instructions`.
   repository's issue and fails without the section, so it's written for a reader there: an item names the repositories
   it concerns when that isn't all of them, and refers to an issue here in full (`Sephiroth018/claude-instructions#11`).
   With `None`, an update merges without anyone there looking at it when it changes no configuration fragment and no item
-  is carried over from an update PR it supersedes (see `update-prs.md`), so a changed rule gets an item when a Project
-  part answers it, overrides it or lists exceptions to it.
+  is carried over from an update PR it supersedes (see `update-prs.md`), so a changed rule gets an item when the shared
+  files have the Project part answer it, list exceptions to it or set a policy of its own.
 
 ## Verification
 
