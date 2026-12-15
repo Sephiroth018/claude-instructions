@@ -59,10 +59,11 @@ stripped before the file is loaded.
 - **One concern per PR.** A concern is what the PR delivers, not the code it touches: a refactor of existing code that
   the PR's own change calls for, such as sharing what the new code would otherwise duplicate, is part of it, in a
   `refactor` commit of its own. A refactor gets a PR of its own when it's preparatory, landing before the work that
-  needs it, or when it's an issue's own work; moves and renames of files always do. A concern may span issues: issues
-  whose work is one change to review share a plan and its PRs, within the same size budget, for example two that change
-  the same functionality for the same reason, or two symptoms of one cause. The lead issue, the one the planning session
-  was started on, holds the plan and every later decision; each other issue gets a comment that links to it. The session
+  needs it, or when it's an issue's own work; the move or rename of a file does too when the PR's other changes rewrite
+  so much of the file that its whole diff no longer shows it as moved. A concern may span issues: issues whose work is
+  one change to review share a plan and its PRs, within the same size budget, for example two that change the same
+  functionality for the same reason, or two symptoms of one cause. The lead issue, the one the planning session was
+  started on, holds the plan and every later decision; each other issue gets a comment that links to it. The session
   titles carry only the lead's number; how the branch, the commit messages and the PR name the issues is in "Branches
   and commits" and "Pull requests". Issues that only touch the same code stay separate: they're ordered or share a
   parent, and each keeps its own PRs.
