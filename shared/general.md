@@ -64,7 +64,8 @@ stripped before the file is loaded.
   the same functionality for the same reason, or two symptoms of one cause. The lead issue, the one the planning session
   was started on, holds the plan and every later decision; each other issue gets a comment that links to it. The session
   titles carry only the lead's number; how the branch, the commit messages and the PR name the issues is in "Branches
-  and commits" and "Pull requests". Issues that only touch the same code stay separate.
+  and commits" and "Pull requests". Issues that only touch the same code stay separate: they're ordered or share a
+  parent, and each keeps its own PRs.
 - **Splitting is also ordering.** Some changes can't be split into several PRs, and other work can make them bigger.
   Such a change is scheduled before that work, while it still fits one PR: a rename across the code base lands before
   the features that would add more uses of the old name and grow it past the size budget.
@@ -88,8 +89,8 @@ stripped before the file is loaded.
   sub-issues, and a later change of the issue's title doesn't rename it.
 - **Before planning, it checks the issue's cut:** whether it should be a parent with sub-issues (see "Issues and
   projects"), and whether another open issue overlaps it, going by the titles and reading the ones that might. It
-  reports what it found and asks. Two issues that are one concern are planned together (see "One concern per PR").
-  Issues that only touch the same code are ordered or share a parent, and each keeps its own PRs.
+  reports what it found and asks. Two issues that are one concern are planned together, and issues that only touch the
+  same code stay separate (see "One concern per PR").
 - **Each PR is implemented in a worktree session of its own**, on the model one tier below the planning session's. After
   sign-off, the planning session starts it in the Claude Code desktop app (the app) with `start_session` and
   `use_worktree`, titled `Implement #<nr>: <issue title>`, with the PR's branch as `branch_name` (see "Branches and
