@@ -146,7 +146,8 @@ stripped before the file is loaded.
 - **The per-commit rule:** every commit lands on `main` (PRs merge with merge commits), so each one passes steps 2-5 of
   the "Definition of done", checked before the commit. New code may be unreachable or incomplete, and a draft's commit
   may fail steps 3 and 5, but only on what that unfinished state causes (unreachable or unused code), even where the
-  language part's build or check treats those warnings as errors.
+  language part's build or check treats those warnings as errors. It may also fail step 4, but only on the coverage
+  threshold, never on a failing test.
 - **Push every commit** right after making it.
 - **Moves and renames get their own commit**, made with `git mv`, containing only the move and the minimal edits it
   forces (module paths, references), so git keeps following the file's history.
@@ -418,6 +419,7 @@ an external fact with its source (e.g. the API member it comes from).
 - **A failing or flaky test is a bug.** Never skip or disable one without an issue number.
 - **Names** say the unit, the scenario and the expected result (parse, empty input, returns no entries), grouped by the
   unit under test; the form and the layout are in the language part.
-- **Where a project has tests, coverage thresholds are enforced in CI and only go up**: raise them when a change adds
-  coverage. The coverage tool and where the threshold is set are in the language part. A project may set a different
-  policy under "Project".
+- **Where a project has tests, coverage thresholds are enforced once the repository has CI, and only go up.** A
+  threshold starts at the measured coverage, rounded down to a whole percent, and is raised the same way when a change
+  adds coverage. The coverage tool and where the threshold is set are in the language part. A project may set a
+  different policy under "Project".
