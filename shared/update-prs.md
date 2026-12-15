@@ -13,7 +13,8 @@ How an update of `.claude/shared/` that arrives as a draft is worked on. Everyth
   worktree's own branch is cut from; `branch_name` is `<issue>-<short-slug>` with the update issue's number, as for any
   PR. The worktree session pushes to the update workflow's branch (`git push origin HEAD:<branch>`), since the workflow
   finds the PR a later update supersedes by that branch's name.
-- **The worktree session takes over the existing PR** instead of opening one, and names itself after it.
+- **The worktree session takes over the existing PR** instead of opening one, and renames itself to
+  `PR #<nr>: <issue title>` with that PR's number.
 - **It ticks a checklist item in the update issue** once the commit that does it is pushed, editing the description's
   live copy (see "Pull requests" in `general.md`). An item that names only other repositories it ticks without a commit,
   saying why in a comment on the update issue; a draft whose items all don't apply is still worked on in a worktree
