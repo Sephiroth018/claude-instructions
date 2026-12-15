@@ -196,8 +196,7 @@ stripped before the file is loaded.
   code.
 - **Merge only after the user's go-ahead in chat, given after the latest commit.** A later commit that changes the PR's
   diff needs a fresh go-ahead; a conflict-free update from `main` doesn't. Merge with a merge commit, and never delete
-  the remote branch yourself (no `--delete-branch`, no `git push --delete`): the repository deletes it after the merge,
-  and only then does GitHub retarget the PRs stacked on it to `main`; a branch deleted by a client closes them instead.
+  the remote branch yourself (no `--delete-branch`, no `git push --delete`): the repository deletes it after the merge.
 - **After merging:** a worktree session reports the merge, and a session that can't start another one cleans up itself
   (see "Sessions").
 
