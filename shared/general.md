@@ -117,8 +117,8 @@ stripped before the file is loaded.
   the next PR's session or plans the next sub-issue: archiving a session leaves its worktree behind, and the app reuses
   a leftover worktree, with its old branch, for the next session. A PR closed without merging gets the same clean-up,
   except that its local branch is unmerged: it's deleted only after asking the user (`git branch -D`).
-- **A later PR's session waits for the user.** A turn begun by a merge report can't start a session, so the planning
-  session doesn't try: after the clean-up it asks in chat and starts the session on the user's reply.
+- **A later PR's session waits for the user.** A turn begun by another session's message can't start a session, so the
+  planning session doesn't try: after the clean-up it asks in chat and starts the session on the user's reply.
 - **The planning session never archives itself**: the user does, since a session that archives itself disappears before
   the user has read its last report. Once the issue's last PR is merged (for a parent, its last sub-issue's last PR),
   the planning session says in chat what is left to discuss (an open question, a follow-up to propose) or that nothing
@@ -136,8 +136,8 @@ stripped before the file is loaded.
   itself (for a draft update PR, see `update-prs.md`), renames itself as a worktree session does where it has the tool
   for it (`set_session_title`), and asks the user about the review findings it didn't apply. After the merge, or after
   the PR is closed without merging, it updates `main` (`git pull --prune` on it) and deletes the local branch as the
-  planning session does. A planning session whose turn was begun by a merge report isn't such a session (see "A later
-  PR's session waits for the user").
+  planning session does. A planning session whose turn was begun by another session's message isn't such a session (see
+  "A later PR's session waits for the user").
 
 ### Branches and commits
 
@@ -201,8 +201,7 @@ stripped before the file is loaded.
   Report them in chat.
 - **Before merging, check what `main` gained since the branch was cut**: `git fetch origin`, then
   `git log --first-parent --oneline <merge-base>..origin/main`. If another PR landed, merge `origin/main` into the
-  branch and redo what depends on `main`'s state, such as steps 2-5 of the "Definition of done" when the merge touched
-  code.
+  branch and redo steps 2-5 of the "Definition of done" when the merge touched code, and step 6.
 - **Merge only after the user's go-ahead in chat, given after the latest commit.** A later commit that changes the PR's
   diff needs a fresh go-ahead; a conflict-free update from `main` doesn't. Merge with a merge commit, and never delete
   the remote branch yourself (no `--delete-branch`, no `git push --delete`): the repository deletes it after the merge.
