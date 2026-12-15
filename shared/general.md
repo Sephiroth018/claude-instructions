@@ -128,10 +128,12 @@ stripped before the file is loaded.
 - **The planning session reviews a PR in depth on request**: it knows the whole plan and what went wrong along the way.
   It reports in chat, posts the changes the user agrees to as a comment on the PR, and then notifies the worktree
   session.
-- **Where a session can't start another one**, it does the planning session's part and the worktree session's: after
-  sign-off it branches off an up-to-date `main` itself (for a draft update PR, see `update-prs.md`), renames itself as a
-  worktree session does, and asks the user about the review findings it didn't apply. After the merge, or after the PR
-  is closed without merging, it updates `main` (`git pull --prune` on it) and deletes the local branch as the planning
+- **Where a session can't start another one**, because it has no `start_session` tool (Claude Code outside the app), it
+  does the planning session's part and the worktree session's: after sign-off it branches off an up-to-date `main`
+  itself (for a draft update PR, see `update-prs.md`), renames itself as a worktree session does where it has the tool
+  for it, and asks the user about the review findings it didn't apply. A planning session whose turn was begun by a
+  merge report isn't such a session (see "A later PR's session waits for the user"). After the merge, or after the PR is
+  closed without merging, it updates `main` (`git pull --prune` on it) and deletes the local branch as the planning
   session does.
 
 ### Branches and commits
@@ -175,8 +177,9 @@ stripped before the file is loaded.
 - **Edit a description from its live copy.** Fetch a PR's or issue's description right before changing it and edit that,
   so that existing ticks don't get lost. Tick a manual check only once the user confirms it; untick one when a later
   change makes it need repeating, and say which in chat.
-- **Watch the PR** once it's ready: turn on the app's monitoring (auto-fix CI, address comments). Fix CI failures at the
-  cause (see "Errors"). The comments the monitoring brings are handled by the rules below.
+- **Watch the PR** once it's ready: turn on the app's monitoring (auto-fix CI, address comments). A session without the
+  tools for it checks CI when the user asks. Fix CI failures at the cause (see "Errors"). The comments the monitoring
+  brings are handled by the rules below.
 - **A ready PR goes back to draft** (`gh pr ready --undo`) when its plan breaks, as soon as the work stops and before
   the re-plan, or when the user asks for it. It's marked ready again like the first time, after the steps "Before
   marking the PR ready" have run on the whole branch (see "Definition of done").
