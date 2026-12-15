@@ -26,9 +26,10 @@ Tools enforce every rule they can; a rule a tool could check belongs in its conf
   issue's checklist (see "Hygiene"). The block has no markers: the session doing the copy finds the block by the
   previous `csharp.editorconfig`'s text, which the diff of the commit that replaces `.claude/shared/` shows.
 - **ReSharper Command Line Tools** (`JetBrains.ReSharper.GlobalTools`, a local tool) apply the IDE's rules outside it.
-  Both commands run with `--disable-settings-layers="GlobalAll;GlobalPerProduct;SolutionPersonal;ProjectPersonal"`,
-  locally and in CI, so only the shared layers apply and their results don't depend on anyone's IDE settings. Not
-  `--no-buildin-settings`: it also drops the shared `.sln.DotSettings`.
+  Both commands run as `dotnet jb …`, with
+  `--disable-settings-layers="GlobalAll;GlobalPerProduct;SolutionPersonal;ProjectPersonal"`, locally and in CI, so only
+  the shared layers apply and their results don't depend on anyone's IDE settings. Not `--no-buildin-settings`: it also
+  drops the shared `.sln.DotSettings`.
   - **`jb cleanupcode` is the formatter**, with its default profile, `Built-in: Full Cleanup`, which applies code style
     such as expression bodies too, not only formatting. It cleans the whole solution unless `--include` names the
     changed files, separated by `;`. It has no check mode, so CI runs it and then `git diff --exit-code`.

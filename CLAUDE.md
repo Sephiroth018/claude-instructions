@@ -52,8 +52,8 @@ repository is a public GitHub repository, `Sephiroth018/claude-instructions`.
   repository's issue and fails without the section, so it's written for a reader there: an item names the repositories
   it concerns when that isn't all of them, and refers to an issue here in full (`Sephiroth018/claude-instructions#11`).
   With `None`, an update merges without anyone there looking at it when it changes no configuration fragment and no item
-  is carried over from an update PR it supersedes (see `update-prs.md`), so a changed rule gets an item when the shared
-  files have the Project part answer it, list exceptions to it or set a policy of its own.
+  is carried over from an update PR it supersedes (see `update-prs.md`), so a changed rule gets an item when it's one
+  that the shared files let a Project part answer, list exceptions to or replace with a policy of its own.
 
 ## Verification
 
@@ -69,13 +69,13 @@ workflow is checked by its first run (see "Several rule changes may share an iss
 the `instruction-reviewer` subagent** before it's marked ready, in place of `/code-review`, or besides it when the PR
 also changes a workflow. A review round is one reviewer per class of the subagent's checklist, all started in parallel,
 since a single reviewer reports what stands out most on its pass. They run on the strongest model, the one a planning
-session runs on. Each one's prompt names its class and tells it to review for that class only and report per section,
-and quotes the class's checklist text when the PR adds or changes it, since a subagent runs on the definition loaded
-when the session started, not the branch's. The prompt holds no description of the change: the reviewer reads the files
-as a session that follows them would. The session merges the reports and drops duplicates. Their findings are fixed or
-reported like `/code-review`'s (see "Sessions"). While the PR is ready, a commit that changes one of the files named
-above gets a whole review round again, except one that only fixes a typo, a reference or formatting, one that only
-applies a finding of the review, and the merge of `origin/main` before merging.
+session runs on. Each one's prompt names its class and tells it to review for that class only and report per section.
+When the PR adds or changes a class's checklist text, the prompt quotes that text, since a subagent runs on the
+definition loaded when the session started, not the branch's. The prompt holds no description of the change: the
+reviewer reads the files as a session that follows them would. The session merges the reports and drops duplicates.
+Their findings are fixed or reported like `/code-review`'s (see "Sessions"). While the PR is ready, a commit that
+changes one of the files named above gets a whole review round again, except one that only fixes a typo, a reference or
+formatting, one that only applies a finding of the review, and the merge of `origin/main` before merging.
 
 **The checklist in `.claude/agents/instruction-reviewer.md` holds classes of defect, not single findings.** When the
 user's review finds a defect of a class it lacks, the class is added in the same PR.
