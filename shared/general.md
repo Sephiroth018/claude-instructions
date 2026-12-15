@@ -296,12 +296,12 @@ trigger has `types: [opened, synchronize, reopened, ready_for_review]`, so marki
   generators, and the update of `.claude/shared/`. A conflict in one of git's operations is resolved with the Edit tool.
 - **`.claude/shared/` is replaced as a whole, never edited.** When the shared files change, the update workflow of
   `claude-instructions` opens the issue and PR for it in every repository on its list. A PR that arrives ready is merged
-  by the update workflow. One that arrives as a draft needs what its issue's checklist lists, in further commits before
-  it's marked ready, and is then merged like any other PR. The commit that replaces `.claude/shared/` needs none of the
-  "Definition of done"'s steps and no `/simplify` or `/code-review`: the shared files are reviewed in their own
-  repository. A draft's further commits are reviewed like any other change. An update made by hand (see
-  `repository-setup.md`) is committed on its own as `chore(#<issue>): update shared instructions to <short sha>`, naming
-  the fetched commit.
+  by the update workflow; when red CI keeps it open, see `update-prs.md`. One that arrives as a draft needs what its
+  issue's checklist lists, in further commits before it's marked ready, and is then merged like any other PR. The commit
+  that replaces `.claude/shared/` needs none of the "Definition of done"'s steps and no `/simplify` or `/code-review`:
+  the shared files are reviewed in their own repository. A draft's further commits are reviewed like any other change.
+  An update made by hand (see `repository-setup.md`) is committed on its own as
+  `chore(#<issue>): update shared instructions to <short sha>`, naming the fetched commit.
 - **An update issue and its PR are worked on as `update-prs.md` describes**, the shared file next to this one that no
   `CLAUDE.md` imports: an issue titled `Update shared instructions to <short sha>`, opened by the update workflow. The
   planning session reads `update-prs.md` before planning one, and the worktree session before working on its PR.

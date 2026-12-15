@@ -1,6 +1,7 @@
 # Update PRs
 
-How an update of `.claude/shared/` that arrives as a draft is worked on. Everything else follows `general.md`.
+How an update of `.claude/shared/` is worked on when its PR arrives as a draft, or arrives ready and stays open.
+Everything else follows `general.md`.
 
 ## Working on a draft update PR
 
@@ -25,6 +26,15 @@ How an update of `.claude/shared/` that arrives as a draft is worked on. Everyth
 - **After the merge**, the planning session's clean-up also deletes the fetched branch (`git branch -d <branch>`).
 - **Where a session can't start another one** (see "Sessions" in `general.md`), it branches off the fetched branch
   itself, and its clean-up after the merge deletes the fetched branch too.
+
+## A ready update PR that stays open
+
+- **Red CI keeps a ready update PR open**, since the auto-merge the update workflow turned on waits for green CI. No
+  session watches the PR, so it's worked on when the user reports it.
+- **Its issue is planned in a planning session**, like any other issue: it has no checklist that could be its plan.
+- **Before anything is pushed, the worktree session turns auto-merge off** (`gh pr merge <nr> --disable-auto`) and
+  returns the PR to draft (`gh pr ready <nr> --undo`), since it would otherwise merge on green CI without the user's
+  go-ahead. From there the PR is worked on like a draft update PR.
 
 ## A superseded update PR
 
