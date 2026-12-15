@@ -42,8 +42,9 @@ Tools enforce every rule they can; a rule a tool could check belongs in its conf
 - **Each production project grants `InternalsVisibleTo` to its own test project only**, plus `DynamicProxyGenAssembly2`
   so NSubstitute can proxy internal types; never reach private members through reflection.
 - **The mocking library is NSubstitute**, with `NSubstitute.Analyzers.CSharp` in every test project. Libraries ship
-  fakes such as `FakeTimeProvider`, `FakeLogger` and `MockFileSystem`. A hand-written double only for a member
-  NSubstitute can't reach, such as `HttpMessageHandler`'s protected `SendAsync`.
+  fakes such as `FakeTimeProvider`, `FakeLogger` and `MockFileSystem`. A hand-written double only for a protected
+  member, such as `HttpMessageHandler`'s `SendAsync`: NSubstitute's `Protected()` (since 6.0.0) isn't used, since it
+  names the member by a string and wraps the real exception in a `TargetInvocationException`.
 - **Test classes are `public sealed`**, since xUnit requires `public`. No internal type appears in their public
   signatures: a theory's parameters carry the values the test builds it from, and a test class creates what it needs in
   a private field instead of taking a fixture.
