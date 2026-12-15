@@ -220,6 +220,9 @@ every push while it's ready (a project without tests skips steps 1 and 4, see "T
 
 Steps 2-5 are what CI runs; running them first keeps CI from being where problems are found.
 
+Two commits are exempt from these steps, where the per-commit rule asks for them too: the merge of `origin/main` before
+merging, which redoes only what "Pull requests" says, and the commit that replaces `.claude/shared/` (see "Hygiene").
+
 Before marking the PR ready, with the branch as target (its whole diff against `main`, not just uncommitted changes):
 
 1. **`/simplify`**, then steps 2-7 again for what it changed. A suggested fix that changes design or scope isn't applied
@@ -227,9 +230,8 @@ Before marking the PR ready, with the branch as target (its whole diff against `
 2. **`/code-review` at effort level medium.** Fix the findings; one that isn't fixed is reported (step 3 below).
 3. **Report the findings that weren't applied** and wait for the decision (see "Sessions").
 
-While the PR is ready, every commit gets all three again, `/simplify` first, except one that changes only comments,
-formatting or names, one that only applies a finding of these reviews, the merge of `origin/main` before merging (see
-"Pull requests"), and the commit that replaces `.claude/shared/` (see "Hygiene").
+While the PR is ready, every commit gets all three again, `/simplify` first, except the two exempt from steps 1-7, one
+that changes only comments, formatting or names, and one that only applies a finding of these reviews.
 
 **Merging needs green CI, once the repository has it.** If the project's "Verification" section defines manual checks
 (game mods do: the game can't run in CI), they also become a checklist in the PR description, confirmed by the user
@@ -288,10 +290,11 @@ trigger has `types: [opened, synchronize, reopened, ready_for_review]`, so marki
 - **`.claude/shared/` is replaced as a whole, never edited.** When the shared files change, the update workflow of
   `claude-instructions` opens the issue and PR for it in every repository on its list. A PR that arrives ready is merged
   by the update workflow. One that arrives as a draft needs what its issue's checklist lists, in further commits before
-  it's marked ready, and is then merged like any other PR. The commit that replaces `.claude/shared/` needs no
-  `/simplify` or `/code-review`: the shared files are reviewed in their own repository. A draft's further commits are
-  reviewed like any other change. An update made by hand (see `repository-setup.md`) is committed on its own as
-  `chore(#<issue>): update shared instructions to <short sha>`, naming the fetched commit.
+  it's marked ready, and is then merged like any other PR. The commit that replaces `.claude/shared/` needs none of the
+  "Definition of done"'s steps and no `/simplify` or `/code-review`: the shared files are reviewed in their own
+  repository. A draft's further commits are reviewed like any other change. An update made by hand (see
+  `repository-setup.md`) is committed on its own as `chore(#<issue>): update shared instructions to <short sha>`, naming
+  the fetched commit.
 - **An update issue and its PR are worked on as `update-prs.md` describes**, the shared file next to this one that no
   `CLAUDE.md` imports: an issue titled `Update shared instructions to <short sha>`, opened by the update workflow. The
   planning session reads `update-prs.md` before planning one, and the worktree session before working on its PR.
