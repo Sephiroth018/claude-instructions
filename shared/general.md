@@ -134,10 +134,10 @@ stripped before the file is loaded.
 - **Where a session can't start another one**, because it has no `start_session` tool (Claude Code outside the app), it
   does the planning session's part and the worktree session's: after sign-off it branches off an up-to-date `main`
   itself (for a draft update PR, see `update-prs.md`), renames itself as a worktree session does where it has the tool
-  for it, and asks the user about the review findings it didn't apply. A planning session whose turn was begun by a
-  merge report isn't such a session (see "A later PR's session waits for the user"). After the merge, or after the PR is
-  closed without merging, it updates `main` (`git pull --prune` on it) and deletes the local branch as the planning
-  session does.
+  for it, and asks the user about the review findings it didn't apply. After the merge, or after the PR is closed
+  without merging, it updates `main` (`git pull --prune` on it) and deletes the local branch as the planning session
+  does. A planning session whose turn was begun by a merge report isn't such a session (see "A later PR's session waits
+  for the user").
 
 ### Branches and commits
 
@@ -227,8 +227,8 @@ every push while it's ready (a project without tests skips steps 1 and 4, see "T
 
 Steps 2-5 are what CI runs; running them first keeps CI from being where problems are found.
 
-Two commits are exempt from these steps, where the per-commit rule asks for them too: the merge of `origin/main` before
-merging, which redoes only what "Pull requests" says, and the commit that replaces `.claude/shared/` (see "Hygiene").
+Two commits are exempt from these steps, and from the per-commit rule: the merge of `origin/main` before merging, which
+redoes only what "Pull requests" says, and the commit that replaces `.claude/shared/` (see "Hygiene").
 
 Before marking the PR ready, with the branch as target (its whole diff against `main`, not just uncommitted changes):
 
