@@ -25,11 +25,16 @@ Tools enforce every rule they can; a rule a tool could check belongs in its conf
   since in an `.editorconfig` a later section wins. An update that changes `csharp.editorconfig` lists the copy in its
   issue's checklist (see "Hygiene"). The block has no markers: the session doing the copy finds the block by the
   previous `csharp.editorconfig`'s text, which the diff of the commit that replaces `.claude/shared/` shows.
-- **ReSharper Command Line Tools** (`JetBrains.ReSharper.GlobalTools`, a local tool) apply the IDE's rules outside it:
-  `jb cleanupcode` is the formatter, `jb inspectcode` is the linter, reporting the inspections. Both run with
-  `--disable-settings-layers="GlobalAll;GlobalPerProduct;SolutionPersonal;ProjectPersonal"`, locally and in CI, so only
-  the shared layers apply and their results don't depend on anyone's IDE settings. Not `--no-buildin-settings`: it also
-  drops the shared `.sln.DotSettings`.
+- **ReSharper Command Line Tools** (`JetBrains.ReSharper.GlobalTools`, a local tool) apply the IDE's rules outside it.
+  Both commands run with `--disable-settings-layers="GlobalAll;GlobalPerProduct;SolutionPersonal;ProjectPersonal"`,
+  locally and in CI, so only the shared layers apply and their results don't depend on anyone's IDE settings. Not
+  `--no-buildin-settings`: it also drops the shared `.sln.DotSettings`.
+  - **`jb cleanupcode` is the formatter**, with its default profile, `Built-in: Full Cleanup`, which applies code style
+    such as expression bodies too, not only formatting. It has no check mode, so CI runs it and then
+    `git diff --exit-code`.
+  - **`jb inspectcode` is the linter**, with `--severity=WARNING`, since it reports suggestions too by default. Its
+    documentation names no exit code for findings, so CI fails on a report that has results (SARIF by default), not on
+    the exit code.
 
 ## C# testing
 
