@@ -250,6 +250,11 @@ before the go-ahead.
 drafts, to save Actions minutes: every job has `if: ${{ !github.event.pull_request.draft }}`, and the `pull_request`
 trigger has `types: [opened, synchronize, reopened, ready_for_review]`, so marking a PR ready starts it.
 
+**CI comes with the first code beyond the skeleton.** Unless "Verification" says the repository has no CI, the planning
+session of the first PR with such code proposes the CI issue once that PR is merged. After the CI PR's merge, and
+whenever CI gains a check, the planning session asks the user and then makes the checks required in the ruleset on
+`main`: without required checks, an update PR (see "Hygiene") merges without waiting for CI.
+
 **No Dependabot or other scheduled workflows:** they use up Actions minutes even on an abandoned repository.
 
 ## Engineering principles
