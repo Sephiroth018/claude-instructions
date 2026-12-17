@@ -77,12 +77,13 @@ the `instruction-reviewer` subagent** before it's marked ready, in place of `/co
 also changes a workflow. A review round is one reviewer per class of the subagent's checklist, all started in parallel,
 since a single reviewer reports what stands out most on its pass. They run on the strongest model, the one a planning
 session runs on. Each one's prompt names its class and tells it to review for that class only and report per section.
-When the PR adds or changes a class's checklist text, the prompt quotes that text, since a subagent runs on the
-definition loaded when the session started, not the branch's. The prompt holds no description of the change: the
-reviewer reads the files as a session that follows them would. The session merges the reports and drops duplicates.
-Their findings are fixed or reported like `/code-review`'s (see "Sessions"). While the PR is ready, a commit that
-changes one of the files named above gets a whole review round again, except one that only fixes a typo, a reference or
-formatting, one that only applies a finding of the review, and the merge of `origin/main` before merging.
+When the PR changes the subagent's definition, the prompt quotes the changed text, a checklist class's only in that
+class's prompt, since a subagent runs on the definition loaded when the session started, not the branch's. The prompt
+holds no description of the change: the reviewer reads the files as a session that follows them would. The session
+merges the reports and drops duplicates. Their findings are fixed or reported like `/code-review`'s (see "Sessions").
+While the PR is ready, a commit that changes one of the files named above gets a whole review round again, except one
+that only fixes a typo, a reference or formatting, one that only applies a finding of the review, and the merge of
+`origin/main` before merging.
 
 **The checklist in `.claude/agents/instruction-reviewer.md` holds classes of defect, not single findings.** When the
 user's review finds a defect of a class it lacks, the class is added in the same PR.
