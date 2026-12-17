@@ -55,9 +55,9 @@ Tools enforce every rule they can; a rule a tool could check belongs in its conf
 - **Coverage is measured by coverlet** (`coverlet.MTP`, in every test project). The threshold is set in the test
   project's `TestingPlatformCommandLineArguments`
   (`--coverlet --coverlet-include "[<Project>]*" --coverlet-threshold <percent>`), so every `dotnet test` run enforces
-  it, CI's included. coverlet.MTP works only on Microsoft.Testing.Platform, which xUnit v3 doesn't use under
-  `dotnet test` by default: `global.json` enables it with `"test": { "runner": "Microsoft.Testing.Platform" }` (.NET 10
-  SDK and later).
+  it, CI's included. It checks line coverage only, coverlet's default. coverlet.MTP works only on
+  Microsoft.Testing.Platform, which xUnit v3 doesn't use under `dotnet test` by default: `global.json` enables it with
+  `"test": { "runner": "Microsoft.Testing.Platform" }` (.NET 10 SDK and later).
 - **Names:** `MethodName_Scenario_ExpectedResult` (`Parse_EmptyInput_ReturnsNoEntries`), in a class named after the unit
   under test.
 - **Layout:** one `<Project>.Tests` project per production project, folders mirroring it. Integration tests spanning
