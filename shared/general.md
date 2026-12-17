@@ -135,12 +135,12 @@ stripped before the file is loaded.
   It reports in chat, posts the changes the user agrees to as a comment on the PR, and then notifies the worktree
   session, which implements them (see "Pull requests").
 - **Where a session can't start another one**, because it has no `start_session` tool (Claude Code outside the app), it
-  does the planning session's part and the worktree session's: after sign-off it branches off an up-to-date `main`
-  itself (for a draft update PR, see `update-prs.md`), renames itself as a worktree session does where it has the tool
-  for it (`set_session_title`), and asks the user about the review findings it didn't apply. After the merge, or after
-  the PR is closed without merging, it updates `main` (`git pull --prune` on it) and deletes the local branch as the
-  planning session does. A planning session whose turn was begun by another session's message isn't such a session (see
-  "A later PR's session waits for the user").
+  does the planning session's part and the worktree session's, both on the model it runs on: after sign-off it branches
+  off an up-to-date `main` itself (for a draft update PR, see `update-prs.md`), renames itself as a worktree session
+  does where it has the tool for it (`set_session_title`), and asks the user about the review findings it didn't apply.
+  After the merge, or after the PR is closed without merging, it updates `main` (`git pull --prune` on it) and deletes
+  the local branch as the planning session does. A planning session whose turn was begun by another session's message
+  isn't such a session (see "A later PR's session waits for the user").
 
 ### Branches and commits
 
