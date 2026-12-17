@@ -60,15 +60,15 @@ stripped before the file is loaded.
   one issue is done: its plan lists them in order, and most issues have one.
 - **One concern per PR.** A concern is what the PR delivers, not the code it touches: a refactor of existing code that
   the PR's own change calls for, such as sharing what the new code would otherwise duplicate, is part of it, in a
-  `refactor` commit of its own. A refactor gets a PR of its own when it's an issue's own work, or when including it
-  would exceed the size budget or several PRs need it: then it lands before them; the move or rename of a file does too
-  when the PR's other changes rewrite so much of the file that the PR's diff no longer shows it as moved. A concern may
-  span issues: issues whose work is one change to review share a plan and its PRs, within the same size budget, for
-  example two that change the same functionality for the same reason, or two symptoms of one cause. The lead issue, the
-  one the planning session was started on, holds the plan and every later decision; each other issue gets a comment that
-  links to it. The session titles carry only the lead's number; how the branch, the commit messages and the PR name the
-  issues is in "Branches and commits" and "Pull requests". Issues that only touch the same code stay separate: they're
-  ordered or share a parent, and each keeps its own PRs.
+  `refactor` commit of its own. A refactor gets a PR of its own when it's an issue's own work, or, landing before the
+  work that needs it, when including it would exceed the size budget or several PRs need it; the move or rename of a
+  file does too when the PR's other changes rewrite so much of the file that the PR's diff no longer shows it as moved.
+  A concern may span issues: issues whose work is one change to review share a plan and its PRs, within the same size
+  budget, for example two that change the same functionality for the same reason, or two symptoms of one cause. The lead
+  issue, the one the planning session was started on, holds the plan and every later decision; each other issue gets a
+  comment that links to it. The session titles carry only the lead's number; how the branch, the commit messages and the
+  PR name the issues is in "Branches and commits" and "Pull requests". Issues that only touch the same code stay
+  separate: they're ordered or share a parent, and each keeps its own PRs.
 - **Splitting is also ordering.** Some changes can't be split into several PRs, and other work can make them bigger.
   Such a change is scheduled before that work, while it still fits one PR: a rename across the code base lands before
   the features that would add more uses of the old name and grow it past the size budget.
@@ -129,8 +129,8 @@ stripped before the file is loaded.
 - **The planning session closes the issues no PR closes:** a parent once its last sub-issue is closed, and an issue that
   ends without a change, such as one that only finds out how something works, once its result is recorded in it.
 - **A broken plan goes back to the planning session.** The worktree session reports what broke, a review comment that
-  breaks the plan included. The planning session re-plans with the user, records the revision in the issue and sends it
-  on.
+  breaks the plan included. The planning session re-plans with the user, records the revision in the issue and sends the
+  revised plan to the worktree session.
 - **The planning session reviews a PR in depth on request**: it knows the whole plan and what went wrong along the way.
   It reports in chat, posts the changes the user agrees to as a comment on the PR, and then notifies the worktree
   session, which implements them (see "Pull requests").
@@ -167,8 +167,8 @@ stripped before the file is loaded.
   rewritten.
 - **Commits are signed through 1Password's SSH agent.** If a commit or push fails because the agent is locked, stop,
   tell the user and wait. Don't retry in a loop, and never bypass signing. Call `git commit` and `git push` directly,
-  never from a script file (a compound shell command isn't one): through one, 1Password asks for approval on every
-  commit instead of remembering it (observed, not documented).
+  never from a script file (a compound shell command isn't one): through a script file, 1Password asks for approval on
+  every commit instead of remembering it (observed, not documented).
 
 ### Pull requests
 
@@ -266,8 +266,8 @@ whenever CI gains a check, the planning session asks the user and then makes the
 
 ### Design
 
-- **Simplest thing that works.** No abstractions, options or extension points for needs that don't exist yet. Expressing
-  a concept the code already has isn't a future need.
+- **Simplest thing that works.** No abstractions, options or extension points for needs that don't exist yet. A shared
+  type for a concept the code already has isn't one of those: it's added now.
 - **One source of truth.** No duplicated logic, constants or data. Search for an existing helper or type before writing
   a new one.
 - **Types say what things are.** A concept several types share is a shared type: a base for the common fields, an
@@ -295,8 +295,8 @@ whenever CI gains a check, the planning session asks the user and then makes the
 ### Dependencies
 
 - **Prefer an established package over hand-rolled logic**, but adding one is an architecture decision (see "Working
-  agreement"). It must be mainstream, in a stable release, under a compatible license, and either actively maintained or
-  feature-complete with no known open security issues.
+  agreement"). It must be mainstream, in a stable release, under a compatible license, without known open security
+  issues, and either actively maintained or feature-complete.
 - **Latest stable version only**, never a preview, RC or pre-release. Pin explicitly if a range would resolve to a
   pre-release.
 
@@ -312,7 +312,7 @@ whenever CI gains a check, the planning session asks the user and then makes the
   issue's checklist lists, in further commits before it's marked ready, and is then merged like any other PR. The commit
   that replaces `.claude/shared/` is exempt from the checks and reviews (see "Definition of done"), since the shared
   files are reviewed in their own repository. A draft's further commits are reviewed like any other change. An update
-  made by hand (see `repository-setup.md`) is committed on its own as
+  made by hand (see `repository-setup.md`) is committed on its own with the subject the update workflow uses too,
   `chore(#<issue>): update shared instructions to <short sha>`, naming the fetched commit.
 - **An update issue and its PR are worked on as `update-prs.md` describes**, the shared file next to this one that no
   `CLAUDE.md` imports: an issue titled `Update shared instructions to <short sha>`, opened by the update workflow. The
