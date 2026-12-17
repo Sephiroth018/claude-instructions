@@ -25,8 +25,9 @@ Tools enforce every rule they can; a rule a tool could check belongs in its conf
   table, so no double is hand-written.
 - **Coverage is measured by LuaCov**, run by `busted --coverage`. `.luacov` sets `include` to the project's own modules,
   since LuaCov otherwise counts busted and every other loaded library too, `includeuntestedfiles` so a module no test
-  loads counts as uncovered, and `runreport` so the run writes the report. LuaCov has no threshold of its own: CI reads
-  the report's `Total` line and fails below the threshold, which `ci.yml` holds.
+  loads counts as uncovered, and `runreport` so the run writes the report. LuaCov has no threshold of its own: `ci.yml`
+  holds it, and CI fails when the `Total` line of the report, `luacov.report.out`, is below it. A local run doesn't fail
+  on it, so the session compares the two itself.
 
 ## Lua naming
 
