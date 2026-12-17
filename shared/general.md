@@ -319,6 +319,8 @@ whenever CI gains a check, the planning session asks the user and then makes the
   planning session reads `update-prs.md` before planning one, and the worktree session before working on its PR.
 - **Clean up and modernize the code you touch.** Small fixes and current idioms within the lines being changed are part
   of the change; anything beyond them is asked about first.
+- **Tools enforce every rule they can.** A rule a tool could check belongs in its configuration, not in the
+  instructions.
 - **No dead code.** Delete it rather than comment it out; git keeps the history.
 - **No `TODO` without an issue number.**
 - **Never commit secrets**: no keys, tokens or personal paths in code, config or logs.

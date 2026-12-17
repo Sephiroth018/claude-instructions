@@ -2,8 +2,6 @@
 
 ## Toolchain and enforcement
 
-Tools enforce every rule they can; a rule a tool could check belongs in its configuration, not in this file.
-
 - **SDK-style projects, built and tested with `dotnet`**, also for .NET Framework targets. Shared settings live in
   `Directory.Build.props`, package versions in `Directory.Packages.props` (central package management), the SDK version
   in `global.json`, and tools in `.config/dotnet-tools.json` (`dotnet tool restore`). `Directory.Build.props` sets

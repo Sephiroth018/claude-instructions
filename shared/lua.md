@@ -2,8 +2,6 @@
 
 ## Toolchain and enforcement
 
-Tools enforce every rule they can; a rule a tool could check belongs in its configuration, not in this file.
-
 - **StyLua is the formatter** and `stylua.toml` the single source of formatting rules: 2-space indents, double quotes,
   `line_endings = "Unix"` to match `.gitattributes`. The file sets them because StyLua's defaults (tabs) aren't the
   community's.
