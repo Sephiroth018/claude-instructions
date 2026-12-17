@@ -10,17 +10,17 @@ Everything else follows `general.md`.
 - **Its issue is planned in a planning session**, and its checklist is its plan, unless an item leaves a decision open:
   then the issue gets a plan like any other issue's. A checklist that is the plan needs no size estimate; the size
   budget still applies.
-- **The worktree session works on the update workflow's branch.** The planning session fetches it
-  (`git fetch origin <branch>:<branch>`) and starts the worktree session with it as `source_branch`, the branch the
-  worktree's own branch is cut from; `branch_name` is `<issue>-<short-slug>` with the update issue's number, as for any
-  PR. The worktree session pushes to the update workflow's branch (`git push origin HEAD:<branch>`), since the workflow
-  finds the PR a later update supersedes by that branch's name.
+- **The worktree session commits on a branch of its own and pushes to the update workflow's.** The planning session
+  fetches it (`git fetch origin <branch>:<branch>`) and starts the worktree session with it as `source_branch`, the
+  branch the worktree's own branch is cut from; `branch_name` is `<issue>-<short-slug>` with the update issue's number,
+  as for any PR. The worktree session pushes to the update workflow's branch (`git push origin HEAD:<branch>`), since
+  the workflow finds the PR a later update supersedes by that branch's name.
 - **The worktree session takes over the existing PR** instead of opening one, and renames itself to
   `PR #<nr>: <issue title>` with that PR's number.
 - **It ticks a checklist item in the update issue** once the commit that does it is pushed, editing the description's
   live copy (see "Pull requests" in `general.md`). An item that names only other repositories it ticks without a commit,
   saying why in a comment on the update issue; a draft whose items all don't apply is still worked on in a worktree
-  session, which marks it ready with the update commit alone.
+  session, which marks it ready with only the commit that replaces `.claude/shared/`.
 - **Besides working through the checklist, it checks the Project part of `CLAUDE.md` against the changed rules**, since
   the checklist is written without knowing any repository's Project part: a line the changed rules make wrong or
   redundant is fixed in a further commit.
@@ -51,8 +51,9 @@ Everything else follows `general.md`.
   configuration fragment (a file of `.claude/shared/` the language part requires the repository to copy elsewhere): the
   new checklist lists that copy again, and the new PR's diff shows the text the repository's copy still has.
 - **Before it starts the new PR's worktree session**, the planning session archives the superseded one and removes its
-  worktree, since the app would reuse it. The superseded local branches stay for the cherry-pick and are deleted at the
-  new PR's merge report; they're unmerged, so the planning session asks the user first (`git branch -D`).
+  worktree, since the app would reuse it. The superseded worktree session's local branch stays for the cherry-pick; it
+  and the superseded fetched branch are deleted at the new PR's merge report. They're unmerged, so the planning session
+  asks the user first (`git branch -D`).
 - **Where a session can't start another one**, it fetches the new PR's branch, branches off it and cherry-picks its own
   commits as the new PR's worktree session would, and after the merge deletes the superseded branches as the planning
   session would.
