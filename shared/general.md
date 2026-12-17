@@ -417,11 +417,25 @@ an external fact with its source (e.g. the API member it comes from).
   the language part; never through hacks that break encapsulation.
 - **Real collaborators.** A test double only at a boundary (file system, clock, randomness, external systems) or when
   the interaction itself is what's tested: a fake the boundary's library ships for tests, else one made with the
-  language part's mocking library. No hand-written doubles, except where the language part allows one.
+  language part's mocking library. No hand-written doubles, except where the language part allows one; a local mock
+  server in an end-to-end test isn't one.
+- **Three test levels, told apart by where the outside system is replaced** (the network, a host, the clock, files other
+  than the repository's own, such as fixtures). There is no "smoke test".
+  - **Unit:** one unit is tested. The outside system is replaced in the code, by a test double for the HTTP handler, the
+    clock or the file system.
+  - **Integration:** several units are tested together, up to the whole application. The outside system is replaced in
+    the code, the same way.
+  - **End-to-end:** code is tested with its own network and file access, up to the whole application. The outside system
+    is replaced outside the code, by something local the test controls: a mock server with predefined answers, a seeded
+    test instance, a temporary folder. A test that opens a real connection or touches real files is end-to-end, however
+    little code it covers.
+- **A test sits at the lowest level that can show its behavior.** The Project part names the levels a project has beyond
+  unit tests; the language part says where each one goes.
 - **One behavior per test**, as Arrange-Act-Assert, with no loops or conditionals. Table-driven cases use the test
   framework's parameterized tests.
-- **Deterministic:** no real time, randomness, network or sleeps, and no dependence on test order or shared mutable
-  state.
+- **Deterministic at every level:** no randomness, no sleeps, no dependence on test order or shared mutable state, and
+  never a system outside the test's control. Unit and integration tests use no network and no real time; in an
+  end-to-end test, real time passes only while waiting for the local server or instance.
 - **Complex test data comes from typed builders**, shared by the tests that need them.
 - **Don't test what a library or the framework already guarantees.**
 - **A failing or flaky test is a bug.** Never skip or disable one without an issue number.
