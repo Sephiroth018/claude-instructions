@@ -53,12 +53,14 @@ repository is a public GitHub repository, `Sephiroth018/claude-instructions`.
   it. That PR starts no run: the changed update workflow runs for the first time on the next merge that changes
   `shared/`, and that merge's planning session checks the run.
 - **A PR that changes `shared/` has a `## Consuming repositories` section** in its description, saying what they have to
-  change besides taking the update: `None`, or a bullet list. The update workflow copies the list into every consuming
-  repository's issue and fails without the section, so it's written for a reader there: an item names the repositories
-  it concerns when that isn't all of them, and refers to an issue here in full (`Sephiroth018/claude-instructions#11`).
-  With `None`, an update merges without anyone there looking at it when it changes no configuration fragment and no item
-  is carried over from an update PR it supersedes (see `update-prs.md`), so a changed rule gets an item when it's one
-  that the shared files let a Project part answer, list exceptions to or replace with a policy of its own.
+  change besides taking the update: `None`, or only items that start with `- `, their further lines indented by two
+  spaces. An intro or a `*` bullet fails the update workflow, and everything after a sub-heading is dropped silently.
+  The update workflow copies the list into every consuming repository's issue and fails without the section, so it's
+  written for a reader there: an item names the repositories it concerns when that isn't all of them, and refers to an
+  issue here in full (`Sephiroth018/claude-instructions#11`). With `None`, an update merges without anyone there looking
+  at it when it changes no configuration fragment and no item is carried over from an update PR it supersedes (see
+  `update-prs.md`), so a changed rule gets an item when it's one that the shared files let a Project part answer, list
+  exceptions to or replace with a policy of its own.
 
 ## Verification
 
