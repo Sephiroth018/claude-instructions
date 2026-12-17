@@ -148,7 +148,7 @@ stripped before the file is loaded.
   `update-prs.md`.
 - **Commit messages:** `<type>(#<issue>): <imperative summary>`, with type `feat`, `fix`, `refactor`, `docs`, `test` or
   `chore` (build, dependencies, CI, tooling). Every commit of a PR that closes several issues names them all
-  (`fix(#12, #15): …`).
+  (`fix(#12, #15): …`). The merge of `origin/main` into a branch keeps git's default message.
 - **The per-commit rule:** every commit lands on `main` (PRs merge with merge commits), so each one passes steps 2-5 of
   the "Definition of done", checked before the commit. New code may be unreachable or incomplete, and a draft's commit
   may fail steps 3 and 5, but only on what that unfinished state causes (unreachable or unused code), even where the
