@@ -26,8 +26,7 @@ Before the rest of the workflow applies:
    before building on it). Which label test-only work gets is in "Labels" in `general.md`.
 6. **CI isn't part of the first commit**: it comes later, in an issue and PR of its own. When that is, what CI looks
    like and who makes its checks required is in "Definition of done" in `general.md`.
-7. **No Dependabot or other scheduled workflows** (see "Definition of done" in `general.md`).
-8. **Register the repository in `claude-instructions`** with an issue there: its update workflow's list gets the
+7. **Register the repository in `claude-instructions`** with an issue there: its update workflow's list gets the
    repository, and the user adds it to the workflow's token. The workflow opens updates only for merges after that
    registration, so once it's merged, a repository whose copy is older than `main`'s `shared/` is updated by hand (see
    "Copying the shared files by hand"), which carries out the items of the merges in between.

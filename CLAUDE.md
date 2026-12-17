@@ -21,7 +21,7 @@ repository is a public GitHub repository, `Sephiroth018/claude-instructions`.
 - **The update workflow, `.github/workflows/update-consuming-repositories.yml`, lists the consuming repositories** and,
   on a push to `main` that changes `shared/`, opens each one's update issue and PR. It writes to them with the secret
   `CONSUMING_REPOSITORIES_TOKEN`, a fine-grained personal access token of the user's. A new consuming repository is
-  registered as step 8 of "New repository setup" in `repository-setup.md` says, once it has the settings of step 3.
+  registered as step 7 of "New repository setup" in `repository-setup.md` says, once it has the settings of step 3.
 - **The workflows' scripts are bash**, starting with `set -euo pipefail`, with `snake_case` variables, upper case for
   environment variables, and comments that name symbols plainly: the naming and conventions `general.md` leaves to a
   language part. Bash has no CLI project or package commands.
