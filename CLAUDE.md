@@ -39,9 +39,9 @@ repository is a public GitHub repository, `Sephiroth018/claude-instructions`.
 - **A change to `shared/` changes every consuming repository's rules.** Its issue's plan says what the PR's
   `## Consuming repositories` section will hold, and the PR copies it. Once it's merged, the update workflow opens each
   consuming repository's update PR; the planning session checks that the run succeeded and that each of those PRs is
-  merged or waits as a draft for work in its repository, before it reports that nothing is left. While the run is in
-  progress or one of those PRs is neither merged nor a draft, it reports that as what's left and checks again when the
-  user asks; a failed run it reports to the user.
+  merged, superseded by a later update or waiting as a draft for work in its repository, before it reports that nothing
+  is left. While the run is in progress or one of those PRs is none of these, it reports that as what's left and checks
+  again when the user asks; a failed run it reports to the user.
 - **A failed update run is repeated once its cause is fixed.** A wrong `## Consuming repositories` section is corrected
   in the merged PR's description, which the run reads live. The issue and the branch a stopped job left behind are
   closed and deleted, then `gh run rerun <id> --failed` repeats the failed jobs. If a later update has run since, or the
