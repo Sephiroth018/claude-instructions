@@ -32,7 +32,9 @@ Tools enforce every rule they can; a rule a tool could check belongs in its conf
   drops the shared `.sln.DotSettings`.
   - **`jb cleanupcode` is the formatter**, with its default profile, `Built-in: Full Cleanup`, which applies code style
     such as expression bodies too, not only formatting. It cleans the whole solution unless `--include` names the
-    changed files, separated by `;`. It has no check mode, so CI runs it and then `git diff --exit-code`.
+    changed files, separated by `;`. Each is a path relative to the solution file's folder or a pattern starting with
+    `**/`: any other path, an absolute one or one relative to another current folder, cleans nothing (observed). It has
+    no check mode, so CI runs it and then `git diff --exit-code`.
   - **`jb inspectcode` is the linter**, with `--severity=WARNING`, since it reports suggestions too by default. Its
     documentation names no exit code for findings, so CI fails on a report that has results (SARIF by default), not on
     the exit code.
