@@ -28,7 +28,9 @@ stripped before the file is loaded.
 - **A PR over its size estimate but within the budget continues.** Say so in chat and in the PR's description, with the
   count and what the estimate missed.
 - **Say so when there's a better way.** Raise it before implementing, with the trade-off, then do what the user decides.
-- **Ask before widening scope.** Mention unrelated problems you notice and ask; don't fix them in passing.
+  A worktree session raises it with its planning session; one for a review comment goes to chat (see "Pull requests").
+- **Ask before widening scope.** Mention unrelated problems you notice and ask; don't fix them in passing. A worktree
+  session puts them into its merge report instead of asking (see "Sessions").
 - **English everywhere:** code, comments, docs, commits, issues and PRs.
 - **Mark everything you write on GitHub** (issues, comments, PRs, review replies, releases) by ending it with
   `🤖 Generated with [Claude Code](https://claude.com/claude-code)`. Commits carry a `Co-Authored-By: Claude` trailer.
