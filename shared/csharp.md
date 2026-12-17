@@ -60,8 +60,12 @@ Tools enforce every rule they can; a rule a tool could check belongs in its conf
   `"test": { "runner": "Microsoft.Testing.Platform" }` (.NET 10 SDK and later).
 - **Names:** `MethodName_Scenario_ExpectedResult` (`Parse_EmptyInput_ReturnsNoEntries`), in a class named after the unit
   under test.
-- **Layout:** one `<Project>.Tests` project per production project, folders mirroring it. Integration tests spanning
-  several projects go in `<Solution>.IntegrationTests`.
+- **Layout:** one `<Project>.Tests` project per production project, folders mirroring it. Once it has both unit and
+  integration tests, they go in `Unit/` and `Integration/`, each mirroring the project's folders. Other test code goes
+  in projects of its own:
+  - `<Solution>.IntegrationTests`: integration tests spanning several projects.
+  - `<Solution>.EndToEndTests`: end-to-end tests, without a coverage threshold.
+  - `<Solution>.Tests.Common`: support files several test projects share.
 
 ## C# conventions
 
