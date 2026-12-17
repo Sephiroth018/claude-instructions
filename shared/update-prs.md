@@ -8,7 +8,8 @@ Everything else follows `general.md`.
 - **The update PR's first commit replaces `.claude/shared/`**; the PR is a draft when its issue has a checklist of what
   the repository has to change besides.
 - **Its issue is planned in a planning session**, and its checklist is its plan, unless an item leaves a decision open:
-  then the issue gets a plan like any other issue's.
+  then the issue gets a plan like any other issue's. A checklist that is the plan needs no size estimate; the size
+  budget still applies.
 - **The worktree session works on the update workflow's branch.** The planning session fetches it
   (`git fetch origin <branch>:<branch>`) and starts the worktree session with it as `source_branch`, the branch the
   worktree's own branch is cut from; `branch_name` is `<issue>-<short-slug>` with the update issue's number, as for any
