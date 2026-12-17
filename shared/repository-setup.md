@@ -1,7 +1,5 @@
 # Repository setup
 
-What's needed once per repository.
-
 ## New repository setup
 
 Before the rest of the workflow applies:
@@ -9,10 +7,10 @@ Before the rest of the workflow applies:
 1. **First commit, directly on `main` and without an issue** (`chore: set up repository`, with a body line
    `Shared instructions: <short sha>` naming the fetched commit of `claude-instructions`): `CLAUDE.md` with the title
    line `# CLAUDE.md — <repository name>`, the import `@.claude/shared/general.md`, the import of the repository's
-   language file only (`@.claude/shared/<language>.md`) if it has one (for a repository without one, see the intro of
+   language part only (`@.claude/shared/<language>.md`) if it has one (for a repository without one, see the intro of
    `general.md`), then `# Project` with a Project part as "The Project part" in `general.md` describes; the shared
    files' copy in `.claude/shared/` (see "Copying the shared files by hand"), the first copy of each file of
-   `.claude/shared/` the language part requires the repository to copy, the stack's standard `.gitignore`, a
+   `.claude/shared/` the language part requires the repository to copy, the language's standard `.gitignore`, a
    `.gitattributes` fixing line endings to LF on every machine (`* text=auto eol=lf`, CRLF only for `.cmd`/`.bat`), a
    README with the project goal and the AI disclaimer, the LICENSE (MIT unless the project says otherwise) and the
    initial project skeleton.
