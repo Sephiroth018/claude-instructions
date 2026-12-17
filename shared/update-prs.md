@@ -46,7 +46,9 @@ Everything else follows `general.md`.
   (`gh pr view <nr> --json state`); once it's closed, it stops and reports this to its planning session.
 - **That planning session plans the new issue too** and keeps its own title.
 - **The new PR's worktree session cherry-picks the superseded worktree session's commits** (not the update workflow's
-  commit that replaces `.claude/shared/`) and rewords them to the new issue's number.
+  commit that replaces `.claude/shared/`) and rewords them to the new issue's number. It leaves out those that copied a
+  configuration fragment (a file of `.claude/shared/` the language part requires the repository to copy elsewhere): the
+  new checklist lists that copy again, and the new PR's diff shows the text the repository's copy still has.
 - **Before it starts the new PR's worktree session**, the planning session archives the superseded one and removes its
   worktree, since the app would reuse it. The superseded local branches stay for the cherry-pick and are deleted at the
   new PR's merge report; they're unmerged, so the planning session asks the user first (`git branch -D`).
