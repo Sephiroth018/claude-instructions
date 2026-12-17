@@ -28,8 +28,9 @@ Before the rest of the workflow applies:
    like and who makes its checks required is in "Definition of done" in `general.md`.
 7. **Register the repository in `claude-instructions`** with an issue there: its update workflow's list gets the
    repository, and the user adds it to the workflow's token. The workflow opens updates only for merges after that
-   registration, so once it's merged, a repository whose copy is older than `main`'s `shared/` is updated by hand (see
-   "Copying the shared files by hand"), which carries out the items of the merges in between.
+   registration. Once the registration's PR is merged, its planning session therefore compares the new repository's
+   `.claude/shared/` with `shared/` on the `main` of `claude-instructions`. If they differ, it opens an issue for the
+   update in the new repository, where the update is done by hand (see "Copying the shared files by hand").
 
 ## Copying the shared files by hand
 
