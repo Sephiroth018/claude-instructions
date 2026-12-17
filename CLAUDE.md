@@ -42,6 +42,11 @@ repository is a public GitHub repository, `Sephiroth018/claude-instructions`.
   merged or waits as a draft for work in its repository, before it reports that nothing is left. While the run is in
   progress or one of those PRs is neither merged nor a draft, it reports that as what's left and checks again when the
   user asks; a failed run it reports to the user.
+- **A failed update run is repeated once its cause is fixed.** A wrong `## Consuming repositories` section is corrected
+  in the merged PR's description, which the run reads live. The issue and the branch a stopped job left behind are
+  closed and deleted, then `gh run rerun <id> --failed` repeats the failed jobs. If a later update has run since, or the
+  workflow itself was at fault, the lost items go into the next PR's section instead: a re-run would copy the old
+  commit's files with the old workflow.
 - **Several rule changes may share an issue and a PR**, each in a commit of its own, as an exception to "One concern per
   PR": every merge that changes `shared/` opens an update in each consuming repository. The size budget still holds for
   the PR as a whole, and a change to the update workflow keeps a PR of its own, since it can only be tried by running
