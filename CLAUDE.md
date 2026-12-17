@@ -42,11 +42,13 @@ repository is a public GitHub repository, `Sephiroth018/claude-instructions`.
   merged, superseded by a later update or waiting as a draft for work in its repository, before it reports that nothing
   is left. While the run is in progress or one of those PRs is none of these, it reports that as what's left and checks
   again when the user asks; a failed run it reports to the user.
-- **A failed update run is repeated once its cause is fixed.** A wrong `## Consuming repositories` section is corrected
-  in the merged PR's description, which the run reads live. The issue and the branch a stopped job left behind are
-  closed and deleted, then `gh run rerun <id> --failed` repeats the failed jobs. If a later update has run since, or the
-  workflow itself was at fault, the lost items go into the next PR's section instead: a re-run would copy the old
-  commit's files with the old workflow.
+- **A failed update run is repeated once its cause is fixed**, by the planning session after asking the user. A
+  `## Consuming repositories` section the run rejected is corrected in the merged PR's description, which a re-run reads
+  again. The issue and the branch (`<issue>-update-shared-instructions`) that a job stopped before opening its PR left
+  in a consuming repository are closed and deleted. Then `gh run rerun <id> --failed` repeats the failed jobs. If a
+  later update has run since, or the workflow itself was at fault, there is no re-run, since it would copy the old
+  commit's files with the old workflow: after the same clean-up, the items of the section that didn't reach their
+  repositories go into the next PR's section.
 - **Several rule changes may share an issue and a PR**, each in a commit of its own, as an exception to "One concern per
   PR": every merge that changes `shared/` opens an update in each consuming repository. The size budget still holds for
   the PR as a whole, and a change to the update workflow keeps a PR of its own, since it can only be tried by running
@@ -54,13 +56,14 @@ repository is a public GitHub repository, `Sephiroth018/claude-instructions`.
   `shared/`, and that merge's planning session checks the run.
 - **A PR that changes `shared/` has a `## Consuming repositories` section** in its description, saying what they have to
   change besides taking the update: `None`, or only items that start with `- `, their further lines indented by two
-  spaces. An intro or a `*` bullet fails the update workflow, and everything after a sub-heading is dropped silently.
-  The update workflow copies the list into every consuming repository's issue and fails without the section, so it's
-  written for a reader there: an item names the repositories it concerns when that isn't all of them, and refers to an
-  issue here in full (`Sephiroth018/claude-instructions#11`). With `None`, an update merges without anyone there looking
-  at it when it changes no configuration fragment and no item is carried over from an update PR it supersedes (see
-  `update-prs.md`), so a changed rule gets an item when it's one that the shared files let a Project part answer, list
-  exceptions to or replace with a policy of its own.
+  spaces. An intro or a `*` bullet fails the update workflow, and everything after a sub-heading is dropped silently;
+  the description's closing `🤖 Generated with` line may follow the items. The update workflow copies the list into
+  every consuming repository's issue and fails without the section, so it's written for a reader there: an item names
+  the repositories it concerns when that isn't all of them, and refers to an issue here in full
+  (`Sephiroth018/claude-instructions#11`). With `None`, an update merges without anyone there looking at it when it
+  changes no configuration fragment and no item is carried over from an update PR it supersedes (see `update-prs.md`),
+  so a changed rule gets an item when it's one that the shared files let a Project part answer, list exceptions to or
+  replace with a policy of its own.
 
 ## Verification
 
@@ -77,13 +80,13 @@ the `instruction-reviewer` subagent** before it's marked ready, in place of `/co
 also changes a workflow. A review round is one reviewer per class of the subagent's checklist, all started in parallel,
 since a single reviewer reports what stands out most on its pass. They run on the strongest model, the one a planning
 session runs on. Each one's prompt names its class and tells it to review for that class only and report per section.
-When the PR changes the subagent's definition, the prompt quotes the changed text, a checklist class's only in that
-class's prompt, since a subagent runs on the definition loaded when the session started, not the branch's. The prompt
-holds no description of the change: the reviewer reads the files as a session that follows them would. The session
-merges the reports and drops duplicates. Their findings are fixed or reported like `/code-review`'s (see "Sessions").
-While the PR is ready, a commit that changes one of the files named above gets a whole review round again, except one
-that only fixes a typo, a reference or formatting, one that only applies a finding of the review, and the merge of
-`origin/main` before merging.
+When the PR changes the subagent's definition, every prompt quotes the changed text, except that the changed text of a
+checklist class is quoted only in that class's prompt, since a subagent runs on the definition loaded when the session
+started, not the branch's. The prompt holds no description of the change: the reviewer reads the files as a session that
+follows them would. The session merges the reports and drops duplicates. Their findings are fixed or reported like
+`/code-review`'s (see "Sessions"). While the PR is ready, a commit that changes one of the files named above gets a
+whole review round again, except one that only fixes a typo, a reference or formatting, one that only applies a finding
+of the review, and the merge of `origin/main` before merging.
 
 **The checklist in `.claude/agents/instruction-reviewer.md` holds classes of defect, not single findings.** When the
 user's review finds a defect of a class it lacks, the class is added in the same PR.

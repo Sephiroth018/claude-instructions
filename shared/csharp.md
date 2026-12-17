@@ -31,8 +31,8 @@
   - **`jb cleanupcode` is the formatter**, with its default profile, `Built-in: Full Cleanup`, which applies code style
     such as expression bodies too, not only formatting. It cleans the whole solution unless `--include` names the
     changed files, separated by `;`. Each is a path relative to the solution file's folder or a pattern starting with
-    `**/`: any other path, an absolute one or one relative to another current folder, cleans nothing (observed). It has
-    no check mode, so CI runs it and then `git diff --exit-code`.
+    `**/` (`**/Foo.cs`): an absolute path, a bare file name and a path relative to a current folder that isn't the
+    solution file's clean nothing (observed). It has no check mode, so CI runs it and then `git diff --exit-code`.
   - **`jb inspectcode` is the linter**, with `--severity=WARNING`, since it reports suggestions too by default. Its
     documentation names no exit code for findings, so CI fails on a report that has results (SARIF by default), not on
     the exit code.
@@ -49,7 +49,7 @@
   names the member by a string and wraps the real exception in a `TargetInvocationException`.
 - **Test classes are `public sealed`**, since xUnit requires `public`. No internal type appears in their public
   signatures: a theory's parameters carry the values the test builds the internal type from, and a test class creates an
-  internal type it needs in a private field instead of taking it as a fixture.
+  internal type it needs in a private field instead of taking it as an xUnit fixture.
 - **Coverage is measured by coverlet** (`coverlet.MTP`, in every test project). The threshold is set in the test
   project's `TestingPlatformCommandLineArguments`
   (`--coverlet --coverlet-include "[<Project>]*" --coverlet-threshold <percent>`), so every `dotnet test` run enforces

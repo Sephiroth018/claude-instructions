@@ -11,10 +11,10 @@ Everything else follows `general.md`.
   then the issue gets a plan like any other issue's. A checklist that is the plan needs no size estimate; the size
   budget still applies.
 - **The worktree session commits on a branch of its own and pushes to the update workflow's.** The planning session
-  fetches it (`git fetch origin <branch>:<branch>`) and starts the worktree session with it as `source_branch`, the
-  branch the worktree's own branch is cut from; `branch_name` is `<issue>-<short-slug>` with the update issue's number,
-  as for any PR. The worktree session pushes to the update workflow's branch (`git push origin HEAD:<branch>`), since
-  the workflow finds the PR a later update supersedes by that branch's name.
+  fetches the update workflow's branch (`git fetch origin <branch>:<branch>`) and starts the worktree session with it as
+  `source_branch`, the branch the worktree's own branch is cut from; `branch_name` is `<issue>-<short-slug>` with the
+  update issue's number, as for any PR. The worktree session pushes to the update workflow's branch
+  (`git push origin HEAD:<branch>`), since the workflow finds the PR a later update supersedes by that branch's name.
 - **The worktree session takes over the existing PR** instead of opening one, and renames itself to
   `PR #<nr>: <issue title>` with that PR's number.
 - **It ticks a checklist item in the update issue** once the commit that does it is pushed, editing the description's
@@ -49,7 +49,8 @@ Everything else follows `general.md`.
 - **The new PR's worktree session cherry-picks the superseded worktree session's commits** (not the update workflow's
   commit that replaces `.claude/shared/`) and rewords them to the new issue's number. It leaves out those that copied a
   configuration fragment (a file of `.claude/shared/` the language part requires the repository to copy elsewhere): the
-  new checklist lists that copy again, and the new PR's diff shows the text the repository's copy still has.
+  new checklist lists that copy again, and it's made anew from the new PR's files. The fragment's old text, which the
+  language part may tell the session to look for, is then the one the new PR's diff shows.
 - **Before it starts the new PR's worktree session**, the planning session archives the superseded one and removes its
   worktree, since the app would reuse it. The superseded worktree session's local branch stays for the cherry-pick; it
   and the superseded fetched branch are deleted at the new PR's merge report. They're unmerged, so the planning session
