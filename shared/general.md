@@ -209,6 +209,8 @@ stripped before the file is loaded.
 - **Merge only after the user's go-ahead in chat, given after the latest commit.** A later commit that changes the PR's
   diff needs a fresh go-ahead; a conflict-free update from `main` doesn't. Merge with a merge commit, and never delete
   the remote branch yourself (no `--delete-branch`, no `git push --delete`): the repository deletes it after the merge.
+  Deleting it yourself closes the PRs stacked on it instead of retargeting them, in a repository whose Project part
+  stacks PRs.
 - **After merging:** a worktree session reports the merge, and a session that can't start another one cleans up itself
   (see "Sessions").
 
