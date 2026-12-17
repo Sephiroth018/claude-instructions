@@ -11,8 +11,8 @@ Tools enforce every rule they can; a rule a tool could check belongs in its conf
   `EnforceCodeStyleInBuild` `true`, since these make the build enforce the rules; anything else in it is the project's
   own.
 - **"Builds" in the "Definition of done" is `dotnet build` passing**, with warnings as errors.
-- **The CLI's project, solution and package commands** (`dotnet new`, `dotnet sln add`, `dotnet add package`) are the
-  ones "Hygiene" lets change files.
+- **The CLI's project, solution and package commands** (such as `dotnet new`, `dotnet sln add`, `dotnet add package`)
+  are the ones "Hygiene" lets change files.
 - **Solution format:** keep a repository's existing one; new repositories use `.slnx`.
 - **On old target frameworks, PolySharp** supplies the compile-time polyfills newer language features need.
 - **`.editorconfig` is the single source of style, formatting and naming rules**, ReSharper's included (`resharper_*`
@@ -50,8 +50,8 @@ Tools enforce every rule they can; a rule a tool could check belongs in its conf
   member, such as `HttpMessageHandler`'s `SendAsync`: NSubstitute's `Protected()` (since 6.0.0) isn't used, since it
   names the member by a string and wraps the real exception in a `TargetInvocationException`.
 - **Test classes are `public sealed`**, since xUnit requires `public`. No internal type appears in their public
-  signatures: a theory's parameters carry the values the test builds it from, and a test class creates what it needs in
-  a private field instead of taking a fixture.
+  signatures: a theory's parameters carry the values the test builds the internal type from, and a test class creates an
+  internal type it needs in a private field instead of taking it as a fixture.
 - **Coverage is measured by coverlet** (`coverlet.MTP`, in every test project). The threshold is set in the test
   project's `TestingPlatformCommandLineArguments`
   (`--coverlet --coverlet-include "[<Project>]*" --coverlet-threshold <percent>`), so every `dotnet test` run enforces
