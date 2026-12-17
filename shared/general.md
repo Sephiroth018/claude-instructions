@@ -396,18 +396,18 @@ an external fact with its source (e.g. the API member it comes from).
 - **Only what the repository can't show.** A line belongs when a session that has read the code would still get it wrong
   or have to ask the user.
 - **Belongs:**
-  - What the General and language parts require of it: "Verification", "Versioning" and the exceptions they tell it to
-    list.
-  - Commands, and where the tools come from.
-  - The environment: versions, what can't run in CI, and paths as a tool or a setting determines them, never one
-    machine's.
+  - What the General and language parts require of it or leave to it: "Verification" and "Versioning", a glossary, the
+    exceptions it lists, the policies of its own, and the answers of a repository without a language part.
+  - Commands, even one that `ci.yml` runs, and where the tools come from.
+  - The environment: versions no configuration file states, what can't run in CI, and paths as a tool or a setting
+    determines them, never one machine's.
   - Facts about the external system the code talks to (a game, an API, a device), each with how it's known: confirmed in
     the running system, documented, or assumed.
   - Why, where the code shows only what.
   - Dead ends: what was tried or deliberately avoided and what happened, in a line. The issue holds the rest.
   - Deliberate limitations. A gap that's meant to be closed is an issue instead.
-- **Doesn't belong:** a description per file or module, the steps the code takes, a tool's output format, anything a
-  configuration file states. What a reader of one file needs goes in that file's comments.
+- **Doesn't belong:** a description per file or module, the steps the code takes, a tool's output format, versions and
+  options a configuration file states. What a reader of one file needs goes in that file's comments.
 - **Structure stops above the file:** what ships and what's repository-only, entry points, and which code touches the
   external system.
 - **A dead end or a new external fact is recorded in the PR that found it.** A line is deleted in the PR that makes it
