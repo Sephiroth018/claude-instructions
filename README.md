@@ -8,7 +8,7 @@ by) that are the same in every project, kept in one place so a rule changes once
 - [`shared/lua.md`](shared/lua.md) and [`shared/csharp.md`](shared/csharp.md): toolchain, naming and conventions for
   projects in that language.
 - [`shared/repository-setup.md`](shared/repository-setup.md): how a new repository is set up and gets its copy of these
-  files. Read once per repository, so no `CLAUDE.md` imports it.
+  files, and how a copy is updated by hand. Read only then, so no `CLAUDE.md` imports it.
 - [`shared/update-prs.md`](shared/update-prs.md): how a repository's update pull request of these files is worked on
   when it needs changes besides the copy or its CI fails. Read only then, so no `CLAUDE.md` imports it.
 - [`shared/csharp.editorconfig`](shared/csharp.editorconfig): the `.editorconfig` settings every C# project shares,
