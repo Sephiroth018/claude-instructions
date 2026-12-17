@@ -23,7 +23,9 @@ Everything else follows `general.md`.
 - **Besides working through the checklist, it checks the Project part of `CLAUDE.md` against the changed rules**, since
   the checklist is written without knowing any repository's Project part: a line the changed rules make wrong or
   redundant is fixed in a further commit.
-- **After the merge**, the planning session's clean-up also deletes the fetched branch (`git branch -d <branch>`).
+- **After the merge**, the planning session's clean-up also deletes the fetched branch (`git branch -d <branch>`). After
+  a PR closed without merging that no later update superseded, the fetched branch is unmerged, so it's deleted only
+  after asking the user (`git branch -D <branch>`).
 - **Where a session can't start another one** (see "Sessions" in `general.md`), it branches off the fetched branch
   itself, and its clean-up after the merge deletes the fetched branch too.
 
