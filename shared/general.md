@@ -120,7 +120,9 @@ stripped before the file is loaded.
   that git refuses to remove holds uncommitted changes: it tells the user instead. All this comes before it asks about
   the next PR's session or plans the next sub-issue: archiving a session leaves its worktree behind, and the app reuses
   a leftover worktree, with its old branch, for the next session. A PR closed without merging gets the same clean-up,
-  except that its local branch is unmerged: it's deleted only after asking the user (`git branch -D`).
+  except that its branches are unmerged: the local one is deleted only after asking the user (`git branch -D`), and so
+  is the remote one (`git push origin --delete <branch>`), once no other PR has it as its base. That's the exception to
+  "never delete the remote branch yourself", since the repository deletes a branch only after a merge.
 - **A later PR's session waits for the user.** A turn begun by another session's message can't start a session, so the
   planning session doesn't try: after the clean-up it asks in chat and starts the session on the user's reply.
 - **The planning session never archives itself**: the user does, since a session that archives itself disappears before
@@ -140,8 +142,8 @@ stripped before the file is loaded.
   off an up-to-date `main` itself (for a draft update PR, see `update-prs.md`), renames itself as a worktree session
   does where it has the tool for it (`set_session_title`), and asks the user about the review findings it didn't apply.
   After the merge, or after the PR is closed without merging, it updates `main` (`git pull --prune` on it) and deletes
-  the local branch as the planning session does. A planning session whose turn was begun by another session's message
-  isn't such a session (see "A later PR's session waits for the user").
+  the branches as the planning session does. A planning session whose turn was begun by another session's message isn't
+  such a session (see "A later PR's session waits for the user").
 
 ### Branches and commits
 
@@ -210,8 +212,8 @@ stripped before the file is loaded.
 - **Merge only after the user's go-ahead in chat, given after the latest commit.** A later commit that changes the PR's
   diff needs a fresh go-ahead; a conflict-free update from `main` doesn't. Merge with a merge commit, and never delete
   the remote branch yourself (no `--delete-branch`, no `git push --delete`): the repository deletes it after the merge.
-  In a repository whose Project part stacks PRs, deleting it yourself closes the PRs that have it as their base instead
-  of retargeting them.
+  The exception is a PR closed without merging (see "Sessions"). In a repository whose Project part stacks PRs, deleting
+  it yourself closes the PRs that have it as their base instead of retargeting them.
 - **After merging:** a worktree session reports the merge, and a session that can't start another one cleans up itself
   (see "Sessions").
 
