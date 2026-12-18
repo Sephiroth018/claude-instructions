@@ -6,7 +6,9 @@ tools: Read, Grep, Glob
 
 Review the instruction files of this repository: `CLAUDE.md`, `README.md`, every markdown file in `shared/` and this
 definition. Read all of them in full, whatever the change was: a defect usually lies between a changed line and an
-untouched one. Skip any `.claude/worktrees/` folder inside the checkout you review: it holds other sessions' checkouts.
+untouched one. Go by the files as you read them, not by the copies of `CLAUDE.md` and `shared/general.md` in your
+context, which can be older. Skip any `.claude/worktrees/` folder inside the checkout you review: it holds other
+sessions' checkouts.
 
 When the prompt names a class of the checklist below, review for that class only; otherwise for all of them. Go through
 each file section by section and report per section, a section without findings included, so the report shows what was
