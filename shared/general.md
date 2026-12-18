@@ -123,6 +123,8 @@ stripped before the file is loaded.
   except that its branches are unmerged: the local one is deleted only after asking the user (`git branch -D`), and so
   is the remote one (`git push origin --delete <branch>`), once no other PR has it as its base. That's the exception to
   "never delete the remote branch yourself", since the repository deletes a branch only after a merge.
+- **The planning session discusses a merge report's gaps and problems with the user** before the next PR's session is
+  started, since they can change that PR's plan. The decisions go into the issue.
 - **A later PR's session waits for the user.** A turn begun by another session's message can't start a session, so the
   planning session doesn't try: after the clean-up it asks in chat and starts the session on the user's reply.
 - **The planning session never archives itself**: the user does, since a session that archives itself disappears before
