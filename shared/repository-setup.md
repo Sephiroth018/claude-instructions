@@ -17,8 +17,9 @@ Before the rest of the workflow applies:
 2. **Create the GitHub repository** (name and visibility decided with the user) and push.
 3. **Repository settings:** merge commits only (no squash or rebase merging), default merge message from the PR title
    and description, head branches deleted automatically after merging, auto-merge allowed.
-4. **Ruleset on `main`:** changes only through PRs, signed commits required, no force pushes or deletion, and the CI
-   checks required once CI exists (see step 6).
+4. **Ruleset on `main`:** changes only through PRs, with zero required approvals, since a solo author can't approve
+   their own PR; signed commits required, no force pushes or deletion, and the CI checks required once CI exists (see
+   step 6).
 5. **Labels:** delete `good first issue`, `help wanted`, `accessibility` and `invalid`; add `chore` (build, tooling,
    dependencies), `refactor` (restructuring without behavior change) and `research` (finding out how something works
    before building on it). Which label test-only work gets is in "Labels" in `general.md`.
