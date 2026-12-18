@@ -302,8 +302,8 @@ and then makes exactly CI's checks required in the ruleset on `main`: without re
 - **Prefer an established package over hand-rolled logic**, but adding one is an architecture decision (see "Working
   agreement"). It must be mainstream, in a stable release, under a compatible license, without known open security
   issues, and either actively maintained or feature-complete.
-- **Latest stable version only**, never a preview, RC or pre-release. Pin explicitly if a range would resolve to a
-  pre-release.
+- **Latest stable version only** when a package is added or updated, never a preview, RC or pre-release. Pin explicitly
+  if a range would resolve to a pre-release.
 
 ### Hygiene
 
