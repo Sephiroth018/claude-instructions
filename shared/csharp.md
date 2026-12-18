@@ -2,8 +2,6 @@
 
 ## Toolchain and enforcement
 
-Tools enforce every rule they can; a rule a tool could check belongs in its configuration, not in this file.
-
 - **SDK-style projects, built and tested with `dotnet`**, also for .NET Framework targets. Shared settings live in
   `Directory.Build.props`, package versions in `Directory.Packages.props` (central package management), the SDK version
   in `global.json`, and tools in `.config/dotnet-tools.json` (`dotnet tool restore`). `Directory.Build.props` sets
@@ -11,8 +9,8 @@ Tools enforce every rule they can; a rule a tool could check belongs in its conf
   `EnforceCodeStyleInBuild` `true`, since these make the build enforce the rules; anything else in it is the project's
   own.
 - **"Builds" in the "Definition of done" is `dotnet build` passing**, with warnings as errors.
-- **The CLI's project, solution and package commands** (`dotnet new`, `dotnet sln add`, `dotnet add package`) are the
-  ones "Hygiene" lets change files.
+- **The CLI's project, solution and package commands** (such as `dotnet new`, `dotnet sln add`, `dotnet add package`)
+  are the ones "Hygiene" lets change files.
 - **Solution format:** keep a repository's existing one; new repositories use `.slnx`.
 - **On old target frameworks, PolySharp** supplies the compile-time polyfills newer language features need.
 - **`.editorconfig` is the single source of style, formatting and naming rules**, ReSharper's included (`resharper_*`
@@ -32,7 +30,9 @@ Tools enforce every rule they can; a rule a tool could check belongs in its conf
   drops the shared `.sln.DotSettings`.
   - **`jb cleanupcode` is the formatter**, with its default profile, `Built-in: Full Cleanup`, which applies code style
     such as expression bodies too, not only formatting. It cleans the whole solution unless `--include` names the
-    changed files, separated by `;`. It has no check mode, so CI runs it and then `git diff --exit-code`.
+    changed files, separated by `;`. Each is a path relative to the solution file's folder or a pattern starting with
+    `**/` (`**/Foo.cs`): an absolute path, a bare file name and a path relative to a current folder that isn't the
+    solution file's clean nothing (observed). It has no check mode, so CI runs it and then `git diff --exit-code`.
   - **`jb inspectcode` is the linter**, with `--severity=WARNING`, since it reports suggestions too by default. Its
     documentation names no exit code for findings, so CI fails on a report that has results (SARIF by default), not on
     the exit code.
@@ -40,25 +40,30 @@ Tools enforce every rule they can; a rule a tool could check belongs in its conf
 ## C# testing
 
 - **Tests use xUnit v3**; parameterized tests are `[Theory]`.
-- **Each production project grants `InternalsVisibleTo` to its own test project only**, plus `DynamicProxyGenAssembly2`
-  so NSubstitute can proxy internal types; never reach private members through reflection.
+- **A production project grants `InternalsVisibleTo` to every test project that needs its internals**, those for
+  integration tests, end-to-end tests and shared test support included, and to `DynamicProxyGenAssembly2` so NSubstitute
+  can proxy internal types, but to no production project. Never reach private members through reflection.
 - **The mocking library is NSubstitute**, with `NSubstitute.Analyzers.CSharp` in every test project. Libraries ship
   fakes such as `FakeTimeProvider`, `FakeLogger` and `MockFileSystem`. A hand-written double only for a protected
   member, such as `HttpMessageHandler`'s `SendAsync`: NSubstitute's `Protected()` (since 6.0.0) isn't used, since it
   names the member by a string and wraps the real exception in a `TargetInvocationException`.
 - **Test classes are `public sealed`**, since xUnit requires `public`. No internal type appears in their public
-  signatures: a theory's parameters carry the values the test builds it from, and a test class creates what it needs in
-  a private field instead of taking a fixture.
-- **Coverage is measured by coverlet** (`coverlet.MTP`, in every test project). The threshold is set in the test
-  project's `TestingPlatformCommandLineArguments`
+  signatures: a theory's parameters carry the values the test builds the internal type from, and a test class creates an
+  internal type it needs in a private field instead of taking it as an xUnit fixture.
+- **Coverage is measured by coverlet** (`coverlet.MTP`, in every test project). The threshold is set in each
+  `<Project>.Tests`' `TestingPlatformCommandLineArguments`
   (`--coverlet --coverlet-include "[<Project>]*" --coverlet-threshold <percent>`), so every `dotnet test` run enforces
-  it, CI's included. coverlet.MTP works only on Microsoft.Testing.Platform, which xUnit v3 doesn't use under
-  `dotnet test` by default: `global.json` enables it with `"test": { "runner": "Microsoft.Testing.Platform" }` (.NET 10
-  SDK and later).
+  it, CI's included. It checks line coverage only, coverlet's default. coverlet.MTP works only on
+  Microsoft.Testing.Platform, which xUnit v3 doesn't use under `dotnet test` by default: `global.json` enables it with
+  `"test": { "runner": "Microsoft.Testing.Platform" }` (.NET 10 SDK and later).
 - **Names:** `MethodName_Scenario_ExpectedResult` (`Parse_EmptyInput_ReturnsNoEntries`), in a class named after the unit
   under test.
-- **Layout:** one `<Project>.Tests` project per production project, folders mirroring it. Integration tests spanning
-  several projects go in `<Solution>.IntegrationTests`.
+- **Layout:** one `<Project>.Tests` project per production project, folders mirroring it. Once it has both unit and
+  integration tests, they go in `Unit/` and `Integration/`, each mirroring the project's folders. Other test code goes
+  in projects of its own, without a coverage threshold, since each `<Project>.Tests` enforces its project's coverage:
+  - `<Solution>.IntegrationTests`: integration tests spanning several projects.
+  - `<Solution>.EndToEndTests`: end-to-end tests.
+  - `<Solution>.Tests.Common`: support files several test projects share. It isn't a test project itself.
 
 ## C# conventions
 

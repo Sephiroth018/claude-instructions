@@ -2,8 +2,6 @@
 
 ## Toolchain and enforcement
 
-Tools enforce every rule they can; a rule a tool could check belongs in its configuration, not in this file.
-
 - **StyLua is the formatter** and `stylua.toml` the single source of formatting rules: 2-space indents, double quotes,
   `line_endings = "Unix"` to match `.gitattributes`. The file sets them because StyLua's defaults (tabs) aren't the
   community's.
@@ -18,6 +16,8 @@ Tools enforce every rule they can; a rule a tool could check belongs in its conf
 - **Tests, where a project has them, use busted.** Spec files are `<module>_spec.lua` in `spec/`, mirroring the source
   folders; a test reaches internals only through what the module returns. Names are busted's sentences:
   `describe("parse")` around `it("returns no entries for empty input")`.
+- **`spec/` has one folder per test level once there is more than one** (`spec/unit/`, `spec/integration/`,
+  `spec/end_to_end/`), each mirroring the source folders.
 - **Parameterized tests are a `for` over a table of cases around `it`**, each case's name part of the `it` sentence;
   busted has no construct of its own. The loop generates tests, so "no loops or conditionals", which is about a test's
   body, still holds.
@@ -25,8 +25,9 @@ Tools enforce every rule they can; a rule a tool could check belongs in its conf
   table, so no double is hand-written.
 - **Coverage is measured by LuaCov**, run by `busted --coverage`. `.luacov` sets `include` to the project's own modules,
   since LuaCov otherwise counts busted and every other loaded library too, `includeuntestedfiles` so a module no test
-  loads counts as uncovered, and `runreport` so the run writes the report. LuaCov has no threshold of its own: CI reads
-  the report's `Total` line and fails below the threshold, which `ci.yml` holds.
+  loads counts as uncovered, and `runreport` so the run writes the report. LuaCov has no threshold of its own: `ci.yml`
+  holds it, and CI fails when the `Total` line of the report, `luacov.report.out`, is below it. A local run doesn't fail
+  on it, so the session compares the two itself.
 
 ## Lua naming
 
@@ -50,10 +51,10 @@ The usual Lua style, which the APIs of hosts that embed Lua follow too:
   uses stay `local` to it.
 - **Strictly typed: every function carries EmmyLua annotations** (`---@param`, `---@return`), local ones included, and
   `---@type` where a value's type can't be inferred. They're Lua's types, so the type checker can check callers; the
-  `incomplete-signature-doc` diagnostic enforces them (a callback passed to a typed API is typed by it). The diagnostic
-  is off by default, so `.emmyrc.json` enables it (`"diagnostics": { "enables": ["incomplete-signature-doc"] }`).
-  Annotations are exempt from "Doc comments only where name and signature aren't enough"; prose descriptions still
-  follow it.
+  `incomplete-signature-doc` diagnostic enforces them. The diagnostic is off by default, so `.emmyrc.json` enables it
+  (`"diagnostics": { "enables": ["incomplete-signature-doc"] }`). A callback passed to a typed API needs no annotations,
+  since that API types it. Annotations are exempt from "Doc comments only where name and signature aren't enough"; prose
+  descriptions still follow it.
 - **Doc comments link a symbol as a code span in square brackets** (``[`config_loader.load_config`]``), which the
   language server resolves, so renames follow; plain `--` comments name it plainly.
 - **A table shape is a `---@class`**, and the "Types say what things are" and "A choice is structure" rules apply to
