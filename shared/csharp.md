@@ -50,8 +50,8 @@
 - **Test classes are `public sealed`**, since xUnit requires `public`. No internal type appears in their public
   signatures: a theory's parameters carry the values the test builds the internal type from, and a test class creates an
   internal type it needs in a private field instead of taking it as an xUnit fixture.
-- **Coverage is measured by coverlet** (`coverlet.MTP`, in every test project). The threshold is set in the test
-  project's `TestingPlatformCommandLineArguments`
+- **Coverage is measured by coverlet** (`coverlet.MTP`, in every test project). The threshold is set in each
+  `<Project>.Tests`' `TestingPlatformCommandLineArguments`
   (`--coverlet --coverlet-include "[<Project>]*" --coverlet-threshold <percent>`), so every `dotnet test` run enforces
   it, CI's included. It checks line coverage only, coverlet's default. coverlet.MTP works only on
   Microsoft.Testing.Platform, which xUnit v3 doesn't use under `dotnet test` by default: `global.json` enables it with
@@ -60,10 +60,10 @@
   under test.
 - **Layout:** one `<Project>.Tests` project per production project, folders mirroring it. Once it has both unit and
   integration tests, they go in `Unit/` and `Integration/`, each mirroring the project's folders. Other test code goes
-  in projects of its own:
+  in projects of its own, without a coverage threshold, since each `<Project>.Tests` enforces its project's coverage:
   - `<Solution>.IntegrationTests`: integration tests spanning several projects.
-  - `<Solution>.EndToEndTests`: end-to-end tests, without a coverage threshold.
-  - `<Solution>.Tests.Common`: support files several test projects share.
+  - `<Solution>.EndToEndTests`: end-to-end tests.
+  - `<Solution>.Tests.Common`: support files several test projects share. It isn't a test project itself.
 
 ## C# conventions
 
