@@ -62,8 +62,8 @@ repository is a public GitHub repository, `Sephiroth018/claude-instructions`.
   the repositories it concerns when that isn't all of them, and refers to an issue here in full
   (`Sephiroth018/claude-instructions#11`). With `None`, an update merges without anyone there looking at it when it
   changes no configuration fragment and no item is carried over from an update PR it supersedes (see `update-prs.md`),
-  so a changed rule gets an item when it's one that the shared files let a Project part answer, list exceptions to or
-  replace with a policy of its own.
+  so a changed rule gets an item when it's one that the shared files explicitly let a Project part answer, list
+  exceptions to or replace with a policy of its own.
 
 ## Verification
 
