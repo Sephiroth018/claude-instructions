@@ -55,6 +55,8 @@ Everything else follows `general.md`.
   worktree, since the app would reuse it. The superseded worktree session's local branch stays for the cherry-pick; it
   and the superseded fetched branch are deleted at the new PR's merge report. They're unmerged, so the planning session
   asks the user first (`git branch -D`).
+- **The new PR's worktree session is started on the user's reply**, since the superseded session's report began the turn
+  (see "A later PR's session waits for the user" in `general.md`).
 - **Where a session can't start another one**, it fetches the new PR's branch, branches off it and cherry-picks its own
   commits as the new PR's worktree session would, and after the merge deletes the superseded branches as the planning
   session would.
